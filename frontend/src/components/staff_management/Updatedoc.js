@@ -3,7 +3,7 @@ import {useParams,useNavigate } from "react-router-dom";
 import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
  import NavBar from './StaffNav';
- import "../styles/ranugi_css/Updatedoc.css"
+ import "../styles/staff/Updatedoc.css"
 
 export default function Update(){
     const navigate = useNavigate();

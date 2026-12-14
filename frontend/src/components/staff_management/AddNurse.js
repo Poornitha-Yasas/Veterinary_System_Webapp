@@ -6,7 +6,7 @@ import "../styles/common.css";
 import "../styles/retrieveTable.css";
 //  import "../CSS/style.css";
 import NavBar from './StaffNav';
-import "../styles/ranugi_css/AddNurse.css"
+import "../styles/staff/AddNurse.css"
 
 
 export default class AddNurse extends React.Component{

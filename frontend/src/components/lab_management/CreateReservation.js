@@ -6,7 +6,7 @@ import NavBar from './LabsNavBar';
 // import "../components/styles/header.css";
 import "../styles/navBar.css";
 // import "../components/styles/retrieveTable.css"
-import "../styles/abhiseka_css/createreservation.css";
+import "../styles/lab/createreservation.css";
 
 export default class CreateReservation extends Component{
 

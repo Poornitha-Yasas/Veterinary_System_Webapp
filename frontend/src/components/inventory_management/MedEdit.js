@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../../api/client";
 import { toast } from "../common/UiFeedback";
-import "../styles/vathila_css/inventory.css";
+import "../styles/inventory/inventory.css";
 import NavBar from "./MedNav";
 
 export default function Update() {

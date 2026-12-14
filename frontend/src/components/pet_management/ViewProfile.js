@@ -5,7 +5,7 @@ import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
 import NavBar from './PetNavBar';
 import "../styles/common.css";
-import "../styles/pavani_css/ViewProfile.css";
+import "../styles/pet/ViewProfile.css";
 
 
 export default function Staffreport({search,setSearch}){

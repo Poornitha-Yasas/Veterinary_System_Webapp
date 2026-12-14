@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import api from '../../api/client';
 import NavBar from './AppointmentsNavBar';
-import "../styles/supun_css/appointmentForm.css";
+import "../styles/appointment/appointmentForm.css";
 
 export default function EditAppointment(){
     const navigate = useNavigate();

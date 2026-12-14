@@ -2,7 +2,7 @@ import React from 'react'
 import {Link} from "react-router-dom";
 import api from "../../api/client";
 import { toast, confirmDialog } from "../common/UiFeedback";
-import "../styles/lakindu_css/PaymentDetails.css"
+import "../styles/payment/PaymentDetails.css"
 
 export default function PaymentDetails({payment, onDeleted}) {
 

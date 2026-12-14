@@ -4,7 +4,7 @@ import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
 import PaymentNavbar from './PaymentNavbar';
 import "../styles/common.css";
-import "../styles/lakindu_css/UpdatePayment.css";
+import "../styles/payment/UpdatePayment.css";
 
 import { useReactToPrint } from 'react-to-print';
 

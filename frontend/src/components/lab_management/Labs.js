@@ -6,7 +6,7 @@ import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from './LabsNavBar';
-import "../styles/abhiseka_css/labs.css";
+import "../styles/lab/labs.css";
 import TablePagination, { usePagination } from "../common/TablePagination";
 // import lab from "../../../Backend/models/lab";
 

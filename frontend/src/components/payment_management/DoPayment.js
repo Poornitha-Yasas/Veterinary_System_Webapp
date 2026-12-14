@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
 import PaymentNavbar from './PaymentNavbar';
-import "../styles/lakindu_css/PaymentForm.css"
+import "../styles/payment/PaymentForm.css"
 import "../styles/common.css";
 
 import { BillingBannerSvg } from "../common/BrandSvg";

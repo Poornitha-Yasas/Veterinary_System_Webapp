@@ -6,7 +6,7 @@ import { toast } from '../common/UiFeedback';
  import "../styles/retrieveTable.css";
 //  import "../CSS/style.css";
  import NavBar from './StaffNav';
- import "../styles/ranugi_css/AddDocter.css";
+ import "../styles/staff/AddDocter.css";
    
 
  

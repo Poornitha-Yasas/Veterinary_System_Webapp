@@ -2,7 +2,7 @@ import React , {useState,useEffect} from 'react';
 import {useParams,useNavigate } from "react-router-dom";
 import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
-import "../styles/abhiseka_css/labupdate.css";
+import "../styles/lab/labupdate.css";
 import NavBar from './LabsNavBar';
 
 export default function Update(){

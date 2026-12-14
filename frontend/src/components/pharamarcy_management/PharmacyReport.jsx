@@ -7,7 +7,7 @@ import TablePagination, { usePagination } from '../common/TablePagination';
 import "../styles/common.css";
 import "../styles/header.css";
 import "../styles/retrieveTable.css";
-import "../styles/vathila_css/medRep.css";
+import "../styles/inventory/medRep.css";
 
 export default function PharmacyReport() {
   const componentRef = useRef();

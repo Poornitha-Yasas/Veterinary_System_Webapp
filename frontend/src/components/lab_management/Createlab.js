@@ -5,7 +5,7 @@ import NavBar from "./LabsNavBar";
 //import "../components/styles/common.css";
 //import "../components/styles/header.css";
 import "../styles/navBar.css";
-import "../styles/abhiseka_css/createlab.css";
+import "../styles/lab/createlab.css";
 //import "../components/styles/retrieveTable.css"
 
 

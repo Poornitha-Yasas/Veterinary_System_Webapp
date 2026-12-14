@@ -4,7 +4,7 @@ import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
 import NavBar from './PetNavBar';
 import "../styles/common.css";
-import "../styles/pavani_css/Newform.css";
+import "../styles/pet/Newform.css";
 
 export default function Use_profile() {
   const navigate = useNavigate();

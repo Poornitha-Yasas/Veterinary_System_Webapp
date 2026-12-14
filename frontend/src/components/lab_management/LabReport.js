@@ -7,7 +7,7 @@ import TablePagination, { usePagination } from '../common/TablePagination';
 import "../styles/common.css";
 import "../styles/header.css";
 import "../styles/retrieveTable.css";
-import "../styles/abhiseka_css/LabReport.css";
+import "../styles/lab/LabReport.css";
 
 export default function LabReport() {
   const componentRef = useRef();

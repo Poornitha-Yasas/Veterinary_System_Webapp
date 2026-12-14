@@ -8,7 +8,7 @@ import "../styles/navBar.css";
 import "../styles/common.css";
 import "../styles/header.css";
 import "../styles/retrieveTable.css";
-import "../styles/anushka_css/stylePrescription.css"
+import "../styles/prescription/stylePrescription.css"
 
 
 export default function Doc() {

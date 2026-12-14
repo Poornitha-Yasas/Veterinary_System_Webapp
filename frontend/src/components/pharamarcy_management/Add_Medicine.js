@@ -4,7 +4,7 @@ import api from "../../api/client";
 import { toast } from "../common/UiFeedback";
 import NavBar from "./MedicineNav";
 import "../styles/common.css";
-import "../styles/yasas_css/form.css";
+import "../styles/pharmacy/form.css";
 
 export default function Add_Medicine() {
   const navigate = useNavigate();

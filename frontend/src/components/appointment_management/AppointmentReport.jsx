@@ -7,7 +7,7 @@ import TablePagination, { usePagination } from '../common/TablePagination';
 import "../styles/common.css";
 import "../styles/header.css";
 import "../styles/retrieveTable.css";
-import "../styles/supun_css/appointmentReport.css";
+import "../styles/appointment/appointmentReport.css";
 
 export default function VaccinationReport() {
   const componentRef = useRef();

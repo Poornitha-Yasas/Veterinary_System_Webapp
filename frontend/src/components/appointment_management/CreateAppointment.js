@@ -4,7 +4,7 @@ import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
 import NavBar from './AppointmentsNavBar';
 import "../styles/common.css";
-import "../styles/supun_css/appointmentForm.css";
+import "../styles/appointment/appointmentForm.css";
 
 export default function CreateAppointment() {
   const navigate = useNavigate();

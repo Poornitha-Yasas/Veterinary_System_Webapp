@@ -4,7 +4,7 @@ import { toast } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
-import "../styles/vathila_css/inventory.css";
+import "../styles/inventory/inventory.css";
 import NavBar from "./MedNav";
 // import { Link } from "react-router-dom";
 

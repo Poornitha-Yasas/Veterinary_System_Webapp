@@ -7,7 +7,7 @@ import "../styles/navBar.css";
 import "../styles/common.css";
 import "../styles/header.css";
 import "../styles/retrieveTable.css";
-import "../styles/pavani_css/ViewInquiries.css";
+import "../styles/pet/ViewInquiries.css";
 
 
 export default function Pet() {

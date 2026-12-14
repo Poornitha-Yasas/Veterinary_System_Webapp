@@ -4,7 +4,7 @@ import api from '../../api/client';
 import { toast } from '../common/UiFeedback';
 import NavBar from "./PrescriptionNavBar";
 import "../styles/common.css";
-import "../styles/anushka_css/UserPrescription.css";
+import "../styles/prescription/UserPrescription.css";
 import { BlueCrossLogo } from "../common/BrandSvg";
 
 export default function UserPrescription() {

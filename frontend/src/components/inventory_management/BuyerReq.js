@@ -5,7 +5,7 @@ import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from "./MedNav";
-import "../styles/vathila_css/buyerReq.css";
+import "../styles/inventory/buyerReq.css";
 import TablePagination, { usePagination } from "../common/TablePagination";
 
 export default function Request() {
