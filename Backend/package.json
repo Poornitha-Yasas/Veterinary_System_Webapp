@@ -1,8 +1,9 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "Backend for the ITP projec - vet System",
-  "main": "index.js",
+  "private": true,
+  "description": "Backend API for BlueCross Veterinary Hospital Management System",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
@@ -10,8 +11,8 @@
     "frontend": "npm run start --prefix ../frontend",
     "dev": "concurrently \"npm run server\" \"npm run frontend\""
   },
-  "author": "Supun",
-  "license": "ISC",
+  "author": "Poornitha Yasas",
+  "license": "UNLICENSED",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "body-parser": "^1.20.1",

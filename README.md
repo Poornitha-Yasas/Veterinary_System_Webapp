@@ -149,15 +149,10 @@ Veterinary_System_Webapp/
 
 ---
 
-## Project Team
+## License
 
-**Course / Batch:** SLIIT — WD — Batch 02 — Malabe
+**All Rights Reserved — Copyright © 2024–2026 Poornitha Yasas.**
 
-- **Group Leader:** IT21056970 — Wickramasinghe W.A.I.A
-- **Member 2:** IT21066016 — Rajapakse V.O.V
-- **Member 3:** IT21064418 — Kariyawasam S.B
-- **Member 4:** IT21066184 — De Zoysa W.L.V
-- **Member 5:** IT21059254 — Dilshan P.G.A
-- **Member 6:** IT21064104 — Rangana R.A.P.Y
-- **Member 7:** IT21066252 — Rathnayake R.T.P
-- **Member 8:** IT21060908 — Karunarathna M.P.M.K
+This repository is publicly viewable for showcase and reference purposes only. You may **not** copy, modify, redistribute, sublicense, or use any part of this codebase without prior written permission from the copyright holder.
+
+
