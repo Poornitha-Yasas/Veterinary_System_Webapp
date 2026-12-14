@@ -12,7 +12,6 @@ export default function NavBar() {
 
     return <div className="nav_main_container">
             <div className="nav_header">
-                <img href="../../public/images/Logo01.png"></img>
                 <p className="nav_heading_text">APPOINTMENTS MANAGER</p>
             </div>
 

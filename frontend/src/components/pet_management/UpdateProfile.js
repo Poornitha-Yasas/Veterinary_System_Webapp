@@ -1,6 +1,7 @@
 import React , {useState,useEffect} from 'react';
-import axios from 'axios';
-import {useParams,useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
 import NavBar from './PetNavBar';
 import "../styles/common.css";
 import "../styles/header.css";
@@ -24,9 +25,8 @@ export default function Update(){
     
     
     useEffect(()=>{
-        axios.get(`http://localhost:8000/profile/profiles/`+id)
+        api.get(`/profile/profiles/${id}`)
         .then((getData)=>{
-            
             setOwnerName(getData.data.profiles.pet_owner_name);
             setPhone(getData.data.profiles.phone_number);
             setemail(getData.data.profiles.email_address);
@@ -38,21 +38,19 @@ export default function Update(){
             setGender(getData.data.profiles.gender);
             setPetstatus(getData.data.profiles.pet_Status);
             setVaccinateDate(getData.data.profiles.last_Vaccinate_Date);
-
-
-            // console.log(getData.data.profiles.pet_owner_name);
         })
-    },[])
+    },[id])
     
-    const sendDataToAPI =()=>{
+    const sendDataToAPI =(e)=>{
+        e.preventDefault();
         const data = {pet_owner_name,phone_number,email_address,address,pet_name,pet_age,pet_Type,breed,gender,pet_Status,last_Vaccinate_Date}
-        axios.put(`http://localhost:8000/profile/profiles/update/${id}`,data)
-        .then((res)=>{
-            alert("Update Successful");  
+        api.put(`/profile/profiles/update/${id}`,data)
+        .then(()=>{
+            toast.success("Pet profile updated successfully");  
             navigate(-1);   
         })
-        .catch((err)=>{
-            alert("Update Unsuccessful");
+        .catch(()=>{
+            toast.error("Failed to update pet profile");
         })
     }
  
@@ -79,172 +77,99 @@ export default function Update(){
                       <form onSubmit={sendDataToAPI}>
 
                         <div className="controls">
-                        
                           <div className="row">
-                              <div className="col-md-6">
-                                <div className="form-group">
-                                  <label htmlFor="pet_owner_name">Pet Owner Name </label><br/>
-                                  <input type="text" id="pet_owner_name" name="pet_owner_name" value={pet_owner_name} class="form-control" onChange={(event)=>{
-
-                                     setOwnerName(event.target.value);
-
-                                  }}  required />
-                                 
-                                </div>
-                              </div>
-                              <div className="row">
-                              <div className="col-md-6">
-                                <div className="form-group">
-                                  <label htmlFor="address">Address </label><br/>
-                                  <textarea  rows="3" cols="50" id="address" name="address" value={address} class="form-control" onChange={(event)=>{
-
-                                     setAddress(event.target.value);
-
-                                  }} 
-                                  required />
-                                 
-                                </div>
-                              </div>
-
-                          
-
-                          <div className="row">
-
-                            <div className="col-md-6">
+                            <div className="col-md-4">
                               <div className="form-group">
-                                <label htmlFor="email_address">Email</label><br/>
-                                <input type="email" id="email_address" name="email_address"  value={email_address} class="form-control" onChange={(event)=>{
-
-                                  setemail(event.target.value);
-
-                                }} required />
-                                <span>Please enter a valid email address!</span>
+                                <label htmlFor="pet_owner_name">Pet Owner Name</label>
+                                <input type="text" id="pet_owner_name" name="pet_owner_name" value={pet_owner_name} className="form-control" onChange={(event) => setOwnerName(event.target.value)} required />
                               </div>
                             </div>
-
-                            <div className="col-md-6">
+                            <div className="col-md-4">
+                              <div className="form-group">
+                                <label htmlFor="email_address">Email</label>
+                                <input type="email" id="email_address" name="email_address" value={email_address} className="form-control" onChange={(event) => setemail(event.target.value)} required />
+                              </div>
+                            </div>
+                            <div className="col-md-4">
                               <div className="form-group">
                                 <label htmlFor="contactNo">Contact No</label>
-                                <input type="text" id="contactNo" name="phone_number" value={phone_number} class="form-control" onChange={(event)=>{
-
-                                  setPhone(event.target.value);
-
-                                }} required />
-                                
-                              </div>
-                            </div>
-
-                          </div>
-
-                          <div className="row">
-
-                            <div className="col-md-6">
-                              <div className="form-group">
-                                <label htmlFor="petName">Pet Name</label><br/>
-                                <input type="text" id="petName" name="pet_name" value={pet_name} class="form-control" onChange={(event)=>{
-
-                                  setPetName(event.target.value);
-
-                                }} required />
-                               
-                              </div>
-                            </div>
-
-                            <div className="col-md-6">
-                              <div className="form-group">
-                                <label htmlFor="pet_age">Pet Age</label><br/>
-                                <input type="text" id="pet_age" name="pet_age" value={pet_age} class="form-control" onChange={(event)=>{
-
-                                  setpetAge(event.target.value);
-
-                               }}  required />
-                            
-                             </div>
-                           </div>
-
-                         </div>
-                         <div className="row">
-
-                           <div className="col-md-6">
-                              <div className="form-group">
-                                <label htmlFor="pet_Type">Pet Type</label><br/>
-                                <input type="text" id="pet_Type" name="pet_Type" value={pet_Type} class="form-control"  readOnly onChange={(event)=>{
-
-                                  setPetType(event.target.value);
-
-                                }} required />
-                               
-                              </div>
-                            </div>
-                            <div className="row">
-                              <div className="col-md-6">
-                                <div className="form-group">
-                                  <label htmlFor="breed">Pet Breed </label><br/>
-                                  <input type="text" id="breed" name="breed" value={breed} class="form-control" readOnly onChange={(event)=>{
-
-                                     setBreed(event.target.value);
-
-                                  }}  required />
-                                
-                                </div>
-                              </div>
-
-                            <div className="col-md-6">
-                              <div className="form-group">
-                                <label htmlFor="last_Vaccinate_Date">Last Vaccination Date</label><br/>
-                                <input type="text" id="last_Vaccinate_Date" name="last_Vaccinate_Date"  value={last_Vaccinate_Date.split('T')[0]} class="form-control" onChange={(event)=>{
-
-                                  setVaccinateDate(event.target.value);
-
-                                }} required/>
+                                <input type="text" id="contactNo" name="phone_number" value={phone_number || ""} className="form-control" onChange={(event) => setPhone(event.target.value)} required />
                               </div>
                             </div>
                           </div>
+
                           <div className="row">
-                            <div className="col-md-6">
+                            <div className="col-md-4">
                               <div className="form-group">
-                                <label htmlFor="gender"> Pet Gender</label><br/>
-                                <select id="gender" name="gender" value={gender} class="form-control" onChange={(event)=>{
+                                <label htmlFor="petName">Pet Name</label>
+                                <input type="text" id="petName" name="pet_name" value={pet_name} className="form-control" onChange={(event) => setPetName(event.target.value)} required />
+                              </div>
+                            </div>
+                            <div className="col-md-4">
+                              <div className="form-group">
+                                <label htmlFor="pet_age">Pet Age</label>
+                                <input type="text" id="pet_age" name="pet_age" value={pet_age} className="form-control" onChange={(event) => setpetAge(event.target.value)} required />
+                              </div>
+                            </div>
+                            <div className="col-md-4">
+                              <div className="form-group">
+                                <label htmlFor="pet_Type">Pet Type</label>
+                                <input type="text" id="pet_Type" name="pet_Type" value={pet_Type} className="form-control" readOnly onChange={(event) => setPetType(event.target.value)} required />
+                              </div>
+                            </div>
+                          </div>
 
-                                  setGender(event.target.value);
-
-                                }} required>
-
-                                  <option  selected disabled value="0">--Select Gender--</option>
-                                  <option value="General Checkup">Female</option>
-                                  <option value="Vaccination">Male</option>
-                                  <option value="other">Other</option>
-
+                          <div className="row">
+                            <div className="col-md-4">
+                              <div className="form-group">
+                                <label htmlFor="breed">Pet Breed</label>
+                                <input type="text" id="breed" name="breed" value={breed} className="form-control" readOnly onChange={(event) => setBreed(event.target.value)} required />
+                              </div>
+                            </div>
+                            <div className="col-md-4">
+                              <div className="form-group">
+                                <label htmlFor="gender">Pet Gender</label>
+                                <select id="gender" name="gender" value={gender} className="form-control" onChange={(event) => setGender(event.target.value)} required>
+                                  <option disabled value="">--Select Gender--</option>
+                                  <option value="Female">Female</option>
+                                  <option value="Male">Male</option>
+                                  <option value="Other">Other</option>
                                 </select>
-                               
                               </div>
                             </div>
-                            <div className="row">
-                              <div className="col-md-6">
-                                <div className="form-group">
-                                  <label htmlFor="pet_Status">Pet Status </label><br/>
-                                  <textarea  rows="3" cols="50" id="pet_Status" name="pet_Status" value={pet_Status} class="form-control" onChange={(event)=>{
-
-                                     setPetstatus(event.target.value);
-
-                                  }}  required />
-                                 
+                            <div className="col-md-4">
+                              <div className="form-group">
+                                <label htmlFor="last_Vaccinate_Date">Last Vaccination Date</label>
+                                <input type="text" id="last_Vaccinate_Date" name="last_Vaccinate_Date" value={last_Vaccinate_Date ? last_Vaccinate_Date.split('T')[0] : ""} className="form-control" onChange={(event) => setVaccinateDate(event.target.value)} required />
                               </div>
-                              <br/>
-                           
+                            </div>
                           </div>
-                          <div class="col-md-12">
-                            <input type="submit" id="petSubmit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="SAVE DETAILS"></input>
 
-                            <br></br>
-
-                            <a href="/"><button type="button" class="btn btn-outline-primary" style={{marginTop:'30px'}}>Back</button></a>
+                          <div className="row">
+                            <div className="col-md-6">
+                              <div className="form-group">
+                                <label htmlFor="address">Address</label>
+                                <input type="text" id="address" name="address" value={address} className="form-control" onChange={(event) => setAddress(event.target.value)} required />
+                              </div>
+                            </div>
+                            <div className="col-md-6">
+                              <div className="form-group">
+                                <label htmlFor="pet_Status">Pet Status</label>
+                                <input type="text" id="pet_Status" name="pet_Status" value={pet_Status} className="form-control" onChange={(event) => setPetstatus(event.target.value)} required />
+                              </div>
+                            </div>
                           </div>
-                         </div>
-                         </div>
-                         </div>
-                         </div>
-                         </div>
+
+                          <div className="row" style={{ marginTop: "6px" }}>
+                            <div className="col-md-8">
+                              <input type="submit" id="petSubmit-btn" className="btn btn-success btn-send pt-2 btn-block" value="SAVE DETAILS" />
+                            </div>
+                            <div className="col-md-4">
+                              <Link to="/viewPets" style={{ textDecoration: "none" }}>
+                                <button type="button" className="btn btn-outline-primary btn-send pt-2 btn-block">Back</button>
+                              </Link>
+                            </div>
+                          </div>
                         </div>
                       </form>
                     </div>

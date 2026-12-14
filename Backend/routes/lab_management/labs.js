@@ -11,7 +11,7 @@ router.post('/lab/save', (req,res) =>{
 
     newLab.save((err) =>{
         if(err){
-            return req.statusCode(400).json({
+            return res.status(400).json({
                 error:err
             });
         }

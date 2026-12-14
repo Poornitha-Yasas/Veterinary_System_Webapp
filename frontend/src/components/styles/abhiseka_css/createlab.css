@@ -1,39 +1,65 @@
-.createlabs{
-    padding-top: 10px;
-    padding-left:100px;
-    border-radius: 2%;
-}
-#lab{
-    align-items: center;
-   background-color: #70baffad;
-   margin-top: 5%;
-   height: 300px;
-   width: 500px;
-   margin-top: 10%;
-}
-#myBtn2{
-    align-content: center;
-    color: rgb(0, 0, 0);
-    background-color: #70baff;
-    width: 200px;
-
-    margin-top: 10%;
-
-}
-/* #bt{
-    margin-top: 10%;
-    width: 200px;
-    align-content: center;
-} */
-
-.labtypes{
-    margin-top: 10%;
-    width: 300px;
-    margin-left: 15px;
+/* Lab Creation — Compact Zero-Scroll Dark Theme */
+#createlab {
+  flex: 1;
+  background: transparent !important;
+  padding: 12px 20px !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.labassistants{
-    
-    width: 300px;
-    margin-left: 15px;
+#createlab .col-md-5 {
+  max-width: 580px;
+  width: 100%;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 16px;
+  padding: 20px 26px;
+  box-shadow: var(--vet-shadow-md);
+}
+
+#createlab br {
+  display: none;
+}
+
+#createlab h1 {
+  font-size: 1.2rem;
+  color: #f8fafc;
+  margin-bottom: 14px !important;
+}
+
+.createlabs,
+#lab {
+  background: transparent;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.labtypes,
+.labassistants {
+  width: 100%;
+  margin: 0 0 12px !important;
+}
+
+#myBtn2 {
+  width: 100%;
+  margin: 6px 0 0 !important;
+  padding: 8px 18px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  border: 1px solid #38bdf8 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+}
+
+#myBtn2:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+  transform: translateY(-1px);
 }

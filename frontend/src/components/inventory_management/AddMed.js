@@ -1,5 +1,6 @@
 import React from "react";
-import axios from "axios";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
@@ -41,49 +42,32 @@ export default class AddMed extends React.Component {
     } = this.state;
 
     if (product_name.trim().length === 0) {
-      alert("Product name cannot be empty !");
+      toast.error("Product name cannot be empty");
     } else if(item_no.trim().length===0){
-      alert("Item no cannot be empty !");
+      toast.error("Item no cannot be empty");
     } else if(category.trim().length===0){
-      alert("Category cannot be empty !");
-    }
-     else if(quantity.trim().length===0){
-      alert("Quantity cannot be empty !");
-    }
-    else if(Manufacture_date.trim().length===0){
-      alert("Manufacture date cannot be empty !");
-    }
-    else if(expiry_date.trim().length===0){
-      alert("Expiry date cannot be empty");
-    }else{
-
-    const data = {
-      product_name: product_name,
-      item_no: item_no,
-      category: category,
-      quantity: quantity,
-      Manufacture_date: Manufacture_date,
-      expiry_date: expiry_date,
-    };
-
-    console.log(data);
-
-    axios
-      .post("http://localhost:8000/medicine/medicineIn/save", data)
-      .then((res) => {
-        if (res.data.success) {
-          this.setState({
-            product_name: "",
-            item_no: "",
-            category: "",
-            quantity: "",
-            Manufacture_date: "",
-            expiry_date: "",
-          });
-          alert("Medicine successfully added");
-        }
-      });
-  }};
+      toast.error("Category cannot be empty");
+    } else if(quantity.trim().length===0){
+      toast.error("Quantity cannot be empty");
+    } else if(Manufacture_date.trim().length===0){
+      toast.error("Manufacture date cannot be empty");
+    } else if(expiry_date.trim().length===0){
+      toast.error("Expiry date cannot be empty");
+    } else {
+      const data = { product_name, item_no, category, quantity, Manufacture_date, expiry_date };
+      api
+        .post("/medicine/medicineIn/save", data)
+        .then((res) => {
+          if (res.data.success) {
+            this.setState({
+              product_name: "", item_no: "", category: "",
+              quantity: "", Manufacture_date: "", expiry_date: "",
+            });
+            toast.success("Medicine added to inventory");
+          }
+        })
+        .catch(() => toast.error("Failed to add medicine"));
+    }};
   render() {
     return (
       <div className="main-container">
@@ -96,7 +80,7 @@ export default class AddMed extends React.Component {
           </div>
           <div className="inventory-half">
             <div className="inventory-item">
-              <label className="inventory-label" for="name">
+              <label className="inventory-label" htmlFor="product_name">
                 PRODUCT NAME
               </label>
               <input
@@ -110,7 +94,7 @@ export default class AddMed extends React.Component {
               />
             </div>
             <div className="inventory-item">
-              <label className="inventory-label" for="email">
+              <label className="inventory-label" htmlFor="item_no">
                 ITEM NO
               </label>
               <input
@@ -126,7 +110,7 @@ export default class AddMed extends React.Component {
           </div>
           <div className="inventory-half">
             <div className="inventory-item">
-              <label className="inventory-label" for="name">
+              <label className="inventory-label" htmlFor="product_name">
                 CATEGORY
               </label>
               <input
@@ -141,7 +125,7 @@ export default class AddMed extends React.Component {
             </div>
 
             <div className="inventory-item">
-              <label className="inventory-label" for="name">
+              <label className="inventory-label" htmlFor="product_name">
                 QUANTITY
               </label>
               <input
@@ -157,7 +141,7 @@ export default class AddMed extends React.Component {
           </div>
           <div className="inventory-half">
             <div className="inventory-item">
-              <label className="inventory-label" for="name">
+              <label className="inventory-label" htmlFor="product_name">
                 MANUFACTURE DATE
               </label>
               <input
@@ -171,7 +155,7 @@ export default class AddMed extends React.Component {
               />
             </div>
             <div className="inventory-item">
-              <label className="inventory-label" for="name">
+              <label className="inventory-label" htmlFor="product_name">
                 EXPIRY DATE
               </label>
               <input
@@ -185,17 +169,14 @@ export default class AddMed extends React.Component {
               />
             </div>
           </div>
-          <a href="/">
-            <button
-              href="/"
-              type="submit"
-              className="btn btn-primary"
-              id="invbtn"
-              onClick={this.onSubmit}
-            >
-              Add medicines
-            </button>
-          </a>
+          <button
+            type="submit"
+            className="btn btn-primary"
+            id="invbtn"
+            onClick={this.onSubmit}
+          >
+            Add Medicine
+          </button>
         </form>
       </div>
     );

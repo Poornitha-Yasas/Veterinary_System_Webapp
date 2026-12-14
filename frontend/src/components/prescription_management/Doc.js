@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {useParams,useNavigate } from "react-router-dom";
 import axios from 'axios';
 import "../styles/anushka_css/UserPrescription.css";
-import BlueCross from "./image/BlueCross.png"
+import { BlueCrossLogo } from "../common/BrandSvg";
 
 
 export default function Prescr() {
@@ -90,7 +90,7 @@ export default function Prescr() {
 
             <div className='heder-container'>
               <div id="imageId">
-            <img src={BlueCross} alt="BlueCross" width="100px"/>
+            <BlueCrossLogo size={52} />
             </div>
               </div>
             <div  className='heder-container'>

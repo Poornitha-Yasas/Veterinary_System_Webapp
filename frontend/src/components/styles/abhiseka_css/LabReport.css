@@ -1,42 +1,46 @@
-.Lreport{
-    /* text-align: center; */
-    margin-left: auto;
-  margin-right: auto;
-  width: 80%;
-
+/* Lab Report — Compact Zero-Scroll Dark Theme */
+.Lreport {
+  margin: 6px auto;
+  width: 100%;
+  max-width: 1200px;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--vet-shadow-md);
 }
 
-.box{
-    
-   
-    
+.reporthead {
+  text-align: center;
+  margin: 0 0 8px;
+  font-size: 1.15rem;
 }
 
-#reportbody{
-    align-content: center;
+.logo01 {
+  height: 46px;
+  width: 46px;
+  margin: 0 auto 6px;
+  display: block;
+  object-fit: contain;
 }
 
-.reporthead{
-    text-align: center;
+.dwnbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #38bdf8;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--vet-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
 }
 
-.logo01{
-    height: 150px;
-    width: 150px;
-    margin-left: auto;
-    margin-right: auto;
-    display: block;
-    
-}
-
-
-.dwnbtn{
-    width: 80%;
-    background-color: #70baff;
-    border-color: #70baff;
-    margin-left: 130px;
-    margin-top: 200px;
-    border: none;
-    padding: 12px 30px;
-    cursor: pointer;
+.dwnbtn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
 }

@@ -2,7 +2,11 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
+import "./components/styles/theme.css";
+import { initTheme } from "./utils/theme";
 import reportWebVitals from './reportWebVitals';
+
+initTheme();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

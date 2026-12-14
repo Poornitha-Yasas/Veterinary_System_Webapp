@@ -43,6 +43,7 @@ router.post('/add',(req,res) => {
         }).catch((err) => {
     
             console.log(err)
+            res.status(400).json({ error: err.message })
     
         })
 
@@ -117,7 +118,7 @@ router.get("/get/:date",(req,res)=>{
 router.put("/update/:id", async(req,res) => {
 
     let appointmentId = req.params.id;
-    const {name, nic, email, contactNo, petName, petType, date, reasonsFrVisits, availbaleAppointments, doctorId, doctorName} = req.body;
+    const {name, nic, email, contactNo, petName, petId, petType, date, reasonFrVisit, availableAppointmentSlot, doctorId, doctorName} = req.body;
 
     const updateAppointment = {
 
@@ -126,10 +127,11 @@ router.put("/update/:id", async(req,res) => {
         email,
         contactNo,
         petName,
+        petId,
         petType,
         date,
-        reasonsFrVisits,
-        availbaleAppointments,
+        reasonFrVisit,
+        availableAppointmentSlot,
         doctorId,
         doctorName
 

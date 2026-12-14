@@ -1,0 +1,760 @@
+/* ==========================================================================
+   Theme Switcher Button (Dark & Light Modes)
+   ========================================================================== */
+
+.vet-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  background: rgba(16, 30, 51, 0.88);
+  color: #e0f2fe;
+  font-family: var(--vet-font-display);
+  font-size: 0.81rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.vet-theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #fbbf24;
+  transition: transform 0.25s ease;
+}
+
+.vet-theme-toggle:hover {
+  border-color: #38bdf8;
+  background: rgba(37, 99, 235, 0.28);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.22);
+}
+
+.vet-theme-toggle:hover .vet-theme-toggle-icon {
+  transform: rotate(18deg) scale(1.08);
+}
+
+.vet-topbar .vet-theme-toggle {
+  padding: 4px 11px;
+  font-size: 0.75rem;
+}
+
+.vet-login-theme-float {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 30;
+}
+
+/* ==========================================================================
+   Light Blue Clinical Theme — Activated via <html data-theme="light">
+   ========================================================================== */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --vet-bg: #eef6ff;
+  --vet-bg-subtle: #f5faff;
+  --vet-surface: #ffffff;
+  --vet-surface-alt: #f0f7ff;
+  --vet-tint: #e3f1ff;
+  --vet-tint-hover: #d2e9ff;
+  --vet-primary: #2b8ae8;
+  --vet-primary-light: #60aef9;
+  --vet-primary-soft: #93c9fc;
+  --vet-primary-dark: #1866b8;
+  --vet-navy: #0f355c;
+  --vet-text: #1e3a5f;
+  --vet-text-muted: #5b7a9d;
+  --vet-border: #d5e6f8;
+  --vet-border-strong: #b4d4f4;
+  --vet-success: #16a34a;
+  --vet-success-bg: #eafaf0;
+  --vet-danger: #dc3545;
+  --vet-danger-bg: #fff1f2;
+  --vet-shadow-sm: 0 2px 10px rgba(24, 102, 184, 0.06);
+  --vet-shadow-md: 0 8px 24px rgba(24, 102, 184, 0.09);
+  --vet-shadow-lg: 0 18px 40px rgba(24, 102, 184, 0.14);
+}
+
+[data-theme="light"] .vet-theme-toggle {
+  background: #ffffff;
+  border-color: #b7d7f8;
+  color: #0f355c;
+  box-shadow: 0 3px 10px rgba(24, 102, 184, 0.08);
+}
+
+[data-theme="light"] .vet-theme-toggle-icon {
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-theme-toggle:hover {
+  background: #e6f2ff;
+  border-color: #2b8ae8;
+  color: #0f355c;
+}
+
+/* ---------- Light Animated Ambient Backdrop ---------- */
+[data-theme="light"] .vet-ambient-bg {
+  background: linear-gradient(160deg, #f5faff 0%, #e7f3ff 52%, #dbeeff 100%);
+}
+
+[data-theme="light"] .vet-ambient-grid {
+  background-image:
+    radial-gradient(rgba(43, 138, 232, 0.2) 1px, transparent 1px),
+    linear-gradient(to right, rgba(43, 138, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(43, 138, 232, 0.05) 1px, transparent 1px);
+}
+
+[data-theme="light"] .vet-orb-1 {
+  background: radial-gradient(circle, rgba(96, 174, 249, 0.45) 0%, rgba(147, 201, 252, 0.14) 60%, transparent 75%);
+  opacity: 0.55;
+}
+
+[data-theme="light"] .vet-orb-2 {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(125, 211, 252, 0.12) 60%, transparent 75%);
+  opacity: 0.5;
+}
+
+[data-theme="light"] .vet-orb-3 {
+  background: radial-gradient(circle, rgba(99, 179, 237, 0.3) 0%, rgba(191, 219, 254, 0.1) 65%, transparent 75%);
+  opacity: 0.45;
+}
+
+[data-theme="light"] .vet-particle {
+  background: rgba(43, 138, 232, 0.45);
+  box-shadow: 0 0 8px rgba(43, 138, 232, 0.45);
+}
+
+/* ---------- Light Global Typography, Forms & Controls ---------- */
+[data-theme="light"] label,
+[data-theme="light"] .payment-label,
+[data-theme="light"] .labupdate label,
+[data-theme="light"] .reservationupdate label,
+[data-theme="light"] .fun,
+[data-theme="light"] .inventory-label,
+[data-theme="light"] #medicinelable,
+[data-theme="light"] #reportlable,
+[data-theme="light"] #advicegivenLable,
+[data-theme="light"] .vet-login-field label {
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .form-control,
+[data-theme="light"] input[type="text"],
+[data-theme="light"] input[type="email"],
+[data-theme="light"] input[type="password"],
+[data-theme="light"] input[type="number"],
+[data-theme="light"] input[type="date"],
+[data-theme="light"] input[type="Date"],
+[data-theme="light"] input[type="time"],
+[data-theme="light"] input[type="tel"],
+[data-theme="light"] input[type="search"],
+[data-theme="light"] input[type="phone"],
+[data-theme="light"] select,
+[data-theme="light"] textarea,
+[data-theme="light"] .search-box,
+[data-theme="light"] .payment-input,
+[data-theme="light"] input.doctor,
+[data-theme="light"] input.nurse,
+[data-theme="light"] input.doc,
+[data-theme="light"] input.nur,
+[data-theme="light"] .inventory-half-item,
+[data-theme="light"] .vet-login-input,
+[data-theme="light"] #search-payment-id,
+[data-theme="light"] #search-appointment-id,
+[data-theme="light"] .date-search-box {
+  background-color: #f5faff !important;
+  border-color: #b4d4f4 !important;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] ::placeholder {
+  color: #7c97b8 !important;
+}
+
+[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #0f355c;
+}
+
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] input:focus,
+[data-theme="light"] select:focus,
+[data-theme="light"] textarea:focus,
+[data-theme="light"] .search-box:focus,
+[data-theme="light"] .vet-login-input:focus {
+  background-color: #ffffff !important;
+  border-color: #2b8ae8 !important;
+  box-shadow: 0 0 0 3.5px rgba(43, 138, 232, 0.16) !important;
+}
+
+[data-theme="light"] .form-control[readonly],
+[data-theme="light"] input[readonly],
+[data-theme="light"] #PID,
+[data-theme="light"] #payDate,
+[data-theme="light"] #ApNum,
+[data-theme="light"] #ApDate {
+  background-color: #ebf3fc !important;
+  color: #5b7a9d !important;
+  border-color: #d2e4f6 !important;
+}
+
+/* ---------- Light Buttons ---------- */
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn-success,
+[data-theme="light"] #submit-btn,
+[data-theme="light"] #petSubmit-btn,
+[data-theme="light"] #myBtn2,
+[data-theme="light"] #btn9,
+[data-theme="light"] .addBtn,
+[data-theme="light"] .updateBtn,
+[data-theme="light"] .dwnbtn,
+[data-theme="light"] .reportbtn,
+[data-theme="light"] .vet-login-submit,
+[data-theme="light"] button:not([class]) {
+  background: linear-gradient(135deg, #3b9eff 0%, #227ee0 100%) !important;
+  border-color: #227ee0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(43, 138, 232, 0.26);
+}
+
+[data-theme="light"] .btn-outline-primary,
+[data-theme="light"] #edit-btn,
+[data-theme="light"] .generateBtn {
+  background: #e5f2ff !important;
+  border-color: #60aef9 !important;
+  color: #1866b8 !important;
+}
+
+[data-theme="light"] .btn-outline-primary:hover,
+[data-theme="light"] #edit-btn:hover,
+[data-theme="light"] .generateBtn:hover {
+  background: #2b8ae8 !important;
+  border-color: #2b8ae8 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .btn-outline-danger,
+[data-theme="light"] #delete-btn,
+[data-theme="light"] .button-78 {
+  background: #fff1f2 !important;
+  border-color: #f7bfc6 !important;
+  color: #dc3545 !important;
+}
+
+[data-theme="light"] .btn-outline-danger:hover,
+[data-theme="light"] #delete-btn:hover,
+[data-theme="light"] .button-78:hover {
+  background: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .btn-outline-info {
+  background: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+  color: #0369a1 !important;
+}
+
+[data-theme="light"] .btn-outline-success {
+  background: #eafaf0 !important;
+  border-color: #86efac !important;
+  color: #15803d !important;
+}
+
+/* ---------- Light Top Command Bar ---------- */
+[data-theme="light"] .vet-topbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom-color: #cde2f7;
+  box-shadow: 0 4px 16px rgba(24, 102, 184, 0.07);
+}
+
+[data-theme="light"] .vet-topbar-brand {
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .vet-topbar-sep {
+  color: #9bbce0;
+}
+
+[data-theme="light"] .vet-topbar-crumb {
+  color: #1866b8;
+  background: #e8f3ff;
+  border-color: #c5e0fb;
+}
+
+[data-theme="light"] .vet-live-pill {
+  color: #1866b8;
+  background: #eaf4ff;
+  border-color: #c7e1fb;
+}
+
+[data-theme="light"] .vet-topbar-btn {
+  background: #f4f9ff;
+  border-color: #c3defa;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .vet-topbar-btn:hover {
+  background: #e2f0ff;
+  border-color: #2b8ae8;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .vet-topbar-logout {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c !important;
+}
+
+[data-theme="light"] .vet-topbar-logout:hover {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff !important;
+}
+
+/* ---------- Light Sidebar Navigation ---------- */
+[data-theme="light"] .nav_main_container,
+[data-theme="light"] .vet-workspace-frame:has(.nav_main_container) .nav_main_container {
+  background: linear-gradient(180deg, rgba(235, 245, 255, 0.96) 0%, rgba(217, 236, 255, 0.96) 60%, rgba(203, 229, 255, 0.96) 100%) !important;
+  border-right-color: #b7d7f7;
+  color: #0f355c;
+  box-shadow: 4px 0 20px rgba(24, 102, 184, 0.06);
+}
+
+[data-theme="light"] .nav_header {
+  border-bottom-color: rgba(43, 138, 232, 0.18);
+}
+
+[data-theme="light"] .nav_heading_text {
+  color: #0f355c;
+}
+
+[data-theme="light"] .nav_link_section {
+  color: #3f6e9e;
+}
+
+[data-theme="light"] .nav_link_wrapper {
+  color: #174575;
+}
+
+[data-theme="light"] .nav_link_wrapper svg {
+  color: #2b8ae8;
+}
+
+[data-theme="light"] .nav_link_wrapper:hover {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #0f355c;
+}
+
+[data-theme="light"] .active .nav_link_wrapper,
+[data-theme="light"] .active > div {
+  background: linear-gradient(135deg, #3b9eff 0%, #227ee0 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(43, 138, 232, 0.28);
+}
+
+[data-theme="light"] .nav_section_label {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .nav_footer_panel {
+  border-top-color: rgba(43, 138, 232, 0.2);
+}
+
+[data-theme="light"] .nav_dept_chip {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: #c5e0fb;
+  color: #174575 !important;
+}
+
+[data-theme="light"] .nav_dept_chip svg {
+  color: #2b8ae8;
+}
+
+[data-theme="light"] .nav_dept_chip:hover {
+  background: #ffffff;
+  border-color: #2b8ae8;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .nav_dept_chip.is-current {
+  background: #e1f0ff;
+  border-color: #2b8ae8;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .nav_status_card {
+  background: #eafaf0;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+/* ---------- Light Control Dashboard ---------- */
+[data-theme="light"] .vet-dashboard-header {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #d3e6f9;
+}
+
+[data-theme="light"] .vet-brand-logo-wrap {
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 4px 10px rgba(24, 102, 184, 0.22));
+}
+
+[data-theme="light"] .vet-brand-kicker {
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-brand-title {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-doctor-badge {
+  background: linear-gradient(135deg, #edf6ff 0%, #dff0ff 100%);
+  border-color: #c3e0fb;
+}
+
+[data-theme="light"] .vet-doctor-name {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-doctor-role {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-logout-btn {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+[data-theme="light"] .vet-logout-btn:hover {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+[data-theme="light"] .vet-stat-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #d5e6f8;
+}
+
+[data-theme="light"] .vet-stat-label {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-stat-value {
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-modules-section {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #d5e6f8;
+}
+
+[data-theme="light"] .vet-section-heading h2 {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-section-heading p {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-module-card {
+  background: #ffffff;
+  border-color: #d7e9fc;
+  box-shadow: 0 3px 12px rgba(24, 102, 184, 0.05);
+}
+
+[data-theme="light"] .vet-module-card:hover {
+  border-color: #60aef9;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%);
+  box-shadow: 0 16px 36px rgba(24, 102, 184, 0.14);
+}
+
+[data-theme="light"] .vet-module-icon {
+  background: linear-gradient(135deg, #e1f1ff 0%, #c8e5ff 100%);
+  border-color: #b7dafc;
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-module-tag {
+  color: #1866b8;
+  background: #ebf5ff;
+  border-color: #cce4fc;
+}
+
+[data-theme="light"] .vet-module-title {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-module-desc {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-module-cta {
+  color: #2b8ae8;
+}
+
+[data-theme="light"] .vet-dashboard-footer {
+  color: #5b7a9d;
+}
+
+/* ---------- Light Portal Login ---------- */
+[data-theme="light"] .vet-login-card {
+  background: #ffffff;
+  border-color: #cfe4fa;
+  box-shadow: 0 20px 50px rgba(24, 102, 184, 0.14);
+}
+
+[data-theme="light"] .vet-login-banner {
+  background: linear-gradient(135deg, #52a9ff 0%, #2b8ae8 55%, #1d72cc 100%);
+}
+
+[data-theme="light"] .vet-login-logo-wrap {
+  background: transparent;
+}
+
+[data-theme="light"] .vet-login-error {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #b91c1c;
+}
+
+[data-theme="light"] .vet-login-footer {
+  border-top-color: #e6f0fb;
+}
+
+[data-theme="light"] .vet-login-back {
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-login-hint {
+  color: #1866b8;
+  background: #edf6ff;
+  border-color: #d5e8fc;
+}
+
+/* ---------- Light Headers, Tables & Cards ---------- */
+[data-theme="light"] .order-section-one-left h3,
+[data-theme="light"] #createlab h1,
+[data-theme="light"] .main-container > .card-body.bg-light h1,
+[data-theme="light"] .title_add,
+[data-theme="light"] .title_addnur h2,
+[data-theme="light"] .title_upda,
+[data-theme="light"] .title_update,
+[data-theme="light"] .invH2,
+[data-theme="light"] .course-name {
+  color: #0f355c;
+}
+
+[data-theme="light"] .table thead th,
+[data-theme="light"] #app-table th,
+[data-theme="light"] #table-head-container {
+  background: linear-gradient(180deg, #dff0ff 0%, #cfe7ff 100%) !important;
+  color: #0f355c !important;
+  border-bottom-color: #b4d4f4 !important;
+}
+
+[data-theme="light"] .order-table-header-col-1,
+[data-theme="light"] .table-head {
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .table tbody td,
+[data-theme="light"] .table tbody th {
+  border-top-color: #edf4fc !important;
+  color: #1e3a5f !important;
+}
+
+[data-theme="light"] .order-table-row,
+[data-theme="light"] .payment-display-container {
+  background-color: #ffffff;
+}
+
+[data-theme="light"] .order-table-row:nth-child(even) {
+  background-color: #f8fbff;
+}
+
+[data-theme="light"] .order-table-row:hover,
+[data-theme="light"] .payment-display-container:hover {
+  background-color: #e8f4ff !important;
+}
+
+[data-theme="light"] .order-table-col-1 a {
+  color: #1866b8;
+}
+
+[data-theme="light"] .details-container {
+  border-bottom-color: #edf4fc;
+}
+
+/* ---------- Light Payment & Prescription Details ---------- */
+[data-theme="light"] .payment-main-component-sub {
+  background: linear-gradient(155deg, #e4f2ff 0%, #cde7ff 100%);
+  border-color: #b5d8fa;
+}
+
+[data-theme="light"] #payment-header {
+  color: #0f355c;
+}
+
+[data-theme="light"] .payment-component-about {
+  background: #ffffff;
+  border-color: #d5e6f8;
+}
+
+[data-theme="light"] .payment-fee {
+  color: #0f355c;
+}
+
+[data-theme="light"] #addressId h5 {
+  color: #1866b8;
+}
+
+[data-theme="light"] .header-main,
+[data-theme="light"] .title_add,
+[data-theme="light"] .title_addnur,
+[data-theme="light"] .title_upda,
+[data-theme="light"] .title_update,
+[data-theme="light"] .invH2 {
+  border-bottom-color: #e3f1ff;
+}
+
+[data-theme="light"] .div-main-container hr {
+  border-top-color: #d5e6f8;
+}
+
+/* ---------- Light Bottom Department Quick Hub ---------- */
+[data-theme="light"] .vet-module-hub-inner {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #cfe3f8;
+  box-shadow: 0 10px 28px rgba(24, 102, 184, 0.09);
+}
+
+[data-theme="light"] .vet-hub-badge {
+  background: linear-gradient(135deg, #e1f1ff 0%, #c8e5ff 100%);
+  border-color: #b4d8fa;
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-hub-title {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-hub-sub {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-ecg-line {
+  stroke: #2b8ae8;
+  filter: drop-shadow(0 0 4px rgba(43, 138, 232, 0.45));
+}
+
+[data-theme="light"] .vet-hub-action-card {
+  background: #f8fbff;
+  border-color: #d5e6f8;
+}
+
+[data-theme="light"] .vet-hub-action-card:hover {
+  background: #edf6ff;
+  border-color: #2b8ae8;
+  box-shadow: 0 8px 20px rgba(24, 102, 184, 0.12);
+}
+
+[data-theme="light"] .vet-hub-action-card.is-current {
+  background: linear-gradient(135deg, #e3f2ff 0%, #d4ebff 100%);
+  border-color: #60aef9;
+}
+
+[data-theme="light"] .vet-hub-action-top {
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-hub-action-title {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-hub-action-desc {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-hub-metric {
+  background: #f2f8ff;
+  border-color: #d4e6f8;
+}
+
+[data-theme="light"] .vet-hub-metric-label {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-hub-metric-val {
+  color: #1866b8;
+}
+
+[data-theme="light"] .vet-hub-pill-link {
+  background: #f4f9ff;
+  border-color: #c7e0fb;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .vet-hub-pill-link:hover {
+  background: #e1f0ff;
+  border-color: #2b8ae8;
+  color: #0f355c !important;
+}
+
+[data-theme="light"] .vet-hub-pill-link.is-current {
+  background: linear-gradient(135deg, #3b9eff 0%, #227ee0 100%);
+  border-color: #227ee0;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .vet-hub-stat-chip {
+  background: #eff6ff;
+  border-color: #cde3fa;
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-hub-stat-chip strong {
+  color: #1866b8;
+}
+
+/* ---------- Light Scrollbar & Pagination ---------- */
+[data-theme="light"] .vet-pagination-bar {
+  background: #ffffff;
+  border-color: #d5e6f8;
+}
+
+[data-theme="light"] .vet-page-btn {
+  background: #f4f9ff;
+  border-color: #c3defa;
+  color: #1e3a5f;
+}
+
+[data-theme="light"] .vet-page-btn:hover:not(:disabled) {
+  background: #e1f0ff;
+  border-color: #2b8ae8;
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-page-btn.is-active {
+  background: linear-gradient(135deg, #3b9eff 0%, #227ee0 100%);
+  border-color: #227ee0;
+  color: #ffffff;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #eaf4ff;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #a8cef5;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #60aef9;
+}

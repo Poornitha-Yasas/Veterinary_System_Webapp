@@ -1,49 +1,45 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 // import "../CSS/style.css";
 import NavBar from './StaffNav';
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 
 export default function DocView() {
   const [Doctor, setDoctor] = useState([]);
 
   
-  function refreshpage() {
-      window.location.reload(false);
-  }   
-    
   useEffect(() => {
-    function getdoctor() {
-   
-      axois.get("http://localhost:8000/doctors/doctor/")
-        .then((res) => {
-          console.log(res.data);
-          setDoctor(res.data.existingPosts);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getdoctor();
+    api.get("/doctors/doctor/")
+      .then((res) => {
+        setDoctor(res.data.existingPosts || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load doctors");
+      });
   }, []);
-  //
-  const deleteData = (e) => {
-    var result = window.confirm("Do you want to Delete?",refreshpage());
 
-    if (result == true) {
-      axois
-        .delete(`http://localhost:8000/doctors/doctor/delete/${e._id}`)
-        .then((res) => {})
-        .catch((e) => {
-          alert(e);
-        });
-    } else {
-      e.preventDefault();
-    }
+  const deleteData = async (doc) => {
+    const ok = await confirmDialog({
+      title: "Delete Doctor",
+      message: `Remove ${doc.docName} from the doctors roster?`,
+      confirmText: "Delete",
+    });
+    if (!ok) return;
+    api
+      .delete(`/doctors/doctor/delete/${doc._id}`)
+      .then(() => {
+        setDoctor((prev) => prev.filter((item) => item._id !== doc._id));
+        toast.success("Doctor removed");
+      })
+      .catch(() => {
+        toast.error("Failed to remove doctor");
+      });
   };
   
   const [serQuary,setSerQuary]=useState("");
@@ -51,6 +47,13 @@ export default function DocView() {
   function searchDoc(event){
         setSerQuary(event.target.value);
   }
+
+  const filteredDoctors = (Doctor || []).filter((d) =>
+    (d.docName || "").toLowerCase().includes(serQuary.toLowerCase()) ||
+    (d.specialization || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredDoctors, 7);
   
   return (
     <div className="main-container">
@@ -70,7 +73,7 @@ export default function DocView() {
             </div>
      
             <div className="order-section-two-container">     
-                <table Class = "table">
+                <table className="table">
                     <thead id="app-table">
 
                         <tr >
@@ -81,7 +84,7 @@ export default function DocView() {
                             <th className="order-table-header-col-1" scope="col">SPECIALIZATION</th>
                             <th className="order-table-header-col-1" scope="col">EXPERIENCE</th>
                             <th className="order-table-header-col-1" scope="col">SALARY</th>
-                            <th className="order-table-header-col-1" scope="col">----------ACTION---------</th>
+                            <th className="order-table-header-col-1" scope="col">ACTION</th>
                            
 
                         </tr>
@@ -89,12 +92,10 @@ export default function DocView() {
                     </thead>
 
                     <tbody>
-                    {Doctor && Doctor.filter(Doctor =>
-                      Doctor.docName.includes(serQuary)
-                    ).map((Doctor, index) =>(
+                    {pageItems.map((Doctor, index) =>(
                         <tr className="order-table-row" key = {Doctor._id}>
 
-                            <th className="order-table-col-1" scope="row">{index+1}</th>                          
+                            <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>                          
                             <td className="order-table-col-1">{Doctor.docName}</td>
                             <td className="order-table-col-1">{Doctor.docID}</td>
                             <td className="order-table-col-1">{Doctor.age}</td>
@@ -103,19 +104,14 @@ export default function DocView() {
                             <td className="order-table-col-1">{Doctor.salary}</td>
                             
                             <td id="action-button">
-                              <a href={"/Updatedoc/"+ Doctor._id} style={{textDecoration:'none'}}>
-                                <button id="table-button" className="btn btn-outline-primary btn-sm" >
+                              <Link to={"/Updatedoc/"+ Doctor._id} style={{textDecoration:'none'}}>
+                                <button type="button" id="table-button" className="btn btn-outline-primary btn-sm" >
                                     <i className="fas fa-edit" ></i>&nbsp;Edit
                                 </button>
-                              </a>
-                              &nbsp;
-                              <a href="#">
-                                <button id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(Doctor)}}>
-                                    <i className="fas fa-trash-alt"></i>&nbsp;Delete
-                                </button>
-                              </a>
-                              
-                             
+                              </Link>
+                              <button type="button" id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(Doctor)}}>
+                                  <i className="fas fa-trash-alt"></i>&nbsp;Delete
+                              </button>
                             </td>
 
                         </tr>
@@ -123,6 +119,14 @@ export default function DocView() {
                     </tbody>
                 </table>
             </div>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
             {/* <a className="b11" href="/AddDocter"><button type="button" class="btn btn-outline-success"> ADD DOCTOR</button></a> */}
         </div>
     </div>

@@ -1,6 +1,7 @@
 import React , {useState,useEffect} from 'react';
-import axios from 'axios';
 import {useParams,useNavigate } from "react-router-dom";
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
  import NavBar from './StaffNav';
  import "../styles/ranugi_css/Updatedoc.css"
 
@@ -16,29 +17,27 @@ export default function Update(){
     
     
     useEffect(()=>{
-      axios.get(`http://localhost:8000/Doctors/doctor/`+id)
+      api.get(`/doctors/doctor/${id}`)
         .then((getData)=>{
-            
             setname(getData.data.doctor.docName);
             setid(getData.data.doctor.docID);
             setag(getData.data.doctor.age);
             setspec(getData.data.doctor.specialization);
             setexp(getData.data.doctor.experience);
             setsal(getData.data.doctor.salary);
-            
-            // console.log(getData.data.supplier.supplier_name);
         })
-    },[])
+    },[id])
 
-    const sendDataToAPI =()=>{
+    const sendDataToAPI =(e)=>{
+        e.preventDefault();
         const data = {docName,docID,age,specialization,experience,salary}
-        axios.put(`http://localhost:8000/doctors/doctor/update/${id}`,data)
-        .then((res)=>{
-            alert("Update Successfull");  
+        api.put(`/doctors/doctor/update/${id}`,data)
+        .then(()=>{
+            toast.success("Doctor updated successfully");  
             navigate(-1);   
         })
-        .catch((err)=>{
-            alert("Update Unsuccessfull");
+        .catch(()=>{
+            toast.error("Failed to update doctor");
         })
     }
  
@@ -52,40 +51,35 @@ export default function Update(){
             </div>
             <div className="Dochalf">
               <div className="Docitem">
-             
-                <label for="name">DOCTOR NAME</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="doc" type="text" name="docName" id = "name" value={docName} onChange={(e) => setname(e.target.value)} required />
-              </div><br/>
+                <label htmlFor="docName">DOCTOR NAME</label>
+                <input className="doc" type="text" name="docName" id="docName" value={docName} onChange={(e) => setname(e.target.value)} required />
+              </div>
               <div className="Docitem">
-                <label for="email" >DOCTOR ID</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="doc" type="text" id = "email" name="docID" value={docID} onChange={(e) => setid(e.target.value)} required />
-                
-              </div><br/>
+                <label htmlFor="docID">DOCTOR ID</label>
+                <input className="doc" type="text" id="docID" name="docID" value={docID || ""} onChange={(e) => setid(e.target.value)} required />
+              </div>
             </div>
             <div className="Dochalf">
-                <div className="Docitem">
-                  <label for="name">AGE</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doc" type="text" id = "name"  name="age" value={age} onChange={(e) => setag(e.target.value)} required/>
-                </div><br/>
-                
-              
               <div className="Docitem">
-              <label for="name">SPECIALIZATION</label>&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doc" type="text" id = "name"  name="specialization"   value={specialization} onChange={(e) => setspec(e.target.value)} required/>
-            </div><br/>
+                <label htmlFor="age">AGE</label>
+                <input className="doc" type="text" id="age" name="age" value={age} onChange={(e) => setag(e.target.value)} required />
+              </div>
+              <div className="Docitem">
+                <label htmlFor="specialization">SPECIALIZATION</label>
+                <input className="doc" type="text" id="specialization" name="specialization" value={specialization} onChange={(e) => setspec(e.target.value)} required />
+              </div>
             </div>
             <div className="Dochalf">
-            <div className="Docitem">
-              <label for="name">EXPERIENCE</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doc" type="text" id = "name"  name="experience"  value={experience} onChange={(e) => setexp(e.target.value)} required/>
-            </div><br/>
-            <div className="Docitem">
-              <label for="name">SALARY</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doc" type="text" id = "name"  name="salary"  value={salary} onChange={(e) => setsal(e.target.value)} required/>
-            </div><br/>
-            
+              <div className="Docitem">
+                <label htmlFor="experience">EXPERIENCE</label>
+                <input className="doc" type="text" id="experience" name="experience" value={experience} onChange={(e) => setexp(e.target.value)} required />
+              </div>
+              <div className="Docitem">
+                <label htmlFor="salary">SALARY</label>
+                <input className="doc" type="text" id="salary" name="salary" value={salary} onChange={(e) => setsal(e.target.value)} required />
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary" id="btn9" onClick={sendDataToAPI}>UPDATE</button>
+            <button type="submit" className="btn btn-primary" id="btn9" onClick={sendDataToAPI}>UPDATE</button>
         
         
         </form> 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#bg)" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M25.5 13 H38.5 A3.5 3.5 0 0 1 42 16.5 V22 H47.5 A3.5 3.5 0 0 1 51 25.5 V38.5 A3.5 3.5 0 0 1 47.5 42 H42 V47.5 A3.5 3.5 0 0 1 38.5 51 H25.5 A3.5 3.5 0 0 1 22 47.5 V42 H16.5 A3.5 3.5 0 0 1 13 38.5 V25.5 A3.5 3.5 0 0 1 16.5 22 H22 V16.5 A3.5 3.5 0 0 1 25.5 13 Z" fill="url(#cross)"/>
+  <g fill="#1d4ed8">
+    <path d="M32 32.5 C28.6 32.5 26 35.4 26 38.1 C26 40 27.6 41.2 29.5 41.2 C30.6 41.2 31.3 40.7 32 40.7 C32.7 40.7 33.4 41.2 34.5 41.2 C36.4 41.2 38 40 38 38.1 C38 35.4 35.4 32.5 32 32.5 Z"/>
+    <ellipse cx="24.2" cy="30.6" rx="2.3" ry="3" transform="rotate(-18 24.2 30.6)"/>
+    <ellipse cx="29.3" cy="27.2" rx="2.3" ry="3.1" transform="rotate(-6 29.3 27.2)"/>
+    <ellipse cx="34.7" cy="27.2" rx="2.3" ry="3.1" transform="rotate(6 34.7 27.2)"/>
+    <ellipse cx="39.8" cy="30.6" rx="2.3" ry="3" transform="rotate(18 39.8 30.6)"/>
+  </g>
+</svg>

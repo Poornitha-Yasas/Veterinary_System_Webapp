@@ -1,38 +1,37 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
-//Creating schema
+// Creating schema
 const Schema = mongoose.Schema;
 const paymentSchema = new Schema({
-
-    owner_name : {
-        type : String,
-        require : true
-    },
-    email : {
-        type : String,
-        require : true
-    },
-    contact_number : {
-        type : String,
-        require : true
-    },
-    pet_name : {
-        type : String,
-        require : true
-    },
-    appointment_number : {
-        type : String,
-        require : true
-    },
-    appointment_date : {
-        type : Date,
-        require : true
-    }
+  owner_name: {
+    type: String,
+    required: true,
+  },
+  email: {
+    type: String,
+    required: true,
+  },
+  contact_number: {
+    type: String,
+    required: true,
+  },
+  pet_name: {
+    type: String,
+    required: true,
+  },
+  appointment_number: {
+    type: String,
+    required: true,
+  },
+  appointment_date: {
+    type: Date,
+    required: true,
+  },
 });
 
-//Auto Genarate createAt & updateAt fields
-paymentSchema.set('timestamps', true);
+// Auto Generate createdAt & updatedAt fields
+paymentSchema.set("timestamps", true);
 
-//Exporting schema to the DB
-const PaymentModel = mongoose.model('paymentModel', paymentSchema);
-export default PaymentModel;
+// Exporting schema to the DB
+const PaymentModel = mongoose.model("paymentModel", paymentSchema);
+module.exports = PaymentModel;

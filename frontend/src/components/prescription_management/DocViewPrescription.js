@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import {useParams,useNavigate } from "react-router-dom";
-import axios from 'axios';
+import { Link, useParams, useNavigate } from "react-router-dom";
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
+import NavBar from "./PrescriptionNavBar";
+import "../styles/common.css";
 import "../styles/anushka_css/UserPrescription.css";
-import BlueCross from "./image/BlueCross.png"
+import { BlueCrossLogo } from "../common/BrandSvg";
 
 
 export default function Prescr() {
@@ -29,69 +32,59 @@ export default function Prescr() {
 
   
 
-  //read prescription details
   useEffect(()=>{
-    axios.get(`http://localhost:8000/prescriptions/prescription/`+id)
+    api.get(`/prescriptions/prescription/${id}`)
     .then((getDataa)=>{
-        
       setme(getDataa.data.prescription.medicine);
       setlab(getDataa.data.prescription.labreport);
       setadvice(getDataa.data.prescription.advicegiven);
       setDate(getDataa.data.prescription.date);
       setdocid(getDataa.data.prescription.docid);
-       //console.log(getData.data.prescription.petid);
     })
-},[])
+  },[id])
 
-
-
-  //read pet profile details
   useEffect(()=>{
-    axios.get(`http://localhost:8000/profile/profiles/`+petid)
+    api.get(`/profile/profiles/${petid}`)
     .then((getData)=>{
-    
         setname(getData.data.profiles.pet_name);
         setbreed(getData.data.profiles.breed);
         setPhonenumber(getData.data.profiles.phone_number);
         setage(getData.data.profiles.pet_age);
         setcaddress(getData.data.profiles.address);
-       
-        //   console.log(getData.data.profiles._id);
     })
-},[])
- const giveID = (_id)=>{
-  localStorage.setItem('ID',_id)
- }
+  },[petid])
 
- const sendDataToAPI =()=>{
+ const sendDataToAPI =(e)=>{
+  e.preventDefault();
   const data = {medicine,labreport,advicegiven,date}
-  axios.put(`http://localhost:8000/prescriptions/prescription/update/${id}`,data)
-  .then((res)=>{
-      alert("Update Successful");  
+  api.put(`/prescriptions/prescription/update/${id}`,data)
+  .then(()=>{
+      toast.success("Prescription updated successfully");  
       navigate(-1);   
   })
-  .catch((err)=>{
-      alert("Update successful");
-      
+  .catch(()=>{
+      toast.error("Failed to update prescription");
   })
 }
 
  return (
-  <body className="main-body">
+  <div className="main-container">
+    <NavBar />
+    <div className="main-body">
     <div className="div-main-container">
       
       <form>   
 <div className='header-main'>
         <div className='heder-container'>
-            <label for="docid">Doctor ID:</label>  &nbsp;  
+            <label htmlFor="docid">Doctor ID:</label>
             <input type="text" id="docid" name="docid" value={docid} readOnly onChange={(event)=>{
                 setdocid(event.target.value);
             }} required/>
-            </div><br/>
+            </div>
 
             <div className='heder-container'>
               <div id="imageId">
-            <img src={BlueCross} alt="BlueCross" width="100px"/>
+            <BlueCrossLogo size={52} />
             </div>
               </div>
             <div  className='heder-container'>
@@ -108,78 +101,74 @@ export default function Prescr() {
        </div>
             
             <div className='petid-container'>
-            <label for="petid"></label>  &nbsp;  
-            <input type="text" id="petid" name="petid" hidden value= {id} required/>
-            </div><br/><hr/><br/>
+            <input type="text" id="petid" name="petid" hidden value={id} required/>
+            </div>
 
             <div className='pet-name-container'>
-            <label for="pet_name"><b>Patient Name(Pet):</b></label>  &nbsp;  
+            <label htmlFor="pet_name"><b>Patient Name (Pet):</b></label>
             <input type="text" id="pet_name"  value={pet_name}  name="pet_name" readOnly onChange={(event)=>{
                 setname(event.target.value);
             }} required/>
-            </div><br/>
+            </div>
 
             <div className='breed-container'>
-            <label for="breed"><b>Pet Breed:</b></label>  &nbsp;  
+            <label htmlFor="breed"><b>Pet Breed:</b></label>
             <input type="text" id="breed" value={breed} name="breed" readOnly onChange={(event)=>{
                 setbreed(event.target.value);
             }} required/>
-            </div><br/>
+            </div>
 
             <div className='phone-number-container'>
-            <label for="phone_number"><b>Owner Contact No:</b></label>  &nbsp;  
+            <label htmlFor="phone_number"><b>Owner Contact No:</b></label>
             <input type="text" id="phone_number" value={phone_number} name="phone_number" readOnly onChange={(event)=>{
                 setPhonenumber(event.target.value);
             }} required/>
-            </div><br/>
+            </div>
 
             <div className='pet-age-container'>
-            <label for="pet_age"><b>Age:</b></label>  &nbsp;  
+            <label htmlFor="pet_age"><b>Age:</b></label>
             <input type="text" id="pet_age" value={pet_age} name="pet_age" readOnly onChange={(event)=>{
                 setage(event.target.value);
             }} required/>
-            </div><br/>
-
-         
+            </div>
 
             <div className="medicin-container">
-              <label id="medicinelable"for="medicine"><b>Medicine:</b></label> &nbsp;
+              <label id="medicinelable" htmlFor="medicine"><b>Medicine:</b></label>
               <textarea id="medicine" name="medicine"  value={medicine} rows="8" cols="50" onChange={(event)=>{
                 setme(event.target.value);
-              }} required/><br/><br/>
+              }} required/>
             </div>
 
             <div className="lab-report-container">
-              <label id="reportlable" for="labreport"><b>Lab Report:</b></label> &nbsp;
+              <label id="reportlable" htmlFor="labreport"><b>Lab Report:</b></label>
               <textarea id="labreport" name="labreport"  value={labreport} rows="8" cols="50" onChange={(event)=>{
                 setlab(event.target.value);
-              }} required/><br/><br/>
-              
+              }} required/>
             </div>
             
             <div className="advice-given-container">
-              <label for="advicegiven" id="advicegivenLable"><b>Advice Given</b></label><br/><br/>
+              <label htmlFor="advicegiven" id="advicegivenLable"><b>Advice Given:</b></label>
               <textarea id="advicegiven" name="advicegiven"  value={advicegiven} rows="8" cols="50" onChange={(event)=>{
                 setadvice(event.target.value);
-              }} required/><br/><br/>
+              }} required/>
             </div>
    
             <div className="date-container">
-              <label for="date"><b>Date:</b></label>&nbsp;&nbsp;
-              <input type="Date" id="date" name="date"  value={date.split('T')[0]} onChange={(event)=>{
+              <label htmlFor="date"><b>Date:</b></label>
+              <input type="Date" id="date" name="date"  value={date ? date.split('T')[0] : ""} onChange={(event)=>{
                 setDate(event.target.value);
-              }} required/><br/><br/>
+              }} required/>
             </div>
-            <button class="btn btn-outline-primary" type="submit" id="saveBtn" onClick={sendDataToAPI} >Update</button>
+            <button className="btn btn-outline-primary" type="submit" id="saveBtn" onClick={sendDataToAPI}>Update</button>
 
-        </form><br/><hr/><br/>
+        </form>
       
-        <a href="/DocViewAppoinment">
-          <button type="button" class="btn btn-outline-primary">Back</button>
-          
-        </a>
+        <Link to="/DocViewAppoinment">
+          <button type="button" className="btn btn-outline-primary">Back</button>
+        </Link>
       
     </div>
-  </body>
+    </div>
+  </div>
 )
 }

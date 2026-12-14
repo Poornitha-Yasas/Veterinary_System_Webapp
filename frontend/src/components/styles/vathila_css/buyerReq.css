@@ -1,44 +1,95 @@
+/* Inventory Buyer Requests Cards — Compact 3x2 Zero-Scroll Dark Theme */
+.card-wapper {
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px 0 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-content: start;
+  overflow: hidden;
+}
+
 #card {
-  padding: 25px;
-  margin: 20px;
-  width: 300px;
-  height: 200px;
-  border-top: 3px solid rgb(255, 0, 0);
-  background-color: rgb(105, 186, 240);
-  border-radius: 10px;
-  margin-left: 80px;
-  margin-top: 50px;
-}
-
-.button-68 {
-  background-color: #27ae60;
-  border-radius: 8px;
-  color: #fff;
-  cursor: pointer;
-  font-family: Inter, -apple-system, system-ui, "Segoe UI", Helvetica, Arial,sans-serif;
-  font-size: 16px;
-  font-weight: 300;
-  padding: 7px 10px;
-}
-
-.button-78{
-  background-color: #27ae60;
-  border-radius: 8px;
-  color: #fff;
-  cursor: pointer;
-  font-family: Inter, -apple-system, system-ui, "Segoe UI", Helvetica, Arial,sans-serif;
-  font-size: 16px;
-  font-weight: 300;
-  padding: 7px 10px;
-  margin-top: 10px;
-  position: relative;
-  left: 8rem;
-  bottom: 51.5px;
-  height:42px
-
+  padding: 10px 14px;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vet-border);
+  border-top: 2px solid #38bdf8;
+  background: var(--vet-surface);
+  border-radius: 12px;
+  box-shadow: var(--vet-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .course-name {
-  font-size: 20px;
+  font-family: var(--vet-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.card-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.button-68 {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid #34d399;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: var(--vet-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.button-68:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.34);
+}
+
+.button-78 {
+  position: static;
+  left: auto;
+  bottom: auto;
+  height: auto;
+  margin: 0;
+  background: var(--vet-danger-bg);
+  border: 1.5px solid rgba(251, 113, 133, 0.45);
+  border-radius: 8px;
+  color: #fda4af;
+  cursor: pointer;
+  font-family: var(--vet-font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  transition: all 0.16s ease;
+}
+
+.button-78:hover {
+  background: #e11d48;
+  border-color: #fb7185;
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .card-wapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

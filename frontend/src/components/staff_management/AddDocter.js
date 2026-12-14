@@ -1,5 +1,6 @@
 import React from 'react';
-import axios from 'axios';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
  import "../styles/header.css";
  import "../styles/common.css";
  import "../styles/retrieveTable.css";
@@ -51,22 +52,16 @@ export default class AddDocter extends React.Component{
     
         console.log(data)
     
-        axios.post("http://localhost:8000/doctors/doctor/save",data).then((res)=>{
-          if(res.data.success){
-            this.setState(
-              {
-                docName:"",
-                docID:"",
-                age:"",
-                specialization:"",
-                experience:"",
-                salary:"",
-                password:""
-              }
-    
-            )
-            alert("successfully added");
+        api.post("/doctors/doctor/save",data).then((res)=>{
+          if(res.status === 201 || res.data.success || res.data.message){
+            this.setState({
+              docName:"", docID:"", age:"", specialization:"",
+              experience:"", salary:"", password:""
+            })
+            toast.success("Doctor added successfully");
           }
+        }).catch((err)=>{
+          toast.error(err?.response?.data?.message || "Failed to add doctor");
         })
     
       
@@ -82,45 +77,39 @@ export default class AddDocter extends React.Component{
             </div>
             <div className="Dochalf">
               <div className="Docitem">
-             
-                <label for="name">Doctor Name</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="doctor" type="text" name="docName" id = "name" value={this.state.docName} onChange={this.handleInputChange} required />
-              </div><br/>
-              <div className="Dochalf">
-                <label for="docID" >Doctor ID</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="doctor" type="number" id = "docID" name="docID" value={this.state.docID} onChange={this.handleInputChange} required />
-                
-              </div><br/>
-            </div>
-            <div className="Dochalf">
-                <div className="Docitem">
-                  <label for="name">Age</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doctor" type="number" id = "name"  name="age"  value={this.state.age} onChange={this.handleInputChange} required/>
-                </div><br/>
-                
-              
+                <label htmlFor="docName">Doctor Name</label>
+                <input className="doctor" type="text" name="docName" id="docName" value={this.state.docName} onChange={this.handleInputChange} required />
+              </div>
               <div className="Docitem">
-              <label for="name">Specialization</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doctor" type="text" id = "name"  name="specialization"  value={this.state.specialization}  onChange={this.handleInputChange} required/>
-            </div><br/>
+                <label htmlFor="docID">Doctor ID</label>
+                <input className="doctor" type="number" id="docID" name="docID" value={this.state.docID} onChange={this.handleInputChange} required />
+              </div>
             </div>
             <div className="Dochalf">
-            <div className="Docitem">
-              <label for="name">Experience</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doctor" type="number" id = "name"  name="experience"  value={this.state.experience} onChange={this.handleInputChange} required/>
-            </div><br/>
-            <div className="Docitem">
-              <label for="name">Salary</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doctor" type="number" id = "name"  name="salary"  value={this.state.salary} onChange={this.handleInputChange} required/>
-            </div><br/>
-
-            <div className="Docitem">
-              <label for="password">Password</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="doctor" type="text" id = "password"  name="password"  value={this.state.password} onChange={this.handleInputChange} required/>
-            </div><br/>
-            
+              <div className="Docitem">
+                <label htmlFor="age">Age</label>
+                <input className="doctor" type="number" id="age" name="age" value={this.state.age} onChange={this.handleInputChange} required />
+              </div>
+              <div className="Docitem">
+                <label htmlFor="specialization">Specialization</label>
+                <input className="doctor" type="text" id="specialization" name="specialization" value={this.state.specialization} onChange={this.handleInputChange} required />
+              </div>
             </div>
-            <button href="/DoctorView/"  type="submit" class="btn btn-primary" id="btn9" onClick={this.onSubmit}>ADD DOCTOR</button>
+            <div className="Dochalf">
+              <div className="Docitem">
+                <label htmlFor="experience">Experience (Years)</label>
+                <input className="doctor" type="number" id="experience" name="experience" value={this.state.experience} onChange={this.handleInputChange} required />
+              </div>
+              <div className="Docitem">
+                <label htmlFor="salary">Salary</label>
+                <input className="doctor" type="number" id="salary" name="salary" value={this.state.salary} onChange={this.handleInputChange} required />
+              </div>
+              <div className="Docitem">
+                <label htmlFor="password">Password</label>
+                <input className="doctor" type="text" id="password" name="password" value={this.state.password} onChange={this.handleInputChange} required />
+              </div>
+            </div>
+            <button type="submit" className="btn btn-primary" id="btn9" onClick={this.onSubmit}>ADD DOCTOR</button>
              
         
          </form> 

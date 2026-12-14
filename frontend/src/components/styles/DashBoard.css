@@ -1,39 +1,336 @@
-.dashboard-header{
-    display: flex;
-    justify-content: center;   
-    background-color: rgb(255, 255, 255);
-    border-radius: 4px;
-    font-family:'Times New Roman', Times, serif;
-    color:#000000;
-    margin-left: 60px;
-    margin-right: 60px;
-    padding: 20px; 
-          
+/* ==========================================================================
+   Control Dashboard — Zero-Scroll 100vh Midnight Blue Theme
+   ========================================================================== */
+
+.vet-dashboard-page {
+  height: 100vh;
+  max-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  padding: 16px 24px 14px;
+  display: flex;
+  justify-content: center;
 }
-.main-dashboard{
-    background-color: rgb(255, 255, 255);
-    margin: 60px;
-    padding: 40px;
-    border-radius: 4px;
- 
-    
+
+.vet-dashboard-shell {
+  width: 100%;
+  max-width: 1260px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
 }
-.dashboard-btn{
-    width: 230px;
-    height: 200px;
-    margin: 40px;
-    font-size: 24px;
-    background-color: rgb(111, 186, 255);
-    border-radius: 20px;
-    margin-left: 55px;
-    border-color: rgb(0, 0, 0);
-    font-family:'Times New Roman', Times, serif;
-    
+
+/* Header */
+.vet-dashboard-header {
+  flex-shrink: 0;
+  background: rgba(16, 30, 51, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid #1f3658;
+  border-radius: 16px;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--vet-shadow-md);
 }
-.dashboard-btn:hover{
-    background-color: rgba(0, 145, 255, 0.744);
-    border-radius: 20px;
-    border-color: #ff0000;
-    cursor: pointer;
-    
+
+.vet-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vet-brand-logo-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(14, 165, 233, 0.3));
+}
+
+.vet-brand-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vet-brand-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+
+.vet-brand-title {
+  margin: 0;
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.15;
+}
+
+.vet-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vet-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  font-family: var(--vet-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vet-logout-btn:hover {
+  background: #e11d48;
+  border-color: #fb7185;
+  color: #ffffff;
+}
+
+.vet-doctor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(14, 165, 233, 0.14) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  padding: 7px 14px;
+}
+
+.vet-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+  flex-shrink: 0;
+}
+
+.vet-doctor-name {
+  font-family: var(--vet-font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: #f1f5f9;
+  line-height: 1.15;
+}
+
+.vet-doctor-role {
+  font-size: 0.71rem;
+  color: #93c5fd;
+  font-weight: 500;
+}
+
+/* Live Stats Strip */
+.vet-stats-strip {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vet-stat-pill {
+  background: rgba(16, 30, 51, 0.84);
+  border: 1px solid #1d3252;
+  border-radius: 13px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--vet-shadow-sm);
+}
+
+.vet-stat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8ea6c4;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vet-stat-value {
+  font-family: var(--vet-font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #38bdf8;
+  line-height: 1;
+}
+
+/* Modules Grid — fills remaining height neatly with zero overflow */
+.vet-modules-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(13, 25, 44, 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid #1d3252;
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: var(--vet-shadow-md);
+  overflow: hidden;
+}
+
+.vet-section-heading {
+  flex-shrink: 0;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vet-section-heading h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #f8fafc;
+}
+
+.vet-section-heading p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #8ea6c4;
+}
+
+.vet-modules-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vet-module-link {
+  text-decoration: none !important;
+  color: inherit;
+  display: block;
+  min-height: 0;
+}
+
+.vet-module-card {
+  height: 100%;
+  background: linear-gradient(180deg, #12223a 0%, #0e1c31 100%);
+  border: 1px solid #21395c;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(2, 6, 18, 0.28);
+}
+
+.vet-module-card:hover {
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+  background: linear-gradient(180deg, #162b4a 0%, #11223b 100%);
+  box-shadow: 0 12px 26px rgba(14, 165, 233, 0.18);
+}
+
+.vet-module-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.vet-module-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(56, 189, 248, 0.2) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #60a5fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.vet-module-icon svg {
+  font-size: 22px !important;
+}
+
+.vet-module-card:hover .vet-module-icon {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+}
+
+.vet-module-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.vet-module-title {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.vet-module-desc {
+  margin: 0 0 8px;
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: #8ea6c4;
+  flex: 1;
+  overflow: hidden;
+}
+
+.vet-module-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--vet-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #38bdf8;
+  transition: gap 0.2s ease;
+}
+
+.vet-module-card:hover .vet-module-cta {
+  gap: 9px;
+  color: #7dd3fc;
+}
+
+/* Footer */
+.vet-dashboard-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  color: #6d88aa;
+  font-weight: 500;
 }

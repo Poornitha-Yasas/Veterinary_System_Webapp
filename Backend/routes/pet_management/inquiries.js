@@ -98,7 +98,7 @@ router.delete('/inquiries/delete/:id',(req,res) =>{
 
     inquiry.findByIdAndRemove(req.params.id).exec((err,deletedinquiries)=>{
 
-        if(err) return res.status(400).listenerCount({
+        if(err) return res.status(400).json({
 
             message:"Delete unsuccesful",err
 

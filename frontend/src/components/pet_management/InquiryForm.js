@@ -1,11 +1,13 @@
 import React, { useState, useEffect} from 'react';
-import axios from 'axios';
+import { Link, useParams, useNavigate } from 'react-router-dom';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
 import NavBar from './PetNavBar';
 import "../styles/common.css";
 import "../styles/pavani_css/Newform.css";
-import { useParams } from 'react-router-dom';
 
 export default function Use_profile() {
+  const navigate = useNavigate();
 
   
   //Getting input values
@@ -37,33 +39,23 @@ export default function Use_profile() {
         inquiry
     }
     
-    //passing data to the DB
-    axios.post("http://localhost:8000/inquiries/save", newinquiry).then(()=>{
-
-      alert("Inquiry  is successful add",refreshPage());
-      console.log(newinquiry);
-
+    api.post("/inquiry/inquiries/save", newinquiry).then(()=>{
+      toast.success("Inquiry submitted successfully");
+      navigate("/ViewInquiries");
     }).catch((err)=>{
-
-      alert("Error: Inquiry not added");
+      toast.error("Error: Inquiry could not be submitted");
       console.log(err);
-
     })
 
   }
   useEffect(()=>{
-    axios.get(`http://localhost:8000/profiles/`+id)
+    api.get(`/profile/profiles/${id}`)
     .then((getData)=>{
-        
         setO_name(getData.data.profiles.pet_owner_name);
         setp_number(getData.data.profiles.phone_number);
         sete_address(getData.data.profiles.email_address);
-        
-       
-
-        // console.log(getData.data.profiles.email_address);
     })
-},[])
+  },[id])
 const ownerid = id;
 
 console.log(ownerid);
@@ -92,87 +84,48 @@ console.log(ownerid);
                           <form onSubmit={sendData}>
 
                             
-                          <div className="row">
-                                  <div className="col-md-6">
-                                    <div className="form-group">
-                    
-                                      <input type="text" id="ownerid" name="ownerid" hidden value={ownerid} class="form-control" 
-                                   />
-                                     
-                                    </div>
-                                  </div>
-                            </div>    
-
+                            <input type="hidden" id="ownerid" name="ownerid" value={ownerid} />
                             <div className="controls">
-                            
                               <div className="row">
-                                  <div className="col-md-6">
-                                    <div className="form-group">
-                                      <label htmlFor="o_name">Pet Owner Name </label><br/>
-                                      <input type="text" id="o_name" name="o_name" value={o_name} class="form-control" readOnly onChange={(event)=>{
-
-                                         setO_name(event.target.value);
-
-                                      }}  required />
-                                     
-                                    </div>
-                                  </div>
-                                 
-
-
-                              <div className="row">
-
-                                <div className="col-md-6">
+                                <div className="col-md-4">
                                   <div className="form-group">
-                                    <label htmlFor="e_address">Email</label><br/>
-                                    <input type="email" id="e_address" name="e_address"  value={e_address}  class="form-control" onChange={(event)=>{
-
-                                      sete_address(event.target.value);
-
-                                    }} required />
-                                    
+                                    <label htmlFor="o_name">Pet Owner Name</label>
+                                    <input type="text" id="o_name" name="o_name" value={o_name} className="form-control" readOnly required />
                                   </div>
                                 </div>
-
-                                <div className="col-md-6">
+                                <div className="col-md-4">
+                                  <div className="form-group">
+                                    <label htmlFor="e_address">Email</label>
+                                    <input type="email" id="e_address" name="e_address" value={e_address} className="form-control" onChange={(event) => sete_address(event.target.value)} required />
+                                  </div>
+                                </div>
+                                <div className="col-md-4">
                                   <div className="form-group">
                                     <label htmlFor="p_number">Contact No</label>
-                                    <input type="text" id="p_number" name="p_number" value={p_number} class="form-control" onChange={(event)=>{
-
-                                      setp_number(event.target.value);
-
-                                    }} required />
-                                     <br></br>
+                                    <input type="text" id="p_number" name="p_number" value={p_number} className="form-control" onChange={(event) => setp_number(event.target.value)} required />
                                   </div>
                                 </div>
-
                               </div>
 
                               <div className="row">
-
-                                <div className="col-md-6">
+                                <div className="col-md-12">
                                   <div className="form-group">
-                                    <label htmlFor="inquiry">INQUIRY </label><br/>
-                                    <textarea  rows="3" cols="50" id="inquiry" name="inquiry" class="form-control" onChange={(event)=>{
-
-                                      setinquiry(event.target.value);
-
-                                    }} required />
-                                    <br></br>
+                                    <label htmlFor="inquiry">INQUIRY</label>
+                                    <textarea rows="3" cols="50" id="inquiry" name="inquiry" className="form-control" onChange={(event) => setinquiry(event.target.value)} required />
                                   </div>
                                 </div>
-                             
-                                <div class="col-md-12">
-                                  <input type="submit" id="submit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="Submit"></input>
-                                  
-                                </div>
-                                <br></br>
-                                
-                                <a href="/viewPets"><button type="button" class="btn btn-outline-primary" style={{marginTop:'30px'}}>Back</button></a>
+                              </div>
 
-                             </div>
-                            
-                             </div>
+                              <div className="row" style={{ marginTop: "6px" }}>
+                                <div className="col-md-8">
+                                  <input type="submit" id="submit-btn" className="btn btn-success btn-send pt-2 btn-block" value="Submit" />
+                                </div>
+                                <div className="col-md-4">
+                                  <Link to="/viewPets" style={{ textDecoration: "none" }}>
+                                    <button type="button" className="btn btn-outline-primary btn-send pt-2 btn-block">Back</button>
+                                  </Link>
+                                </div>
+                              </div>
                             </div>
                           </form>
                         </div>

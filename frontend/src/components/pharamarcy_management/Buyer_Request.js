@@ -1,8 +1,11 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import NavBar from "./MedicineNav";
 
 export default function Buyer_Request() {
+  const navigate = useNavigate();
   // Getting input values
   const [medicineid, setmedicineid] = useState("");
   const [medicinename, setmedicinename] = useState("");
@@ -21,15 +24,14 @@ export default function Buyer_Request() {
       status,
     };
 
-    //passing data to the DB
-    axios
-      .post("http://localhost:8000/requests/request/save", newRequest)
+    api
+      .post("/requests/request/save", newRequest)
       .then(() => {
-        alert("Request send successful");
-        console.log(newRequest);
+        toast.success("Stock request sent successfully");
+        navigate("/View_Request");
       })
       .catch((err) => {
-        alert(" insert is unsuccessful");
+        toast.error("Error: Could not send stock request");
         console.log(err);
       });
   }
@@ -55,92 +57,37 @@ export default function Buyer_Request() {
                     <form onSubmit={sendData}>
                       <div className="controls">
                         <div className="row">
-
+                          <div className="col-md-4">
                             <div className="form-group">
                               <label htmlFor="name">Medicine ID</label>
-                              <br />
-                              <input
-                                type="number"
-                                id="name"
-                                name="name"
-                                class="form-control"
-                                onChange={(event) => {
-                                  setmedicineid(event.target.value);
-                                }}
-                                required
-                              /><br/>
+                              <input type="number" id="name" name="name" className="form-control" onChange={(event) => setmedicineid(event.target.value)} required />
                             </div>
-                          
-
+                          </div>
+                          <div className="col-md-4">
                             <div className="form-group">
                               <label htmlFor="nic">Medicine Name</label>
-                              <br />
-                              <input
-                                className="form-input"
-                                type="text"
-                                id="nic"
-                                name="nic"
-                                class="form-control"
-                                onChange={(event) => {
-                                  setmedicinename(event.target.value);
-                                }}
-                                required
-                              />
-                            <br/>
+                              <input type="text" id="nic" name="nic" className="form-control" onChange={(event) => setmedicinename(event.target.value)} required />
+                            </div>
+                          </div>
+                          <div className="col-md-4">
+                            <div className="form-group">
+                              <label htmlFor="category">Quantity</label>
+                              <input type="text" id="category" name="category" className="form-control" onChange={(event) => setquantity(event.target.value)} required />
+                            </div>
                           </div>
                         </div>
 
-                        <div className="row">
-                            <div className="form-group">
-                              <label htmlFor="category">Quantity</label>
-                              <br />
-                              <input
-                                type="text"
-                                id="category"
-                                name="category"
-                                class="form-control"
-                                onChange={(event) => {
-                                  setquantity(event.target.value);
-                                }}
-                                required
-                              />
-                            </div>
-                            <br/>
-
-                          {/* <div className="col-md-6">
-                            <div className="form-group">
-                              <label htmlFor="contactNo">NULL</label>
-                              <input
-                                type="text"
-                                id="contactNo"
-                                name="contactNo"
-                                class="form-control"
-                                onChange={(event) => {
-                                  setquantity(event.target.value);
-                                }}
-                                required
-                              />
-                            </div>
-                          </div> */}
-                        </div><br/>
-
+                        <div className="row" style={{ marginTop: "8px" }}>
+                          <div className="col-md-8">
+                            <input type="submit" id="submit-btn" className="btn btn-success btn-send pt-2 btn-block" value="Send Request" />
+                          </div>
+                          <div className="col-md-4">
+                            <Link to="/MedicineCode" style={{ textDecoration: "none" }}>
+                              <button type="button" className="btn btn-outline-primary btn-send pt-2 btn-block">All Medicines</button>
+                            </Link>
+                          </div>
                         </div>
-                        <div class="col-md-12">
-                                <input type="submit" id="submit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="Send Request"></input>
-              
-              <a href="/medicineCode">
-                
-              <button type="button" className="allmedibtn" id="button-34">All Medicines</button>
-              
-              
-              
-            </a>
-            
-
-            {/* <div class="col-md-12">
-            <input type="submit" id="submit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="All Medicines"></input>
-            </div> */}
-                              </div>
+                      </div>
                             
                           </form>
                         </div>

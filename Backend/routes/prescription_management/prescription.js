@@ -111,7 +111,7 @@ router.put('/prescription/update/:id',(req,res) =>{
 //delete
 router.delete('/prescription/delete/:id',(req,res) =>{
     Prescription.findByIdAndRemove(req.params.id).exec((err,deletedPrescription)=>{
-        if(err) return res.status(400).listenerCount({
+        if(err) return res.status(400).json({
             message:"Delete unsuccesful",err
         });
 

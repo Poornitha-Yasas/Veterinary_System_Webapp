@@ -1,35 +1,51 @@
-.table-clo1{
-    margin-left: 30px;
-    padding: 10px;
-}
-.reportbtn{
-    margin-top: 10px;
-    background-color:rgb(37, 180, 242);
-    margin-bottom:0px;
-}
-.med-view-report{
-    margin-left: 20px;
-    width: 80%;
-}
-.medicine-header-table-raw{
-    padding: 10px;
-}
-.table-clo12{
-    margin-left: 175px;
+/* Medicine Inventory & Pharmacy Report — Compact Zero-Scroll Dark Theme */
+.med-report-print {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto 8px;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: var(--vet-shadow-md);
 }
 
-.searchbox{
-    margin-top: 10px;
-}
-.med-report-print{
-    margin: 40px;
+.med-report-print br {
+  display: none;
 }
 
-.DashInv{
-    height: 100px;
-    width: 100px;
-    margin-left: auto;
-    margin-right: auto;
-    display: block;
-    
+.table-clo1 {
+  padding: 4px 6px;
+}
+
+.reportbtn {
+  margin-top: 0;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.med-view-report {
+  margin: 6px auto 0;
+  width: 100%;
+}
+
+.medicine-header-table-raw {
+  padding: 7px 6px;
+}
+
+.searchbox {
+  margin-top: 0;
+}
+
+.DashInv {
+  height: 44px;
+  width: 44px;
+  margin: 0 auto 6px;
+  display: block;
+  object-fit: contain;
 }

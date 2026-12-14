@@ -1,10 +1,13 @@
 import React, { useState } from "react";
-import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import NavBar from "./MedicineNav";
 import "../styles/common.css";
 import "../styles/yasas_css/form.css";
 
 export default function Add_Medicine() {
+  const navigate = useNavigate();
   // Getting input values
   const [medicineid, setmedicineid] = useState("");
   const [medicinename, setmedicinename] = useState("");
@@ -27,15 +30,14 @@ export default function Add_Medicine() {
       expire,
     };
 
-    //passing data to the DB
-    axios
-      .post("http://localhost:8000/pharamarcy/medicine/save", newPrescription)
+    api
+      .post("/pharamarcy/medicine/save", newPrescription)
       .then(() => {
-        alert("Medicine add successful");
-        console.log(newPrescription);
+        toast.success("Medicine added successfully");
+        navigate("/medicineDetails");
       })
       .catch((err) => {
-        alert(" insert is unsuccessful");
+        toast.error("Error: Could not add medicine");
         console.log(err);
       });
   }
@@ -69,7 +71,7 @@ export default function Add_Medicine() {
                                 type="number"
                                 id="medicineid"
                                 name="medicineid"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmedicineid(event.target.value);
                                 }}
@@ -87,7 +89,7 @@ export default function Add_Medicine() {
                                 type="text"
                                 id="medicinename"
                                 name="medicinename"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmedicinename(event.target.value);
                                 }}
@@ -106,7 +108,7 @@ export default function Add_Medicine() {
                                 type="text"
                                 id="category"
                                 name="category"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setcategory(event.target.value);
                                 }}
@@ -122,7 +124,7 @@ export default function Add_Medicine() {
                                 type="text"
                                 id="quantity"
                                 name="quantity"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setquantity(event.target.value);
                                 }}
@@ -143,7 +145,7 @@ export default function Add_Medicine() {
                                 type="date"
                                 id="manudate"
                                 name="manudate"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmanufacture(event.target.value);
                                 }}
@@ -159,7 +161,7 @@ export default function Add_Medicine() {
                                 type="date"
                                 id="expdate"
                                 name="expdate"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setexpire(event.target.value);
                                 }}
@@ -169,8 +171,8 @@ export default function Add_Medicine() {
                           </div>
                         </div>
 
-                        <div class="col-md-12">
-                                <input type="submit" id="submit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="ADD MEDICINE"></input>
+                        <div className="col-md-12">
+                                <input type="submit" id="submit-btn" className="btn btn-success btn-send pt-2 btn-block" value="ADD MEDICINE" />
                               </div>
                             
                           </form>

@@ -1,118 +1,86 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
-import { useNavigate } from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from "./MedNav";
 import "../styles/vathila_css/buyerReq.css";
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 export default function Request() {
   const [requests, setrequests] = useState([]);
-  const [id, setid] = useState("null");
-  const [Iquantity, setIquantity] = useState("");
-  const nav = useNavigate();
-  // function refreshpage() {
-  //   window.location.reload(true);
-  // }
 
   useEffect(() => {
-    axois
-      .get("http://localhost:8000/requests/request")
+    api
+      .get("/requests/request")
       .then((res) => {
-        // console.log(res.data.existingRequests);
-        if (res.data.existingRequests.status !== null) {
-          setrequests(res.data.existingRequests);
-        }
-        // setrequests(res.data.existingRequests);
+        setrequests(res.data.existingRequests || []);
       })
       .catch((err) => {
-        alert(err.message);
+        toast.error(err.message || "Failed to load buyer requests");
       });
   }, []);
 
-  useEffect(() => {
-    if (id !== "null") {
-      axois
-        .get(`http://localhost:8000/pharamarcy/medicine/${id}`)
-        .then((res) => {
-          // console.log(res.data.medicine.quantity);
-          setIquantity(res.data.medicine.quantity);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-  }, [id]);
+  const handleClicUpdate = async (Rquantity, medid, _id) => {
+    try {
+      const medRes = await api.get(`/pharamarcy/medicine/${medid}`);
+      const currentQty = Number(medRes.data.medicine?.quantity ?? 0);
+      const reqQty = Number(Rquantity);
 
-  const handleClicUpdate = (Rquantity, medid, _id) => {
-    // console.log(quantity);
-    console.log(id);
-    setid(medid);
-    if (Iquantity < Rquantity) {
-      // alert("No Enough Quantity ");
-    } else if (Iquantity >= Rquantity) {
-      const currentquantity = Iquantity - Rquantity;
-      const status = "approved";
-      const data = { currentquantity };
-      const data1 = { status };
-      const data2 = { Rquantity };
+      if (currentQty < reqQty) {
+        toast.error("Not enough quantity available in stock");
+        return;
+      }
 
-      axois
-        .put(`http://localhost:8000/pharamarcy/medicine/update/${id}`, data)
-        .then((res) => {
-          // alert("Buyer request completed");
-          axois
-            .put(`http://localhost:8000/inventory/medicines/value/${id}`,data2)
-            .then((res) => {
-              alert("updated")
-              // axois
-              //   .put(`http://localhost:8000/medicines/status/${id}`,data2)
-              //   .then((res) => {
-              //     alert("updated");
-              //   }).catch((err)=>{
-              //     console.log(err);
-              //   })
-              ///delete the request
-              axois
-                .put(`http://localhost:8000/requests/request/status/${_id}`, data1)
-                .then((res) => {
-                  window.location.reload();
-                  alert("request rejected");
-                  nav("/");
-                })
-                .catch((err) => {
-                  console.log(err);
-                });
-            })
-            .catch((err) => {
-              console.log(err);
-            });
-        })
-        .catch((err) => {
-          console.log(err);
-        });
+      const newQty = currentQty - reqQty;
+      await api.put(`/pharamarcy/medicine/update/${medid}`, {
+        quantity: newQty,
+      });
+      await api.put(`/requests/request/status/${_id}`, {
+        status: "approved",
+      });
+      setrequests((prev) => prev.filter((item) => item._id !== _id));
+      toast.success("Stock request approved");
+    } catch (err) {
+      console.log(err);
+      toast.error("Failed to approve request");
     }
   };
 
-  const handleClickdelete = (_id) => {
-    const status = "reject";
-    const data = { status };
-    axois
-      .put(`http://localhost:8000/requests/request/status/${_id}`, data)
-      .then((res) => {
-        alert("Delete");
-        window.location.reload(true);
+  const handleClickdelete = async (_id) => {
+    const ok = await confirmDialog({
+      title: "Reject Stock Request",
+      message: "Mark this pharmacy restock request as rejected?",
+      confirmText: "Reject",
+    });
+    if (!ok) return;
+    api
+      .put(`/requests/request/status/${_id}`, { status: "reject" })
+      .then(() => {
+        setrequests((prev) => prev.filter((item) => item._id !== _id));
+        toast.info("Stock request rejected");
+      })
+      .catch(() => {
+        toast.error("Failed to reject request");
       });
   };
+  const pendingRequests = (requests || []).filter((data) => data.status === "null");
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, pageItems } =
+    usePagination(pendingRequests, { mode: "cards" });
+
   return (
     <div className="main-container">
       <NavBar />
-      {/* <div className="body-container clearfix"> */}
-      <div className="card-wapper">
-        {requests.map((data, index) => (
-          <div key={index}>
-            {data.status === "null" ? (
+      <div className="body-container clearfix">
+        <div className="order-section-one-container">
+          <div className="order-section-one-left">
+            <h3>BUYER REQUESTS</h3>
+          </div>
+        </div>
+        <div className="card-wapper" style={{ padding: "4px 0 14px" }}>
+          {pageItems.map((data, index) => (
+            <div key={data._id || index}>
               <div id="card" className="card">
                 <h2 className="course-name">MEDICINE ID : {data.medicineid}</h2>
                 <div className="text-box-card">
@@ -124,9 +92,7 @@ export default function Request() {
                 <div className="card-button">
                   <div className="update-card-button">
                     <button
-                      class="button-68"
-                      // variant="outlined"
-                      // color="success"
+                      className="button-68"
                       onClick={() =>
                         handleClicUpdate(
                           data.quantity,
@@ -141,8 +107,6 @@ export default function Request() {
                   <div>
                     <button
                       className="button-78"
-                      // variant="outlined"
-                      // color="error"
                       onClick={() => handleClickdelete(data._id)}
                     >
                       REJECT
@@ -150,11 +114,20 @@ export default function Request() {
                   </div>
                 </div>
               </div>
-            ) : null}
-          </div>
-        ))}
+            </div>
+          ))}
+        </div>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+          mode="cards"
+          pageSizeOptions={[6, 9, 12, 15, 18]}
+        />
       </div>
-      {/* </div> */}
     </div>
   );
 }

@@ -1,28 +1,25 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
-import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from "./MedicineNav";
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 export default function Medicine_Details() {
   const [prescription, setprescription] = useState([]);
   // const [SearchKeyword, setSearchKeyword] = useState("");
 
   useEffect(() => {
-    function getAppoinments() {
-      axois
-        .get("http://localhost:8000/prescriptions/prescription/")
-        .then((res) => {
-          console.log(res.data.success);
-          setprescription(res.data.existingPosts);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getAppoinments();
+    api
+      .get("/prescriptions/prescription/")
+      .then((res) => {
+        setprescription(res.data.existingPosts || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load prescriptions");
+      });
   }, []);
 
   const [serQuary, setSerQuary] = useState("");
@@ -31,11 +28,12 @@ export default function Medicine_Details() {
     setSerQuary(event.target.value);
   }
 
-  //page refresh function
-
-  function refreshPage() {
-    window.location.reload(true);
-  }
+  const filteredPrescriptions = (prescription || []).filter((item) =>
+    (item._id || "").includes(serQuary) ||
+    (item.medicine || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredPrescriptions, 7);
 
   return (
     <div className="main-container">
@@ -43,8 +41,8 @@ export default function Medicine_Details() {
       <div className="body-container clearfix">
         <div className="order-section-one-container ">
           <div className="order-section-one-left ">
-            <h3 style={{ marginLeft: "25px", marginRight: "5px" }}>
-              View Doctor give Prescription
+            <h3>
+              PATIENT PRESCRIPTIONS
             </h3>
           </div>
           <div className="order-section-one-right">
@@ -58,7 +56,7 @@ export default function Medicine_Details() {
         </div>
 
         <div className="order-section-two-container">
-          <table Class="table">
+          <table className="table">
             <thead id="app-table">
               <tr>
                 <th className="order-table-header-col-1" scope="col">
@@ -68,7 +66,7 @@ export default function Medicine_Details() {
                   Reference Number
                 </th>
                 <th className="order-table-header-col-1" scope="col">
-                  Medine names
+                  Medicine Names
                 </th>
                 <th className="order-table-header-col-1" scope="col">
                   Date
@@ -77,17 +75,10 @@ export default function Medicine_Details() {
             </thead>
 
             <tbody>
-              {prescription
-                .filter(
-                  (prescription) =>
-                    prescription._id.includes(serQuary) ||
-                    prescription.medicine.toLowerCase().includes(serQuary) ||
-                    prescription.medicine.includes(serQuary)
-                )
-                .map((prescription, index) => (
+              {pageItems.map((prescription, index) => (
                   <tr className="order-table-row" key={prescription._id}>
                     <th className="order-table-col-1" scope="row">
-                      {index + 1}
+                      {startIndex + index + 1}
                     </th>
 
                     <td className="order-table-col-1">{prescription._id}</td>
@@ -95,13 +86,21 @@ export default function Medicine_Details() {
                       {prescription.medicine}
                     </td>
                     <td className="order-table-col-1">
-                      {prescription.date.split("T")[0]}
+                      {prescription.date ? prescription.date.split("T")[0] : ""}
                     </td>
                   </tr>
                 ))}
             </tbody>
           </table>
         </div>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
       </div>
     </div>
   );

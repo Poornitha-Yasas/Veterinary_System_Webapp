@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
-import Axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import "../styles/vathila_css/inventory.css";
 import NavBar from "./MedNav";
 
 export default function Update() {
   const navigate = useNavigate();
-  const { posts, setposts } = useState();
   const { id } = useParams();
   const [product_name, setnamee] = useState("");
   const [item_no, setitem] = useState();
@@ -16,35 +16,29 @@ export default function Update() {
   const [expiry_date, setexp] = useState("");
 
   useEffect(() => {
-    Axios.get(`http://localhost:8000/medicine/medicineIn/` + id).then(
-      (getData, res) => {
-        setnamee(getData.data.medicine.product_name);
-        setitem(getData.data.medicine.item_no);
-        setcatt(getData.data.medicine.category);
-        setquantity(getData.data.medicine.quantity);
-        setman(getData.data.medicine.Manufacture_date);
-        setexp(getData.data.medicine.expiry_date);
-        console.log(getData.data);
-      }
-    );
-  }, []);
+    api.get(`/medicine/medicineIn/${id}`).then((getData) => {
+      setnamee(getData.data.medicine.product_name);
+      setitem(getData.data.medicine.item_no);
+      setcatt(getData.data.medicine.category);
+      setquantity(getData.data.medicine.quantity);
+      setman(getData.data.medicine.Manufacture_date);
+      setexp(getData.data.medicine.expiry_date);
+    });
+  }, [id]);
 
-  const sendDataToAPI = () => {
+  const sendDataToAPI = (e) => {
+    e.preventDefault();
     const data = {
-      product_name,
-      item_no,
-      category,
-      quantity,
-      Manufacture_date,
-      expiry_date,
+      product_name, item_no, category, quantity, Manufacture_date, expiry_date,
     };
-    Axios.put(`http://localhost:8000/medicine/medicineIn/update/${id}`, data)
-      .then((res) => {
-        alert("Update Successful");
+    api
+      .put(`/medicine/medicineIn/update/${id}`, data)
+      .then(() => {
+        toast.success("Inventory item updated");
         navigate(-1);
       })
-      .catch((err) => {
-        alert("Update Unsuccessful");
+      .catch(() => {
+        toast.error("Failed to update inventory item");
       });
   };
 
@@ -71,7 +65,7 @@ export default function Update() {
             </div>
             <div className="inventory-half">
               <div className="inventory-item">
-                <label className="inventory-label" for="name">PRODUCT NAME</label>
+                <label className="inventory-label" htmlFor="product_name">PRODUCT NAME</label>
                 <input className="inventory-half-item"
                   type="text"
                   name="product_name"
@@ -82,9 +76,9 @@ export default function Update() {
                 />
               </div>
               <div className="inventory-item">
-                <label className="inventory-label" for="email">ITEM NO</label>
+                <label className="inventory-label" htmlFor="item_no">ITEM NO</label>
                 <input className="inventory-half-item"
-                  type="number"
+                  type="text"
                   id="email"
                   name="item_no"
                   value={item_no}
@@ -95,7 +89,7 @@ export default function Update() {
             </div>
             <div className="inventory-half">
               <div className="inventory-item">
-                <label className="inventory-label" for="name">CATEGORY</label>
+                <label className="inventory-label" htmlFor="category">CATEGORY</label>
                 <input className="inventory-half-item"
                   type="phone"
                   id="name"
@@ -107,7 +101,7 @@ export default function Update() {
               </div>
 
               <div className="inventory-item">
-                <label className="inventory-label" for="name">QUANTITY</label>
+                <label className="inventory-label" htmlFor="quantity">QUANTITY</label>
                 <input className="inventory-half-item"
                   type="number"
                   id="name"
@@ -120,23 +114,23 @@ export default function Update() {
             </div>
             <div className="inventory-half">
               <div className="inventory-item">
-                <label className="inventory-label" for="name">MANUFACTURE DATE</label>
+                <label className="inventory-label" htmlFor="Manufacture_date">MANUFACTURE DATE</label>
                 <input className="inventory-half-item"
                   type="date"
-                  id="name"
+                  id="Manufacture_date"
                   name="Manufacture_date"
-                  value={Manufacture_date.split("T")[0]}
+                  value={Manufacture_date ? Manufacture_date.split("T")[0] : ""}
                   onChange={(e) => setman(e.target.value)}
                   required
                 />
               </div>
               <div className="inventory-item">
-                <label className="inventory-label" for="name">EXPIRY DATE</label>
+                <label className="inventory-label" htmlFor="expiry_date">EXPIRY DATE</label>
                 <input className="inventory-half-item"
                   type="date"
-                  id="name"
+                  id="expiry_date"
                   name="expiry_date"
-                  value={expiry_date.split("T")[0]}
+                  value={expiry_date ? expiry_date.split("T")[0] : ""}
                   onChange={(e) => setexp(e.target.value)}
                   required
                 />
@@ -144,7 +138,7 @@ export default function Update() {
             </div>
             <button
               type="submit"
-              class="btn btn-primary"
+              className="btn btn-primary"
               id="invbtn"
               onClick={sendDataToAPI}
             >

@@ -1,125 +1,114 @@
-import React, { useRef } from 'react';
-import { useEffect,useState } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { useReactToPrint } from 'react-to-print';
-import axios from 'axios';
-import "../styles/abhiseka_css/LabReport.css"
-// import DashInv from "../images/DashInv.png";
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
+import NavBar from './LabsNavBar';
+import TablePagination, { usePagination } from '../common/TablePagination';
+import "../styles/common.css";
+import "../styles/header.css";
+import "../styles/retrieveTable.css";
+import "../styles/abhiseka_css/LabReport.css";
 
-export default function Staffreport({search,setSearch}){
-  
+export default function LabReport() {
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
   });
 
-  const [staffde, setstaffde] = useState([
-    {
-        petName:"",
-        petOwner:"",
-        doctor:"",
-        testType:"",
-        lab:"",
-        date:"",
-        time:"",
-        ownerContact:""
-    },
-  ]);
+  const [reservations, setReservations] = useState([]);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
-    function getdetails() {
-      axios
-        .get("http://localhost:8000/reservation/reservation")
-        .then((res) => {
-          console.log(res);
-          setstaffde(res.data.existingReservation);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
+    api
+      .get("/reservation/reservation")
+      .then((res) => {
+        setReservations(res.data.existingReservation || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load lab report");
+      });
+  }, []);
 
-    getdetails();
-  },[]);
-
-  const renderClass = (staffde, index) => {
-    return (
-
-      
-      <tr key={index} id="reportbody">
-        
-        
-        <td className="report-petname">{staffde.petName}</td>
-        <td className="report-petowner">{staffde.petOwner}</td>
-        <td className="report-doctor">{staffde.doctor}</td>
-        <td className="report-testtype">{staffde.testType}</td>
-        <td className="report-lab">{staffde.lab}</td>
-        <td className="report-date">{staffde.date}</td>
-        <td className="report-time">{staffde.time}</td>
-        <td className="report-contact">{staffde.ownerContact}</td>
-      </tr>
+  const filtered = [...reservations]
+    .reverse()
+    .filter((item) =>
+      (item.petName || "").toLowerCase().includes(query.toLowerCase()) ||
+      (item.petOwner || "").toLowerCase().includes(query.toLowerCase()) ||
+      (item.testType || "").toLowerCase().includes(query.toLowerCase())
     );
-  };
+
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filtered, 6);
+
+  const renderRow = (item, index) => (
+    <tr className="order-table-row" key={item._id || index}>
+      <th className="order-table-col-1" scope="row">{index + 1}</th>
+      <td className="order-table-col-1">{item.petName}</td>
+      <td className="order-table-col-1">{item.petOwner}</td>
+      <td className="order-table-col-1">{item.doctor}</td>
+      <td className="order-table-col-1">{item.testType}</td>
+      <td className="order-table-col-1">{item.lab}</td>
+      <td className="order-table-col-1">{item.date}</td>
+      <td className="order-table-col-1">{item.time}</td>
+      <td className="order-table-col-1">{item.ownerContact}</td>
+    </tr>
+  );
 
   return (
-      <div className="table-clo1">
-        
-    {/* <div className="table-clo1">
-      <div className="table-clo1">
-      <div className="table-clo1">
-      <div className="table-clo1 "> */}
-      
-      <div className="box">
-      
-      <input placeholder="Enter the pet name" className="searchbox" type="search" onChange={(e) => setSearch(e.target.value)}/>
-      </div>
-      <div ref={componentRef}>
-        <br></br>
-        <br></br>
-        <h2 className="reporthead">Laboratory Reservation Details Report</h2>
-        <br></br>
-        
-        {/* <div>
-          <img className='logo01' src={DashInv} alt="Logo01"/>
-          </div> */}
+    <div className="main-container">
+      <NavBar />
+      <div className="body-container clearfix">
+        <div className="order-section-one-container no-print">
+          <div className="order-section-one-left">
+            <h3 style={{ marginLeft: "18px" }}>LABORATORY RESERVATION REPORT</h3>
+          </div>
+          <div className="order-section-one-right" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <input
+              placeholder="Enter pet name"
+              className="search-box"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <button type="button" className="dwnbtn" onClick={handlePrint}>
+              <i className="fa fa-download"></i>&nbsp;Download PDF
+            </button>
+          </div>
+        </div>
 
-          
-
-        <br></br>
-        <table className="Lreport">
-            <thead className='lreporthd'>
+        <div ref={componentRef} className="order-section-two-container">
+          <table className="table">
+            <thead id="app-table">
               <tr>
-                <th>Pet Name</th>
-                <th>Owner</th>
-                <th>Doctor</th>
-                <th>Test</th>
-                <th>Lab</th>
-                <th>Date</th>
-                <th>Time</th>
-                <th>Contact No</th>
-              
+                <th className="order-table-header-col-1">#</th>
+                <th className="order-table-header-col-1">Pet Name</th>
+                <th className="order-table-header-col-1">Owner</th>
+                <th className="order-table-header-col-1">Doctor</th>
+                <th className="order-table-header-col-1">Test</th>
+                <th className="order-table-header-col-1">Lab</th>
+                <th className="order-table-header-col-1">Date</th>
+                <th className="order-table-header-col-1">Time</th>
+                <th className="order-table-header-col-1">Contact No</th>
               </tr>
             </thead>
-            <tbody id='repbody'>{staffde ?.reverse()
-                .filter((filteredStudents) =>
-                  filteredStudents.petName
-                    .toLowerCase()
-                    .includes(search.toLowerCase())
-                ).map(renderClass)}
-           
-                </tbody>
+            <tbody className="vet-screen-rows">
+              {pageItems.map((item, idx) => renderRow(item, startIndex + idx))}
+            </tbody>
+            <tbody className="vet-print-rows">
+              {filtered.map((item, idx) => renderRow(item, idx))}
+            </tbody>
           </table>
+        </div>
 
-          <br></br>
-        </div>
-        <div className="table-clo1">
-        <button className='dwnbtn' onClick={handlePrint}><i class="fa fa-download"></i> Download PDF</button>
-        
-        </div>
-        </div>
-        
-    //     </div>
-    //     </div>
-    // </div>
-    // </div>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
+      </div>
+    </div>
   );
-};
+}

@@ -1,65 +1,84 @@
-import mongoose from "mongoose";
-import paymentModel from "../models/paymentModel.js"
+const express = require("express");
+const mongoose = require("mongoose");
+const PaymentModel = require("../../models/paymentModel");
 
-//creating new payment
-export const createPayment = async(req, res)=>{
-    const payment = req.body;
-    const newPayment = new paymentModel(payment);
+const router = express.Router();
 
-    try {
-        await newPayment.save();
-        res.status(200).json(newPayment);
-    } catch (error) {
-        res.status(400).json({message: error.message});
+// Creating new payment
+router.post("/create", async (req, res) => {
+  const payment = req.body;
+  const newPayment = new PaymentModel(payment);
+
+  try {
+    await newPayment.save();
+    res.status(200).json(newPayment);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+// Getting all payments
+router.get("/", async (req, res) => {
+  try {
+    const findPayment = await PaymentModel.find();
+    res.status(200).json(findPayment);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+// Getting payment details using payment ID
+router.get("/get/:id", async (req, res) => {
+  const { id: _id } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(_id)) {
+    return res.status(400).send("Invalid Payment ID detected");
+  }
+
+  try {
+    const findPayment = await PaymentModel.findById(_id);
+    if (!findPayment) {
+      return res.status(404).json({ message: "Payment not found" });
     }
-}
+    res.status(200).json(findPayment);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
 
-//getting payments
-export const getPayment = async(req, res)=>{
-    try {
-        const findPayment = await paymentModel.find();
-        res.status(200).json(findPayment);
-    } catch (error) {
-        res.status(400).json({message: error.message});
-    }
-}
+// Updating payment
+router.patch("/update/:id", async (req, res) => {
+  const { id: _id } = req.params;
+  const payment = req.body;
 
-//updating payment
-export const updatePayment = async(req, res)=>{
-    const {id: _id} = req.params;
-    const payment = req.body;
+  if (!mongoose.Types.ObjectId.isValid(_id)) {
+    return res.status(400).send("Invalid Payment ID detected");
+  }
 
-    if(!mongoose.Types.ObjectId.isValid(_id))
-        return res.status(400).send('Invalid Payment ID detected');
-    
-    const updatedPayment = await paymentModel.findByIdAndUpdate(_id, payment, {new: true});
-
+  try {
+    const updatedPayment = await PaymentModel.findByIdAndUpdate(_id, payment, {
+      new: true,
+    });
     res.json(updatedPayment);
-}
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
 
-//deleting payment
-export const deletePayment = async(req, res)=>{
-    const {id: _id} = req.params;
+// Deleting payment
+router.delete("/delete/:id", async (req, res) => {
+  const { id: _id } = req.params;
 
-    if(!mongoose.Types.ObjectId.isValid(_id))
-        return res.status(400).send('Invalid Payment ID detected');
+  if (!mongoose.Types.ObjectId.isValid(_id)) {
+    return res.status(400).send("Invalid Payment ID detected");
+  }
 
-    await paymentModel.findByIdAndRemove(_id);
+  try {
+    await PaymentModel.findByIdAndRemove(_id);
+    res.json({ message: "payment deleted successfully" });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
 
-    res.json({message: 'payment deleted successfully'});
-}
-
-//Getting payment details using payment ID
-export const usingID = async(req, res)=>{
-    const {id: _id} = req.params;
-
-    if(!mongoose.Types.ObjectId.isValid(_id))
-        return res.status(400).send('Invalid Payment ID detected');
-
-    try {
-        const findPayment = await paymentModel.findById(_id);
-        res.status(200).json(findPayment);
-    } catch (error) {
-        res.status(400).json({message: error.message});
-    }
-};
+module.exports = router;

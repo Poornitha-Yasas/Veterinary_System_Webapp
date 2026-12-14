@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Toast Notifications, Confirm Dialog & Suspense Route Loader
+   ========================================================================== */
+
+.vet-toast-stack {
+  position: fixed;
+  top: 56px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: 360px;
+}
+
+.vet-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(13, 25, 44, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid #234066;
+  color: #f1f5f9;
+  box-shadow: 0 12px 30px rgba(2, 6, 18, 0.52);
+  font-family: var(--vet-font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  animation: vetToastSlide 0.22s ease both;
+}
+
+.vet-toast-success {
+  border-left: 3.5px solid #34d399;
+}
+.vet-toast-success .vet-toast-icon {
+  color: #34d399;
+}
+
+.vet-toast-error {
+  border-left: 3.5px solid #fb7185;
+}
+.vet-toast-error .vet-toast-icon {
+  color: #fb7185;
+}
+
+.vet-toast-info {
+  border-left: 3.5px solid #38bdf8;
+}
+.vet-toast-info .vet-toast-icon {
+  color: #38bdf8;
+}
+
+.vet-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.vet-toast-msg {
+  flex: 1;
+  line-height: 1.35;
+}
+
+.vet-toast-close {
+  border: none;
+  background: transparent;
+  color: #8ea6c4;
+  cursor: pointer;
+  padding: 2px;
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: none !important;
+}
+
+.vet-toast-close:hover {
+  color: #ffffff;
+  background: transparent !important;
+  transform: none !important;
+}
+
+@keyframes vetToastSlide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Confirm Modal ---------- */
+.vet-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(4, 10, 22, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: vetModalFade 0.16s ease both;
+}
+
+.vet-modal-card {
+  width: 100%;
+  max-width: 390px;
+  background: #101e33;
+  border: 1px solid #26436b;
+  border-radius: 16px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 24px 60px rgba(2, 6, 18, 0.65);
+  text-align: center;
+}
+
+.vet-modal-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vet-modal-badge-danger {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #fb7185;
+}
+
+.vet-modal-badge-primary {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+}
+
+.vet-modal-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.vet-modal-message {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  color: #9cb4d0;
+  line-height: 1.45;
+}
+
+.vet-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.vet-modal-btn {
+  height: 36px;
+  border-radius: 9px;
+  font-family: var(--vet-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vet-modal-cancel {
+  background: #0b1628;
+  border: 1px solid #244068;
+  color: #cbd5e1;
+}
+
+.vet-modal-cancel:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.vet-modal-confirm-danger {
+  background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+  border: 1px solid #fb7185;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.34);
+}
+
+.vet-modal-confirm-danger:hover {
+  filter: brightness(1.06);
+}
+
+.vet-modal-confirm-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.34);
+}
+
+.vet-modal-confirm-primary:hover {
+  filter: brightness(1.06);
+}
+
+@keyframes vetModalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Lazy Route Loader ---------- */
+.vet-route-loader {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #8ea6c4;
+  font-family: var(--vet-font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.vet-route-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(56, 189, 248, 0.2);
+  border-top-color: #38bdf8;
+  animation: vetSpin 0.75s linear infinite;
+}
+
+@keyframes vetSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Light Theme Overrides ---------- */
+[data-theme="light"] .vet-toast {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #c7e0fb;
+  color: #0f355c;
+  box-shadow: 0 10px 26px rgba(24, 102, 184, 0.14);
+}
+
+[data-theme="light"] .vet-toast-close {
+  color: #5b7a9d;
+}
+
+[data-theme="light"] .vet-toast-close:hover {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-modal-backdrop {
+  background: rgba(15, 53, 92, 0.34);
+}
+
+[data-theme="light"] .vet-modal-card {
+  background: #ffffff;
+  border-color: #cde3fa;
+  box-shadow: 0 20px 50px rgba(24, 102, 184, 0.2);
+}
+
+[data-theme="light"] .vet-modal-title {
+  color: #0f355c;
+}
+
+[data-theme="light"] .vet-modal-message {
+  color: #4f6f92;
+}
+
+[data-theme="light"] .vet-modal-cancel {
+  background: #f2f8ff;
+  border-color: #c3defa;
+  color: #1e3a5f;
+}
+
+[data-theme="light"] .vet-modal-cancel:hover {
+  background: #e2f0ff;
+  color: #0f355c;
+}

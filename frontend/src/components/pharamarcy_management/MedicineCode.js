@@ -1,31 +1,35 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
-import { Link, useParams } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from './MedicineNav';
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 export default function Medicine() {
   const [Medicine, setmedicine] = useState([]);
 
   useEffect(() => {
-    function getMedicine() {
-      axois
-        .get("http://localhost:8000/medicine/medicineIn/")
-        .then((res) => {
-          console.log(res.data.existingPosts);
-          setmedicine(res.data.existingPosts);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getMedicine();
+    api
+      .get("/medicine/medicineIn/")
+      .then((res) => {
+        setmedicine(res.data.existingPosts || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load medicines");
+      });
   }, []);
   //
 
   const [serQuary, setSerQuary] = useState("");
+
+  const filteredMedicine = (Medicine || []).filter((m) =>
+    (m.item_no || "").toLowerCase().includes(serQuary.toLowerCase()) ||
+    (m.product_name || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredMedicine, 7);
 
   return (
     <div className="main-container">
@@ -43,7 +47,7 @@ export default function Medicine() {
         </div>
 
         <div className="order-section-two-container">
-          <table Class="table">
+          <table className="table">
             <thead id="app-table">
               <tr>
                 <th className="order-table-header-col-1" scope="col">
@@ -62,14 +66,10 @@ export default function Medicine() {
             </thead>
 
             <tbody>
-              {Medicine.filter(
-                (Medicine) =>
-                  Medicine.item_no.includes(serQuary) ||
-                  Medicine.item_no.toLowerCase().includes(serQuary)
-              ).map((Medicine, index) => (
+              {pageItems.map((Medicine, index) => (
                 <tr className="order-table-row" key={Medicine._id}>
                   <th className="order-table-col-1" scope="row">
-                    {index + 1}
+                    {startIndex + index + 1}
                   </th>
                   <td className="order-table-col-1">{Medicine.product_name}</td>
                   <td className="order-table-col-1">{Medicine.item_no}</td>
@@ -93,6 +93,14 @@ export default function Medicine() {
             </tbody>
           </table>
         </div>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
       </div>
     </div>
   );

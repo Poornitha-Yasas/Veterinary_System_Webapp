@@ -35,6 +35,7 @@ router.route("/doctor/save").post(async (req,res, next) => {
         await newDoctor.save();
     }catch (error){
         console.log(error);
+        return res.status(400).json({ message: error.message });
     }
 
     return res.status(201).json({ message: newDoctor}); 
@@ -119,7 +120,7 @@ router.route("/doctor/login").post( async(req, res, next) =>{
     try{
         existingUser = await Doctor.findOne({docID: docID});
     }catch(error){
-        return new Error(error);
+        return res.status(400).json({ message: "Invalid Doctor ID or password" });
     }
 
     if(!existingUser){
@@ -149,15 +150,18 @@ router.route("/doctor/login").post( async(req, res, next) =>{
 router.route("/doctor/member").get(async(req,res,next) => {
     
     const cookie =  req.headers.cookie;
+    if(!cookie){
+        return res.status(400).json({message: "No token found"});
+    }
     const token = cookie.split("=")[1];
     console.log(token);
     
     if(!token){
-        res.status(400).json({message: "No token found"});
+        return res.status(400).json({message: "No token found"});
     }
     jwt.verify(String(token),secret_key,async (error, newDoctor) =>{
         if(error){
-            res.status(400).json({message: "Invalid token"});
+            return res.status(400).json({message: "Invalid token"});
         }
         console.log(newDoctor.id);
         req.id = newDoctor.id;
@@ -167,10 +171,10 @@ router.route("/doctor/member").get(async(req,res,next) => {
         try{
             member = await Doctor.findById(memberId, "-password");
         }catch(error){
-        return new Error(error)
+            return res.status(500).json({message: error.message});
         }
         if (!member){
-        res.status(404).json({message: "user not found"})
+            return res.status(404).json({message: "user not found"});
         }
         return res.status(200).json({member});
 

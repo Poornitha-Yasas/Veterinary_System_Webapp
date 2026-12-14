@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
 import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from './AppointmentsNavBar';
-import axios from "axios";
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 
 export default function DailyAppointments() {
@@ -17,31 +18,20 @@ export default function DailyAppointments() {
  // const [SearchKeyword, setSearchKeyword] = useState("");
 
   useEffect(() => {
-    function getAppoinments() {
-   
-      axois.get("http://localhost:8000/appointment/")
-        .then((res) => {
-          console.log(res.data.success);
-          setAppoinments(res.data.existingAppointments);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getAppoinments();
+    api.get("/appointment/")
+      .then((res) => {
+        setAppoinments(res.data.existingAppointments || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load vaccinations");
+      });
   }, []);
-  
-  function searchAppointment(event){
-        
-    setSerQuary(event);
 
-  }
-
-  //page refresh function
-
-  function refreshPage() {
-    window.location.reload(false);
-  }
+  const filteredAppointments = Appoinments.filter((appointment) =>
+    (appointment.reasonFrVisit || "").includes(serQuary)
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredAppointments, 7);
 
   return (
     <div className="main-container">
@@ -56,16 +46,16 @@ export default function DailyAppointments() {
                     </h3>
                 </div>
                 <div className="order-section-one-right">
-                  <a href="./AppointmentReport">
-                    <button id="report-button" className="btn btn-outline-info btn-sm">
+                  <Link to="/AppointmentReport" style={{ textDecoration: "none" }}>
+                    <button type="button" id="report-button" className="btn btn-outline-info btn-sm">
                         <i className="fa-sharp fa-solid fa-download"></i>&nbsp;Print Report
                     </button>
-                  </a>
+                  </Link>
                 </div>
             </div>
      
             <div className="order-section-two-container">     
-                <table Class = "table">
+                <table className="table">
                     <thead id="app-table">
 
                         <tr >
@@ -87,14 +77,10 @@ export default function DailyAppointments() {
                     </thead>
 
                     <tbody>
-                    {Appoinments.filter(appointment => 
-
-                      appointment.reasonFrVisit.includes(serQuary)
-
-                      ).map((appointment, index) =>(
+                    {pageItems.map((appointment, index) =>(
                         <tr className="order-table-row" key = {appointment._id}>
 
-                            <th className="order-table-col-1" scope="row">{index+1}</th>
+                            <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>
                             
                             <td className="order-table-col-1">{appointment.name}</td>
                             <td className="order-table-col-1">{appointment.nic}</td>
@@ -102,7 +88,7 @@ export default function DailyAppointments() {
                             <td className="order-table-col-1">{appointment.petName}</td>
                             <td className="order-table-col-1">{appointment.petId}</td>
                             <td className="order-table-col-1">{appointment.petType}</td>
-                            <td className="order-table-col-1">{appointment.date.split('T')[0]}</td>
+                            <td className="order-table-col-1">{appointment.date ? appointment.date.split('T')[0] : ""}</td>
                             <td className="order-table-col-1">{appointment.reasonFrVisit}</td>
                             <td className="order-table-col-1">{appointment.availableAppointmentSlot}</td>
                             <td className="order-table-col-1">{appointment.doctorName}</td>
@@ -119,6 +105,14 @@ export default function DailyAppointments() {
                     </tbody>
                 </table>
             </div>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
         </div>
     </div>
 

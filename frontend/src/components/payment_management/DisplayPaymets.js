@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import axios from 'axios'
-//import PaymentNavbar from '../components/PaymentNavbar';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
+import PaymentNavbar from './PaymentNavbar';
 import "../styles/common.css";
-import Background from '../styles/imageSources/Background.jpg';
 import PaymentDetails from './PaymentDetails';
+import TablePagination, { usePagination } from '../common/TablePagination';
 
 
 export default function DisplayPaymets() {
@@ -12,14 +13,12 @@ export default function DisplayPaymets() {
   const [payment, setPayment] = useState([]);
 
   useEffect(()=>{
-    function getPayment(){
-      axios.get("http://localhost:8000/payment/").then((res)=>{
-        setPayment(res.data);
-      }).catch((error)=>{
-        alert("Error: Payment Details not Found");
-        console.log(error);
-      })
-      }getPayment();
+    api.get("/payment/").then((res)=>{
+      setPayment(res.data || []);
+    }).catch((error)=>{
+      toast.error("Error: Payment details not found");
+      console.log(error);
+    })
   }, []);
 
   //Search Using Payment Id
@@ -29,10 +28,18 @@ export default function DisplayPaymets() {
         setSerQuary(event.target.value);
   }
 
+  const filteredPayments = (payment || []).filter((p) =>
+    (p._id || "").includes(serQuary) ||
+    (p.appointment_number || "").includes(serQuary) ||
+    (p.owner_name || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, pageItems } =
+    usePagination(filteredPayments, 7);
+
   return (
 
-    <body className= "main-container" style={{backgroundImage:`url(${Background})`,backgroundRepeat:"no-repeat"}}>
-      {/* <PaymentNavbar/> */}
+    <div className="main-container">
+      <PaymentNavbar/>
       <div className="body-container">
       <div className="payment-search-container">
         <div>
@@ -65,15 +72,25 @@ export default function DisplayPaymets() {
       </div>
 
       <div className="display-container">
-        {payment && payment.filter(payment =>
-          payment._id.includes(serQuary) ||
-          payment.appointment_number.includes(serQuary)
-        )
-        .map((payment)=>(
-            <PaymentDetails key={payment._id} payment={payment}/>
+        {pageItems.map((item)=>(
+            <PaymentDetails
+              key={item._id}
+              payment={item}
+              onDeleted={(id) => setPayment((prev) => prev.filter((p) => p._id !== id))}
+            />
         ))}
       </div>
+      <div style={{ marginTop: "8px", width: "100%" }}>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
+      </div>
       </div>   
-    </body>
+    </div>
   )
 }

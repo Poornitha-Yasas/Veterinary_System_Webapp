@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
-import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from './AppointmentsNavBar';
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 
 export default function DailyCheckedInAppointments() {
@@ -15,24 +16,17 @@ export default function DailyCheckedInAppointments() {
   console.log(date);
 
   useEffect(() => {
-    function getAppoinments() {
-   
-      axois.get("http://localhost:8000/appointment/")
-        .then((res) => {
-          console.log(res.data.success);
-          setAppoinments(res.data.existingAppointments);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getAppoinments();
+    api.get("/chekedInAppointment/")
+      .then((res) => {
+        setAppoinments(res.data.existingAppointments || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load checked-in queue");
+      });
   }, []);
-  
-  //page refresh function
-  function refreshPage() {
-    window.location.reload(false);
-  }
+
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(Appoinments, 7);
 
   return (
     <div className="main-container">
@@ -49,7 +43,7 @@ export default function DailyCheckedInAppointments() {
             </div>
      
             <div className="order-section-two-container">     
-                <table Class = "table">
+                <table className="table">
                     <thead id="app-table">
 
                         <tr >
@@ -72,14 +66,12 @@ export default function DailyCheckedInAppointments() {
                     </thead>
 
                     <tbody>
-                    {Appoinments.map((appointment, index) =>(
-                        <tr className="order-table-row" >
+                    {pageItems.map((appointment, index) =>(
+                        <tr className="order-table-row" key={appointment._id}>
 
-                            <th className="order-table-col-1" scope="row">{index+1}</th>
+                            <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>
                             <td className="order-table-col-1">
-                                <a href={'/appointmentDetails/'+appointment._id} style= {{textDecoration:'none'}}>
                                 {appointment.name}
-                                </a>
                             </td> 
                             
                             <td className="order-table-col-1">{appointment.nic}</td>
@@ -87,9 +79,9 @@ export default function DailyCheckedInAppointments() {
                             <td className="order-table-col-1">{appointment.petName}</td>
                             <td className="order-table-col-1">{appointment.petId}</td>
                             <td className="order-table-col-1">{appointment.petType}</td>
-                            <td className="order-table-col-1">{appointment.date.split('T')[0]}</td>
+                            <td className="order-table-col-1">{appointment.date ? appointment.date.split('T')[0] : ""}</td>
                             <td className="order-table-col-1">{appointment.reasonFrVisit}</td>
-                            <td className="order-table-col-1">{appointment.availableAppointmentSlot.split('T')[0]}</td>
+                            <td className="order-table-col-1">{appointment.availableAppointmentSlot || ""}</td>
                             <td className="order-table-col-1">{appointment.doctorName}</td>
 
                         </tr>
@@ -97,6 +89,14 @@ export default function DailyCheckedInAppointments() {
                     </tbody>
                 </table>
             </div>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
         </div>
     </div>
 

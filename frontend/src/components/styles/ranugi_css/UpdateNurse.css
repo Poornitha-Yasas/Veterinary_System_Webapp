@@ -1,33 +1,84 @@
-.nur{
-    width: 600px;
-    display: inline-block;
-    position: relative;
-    left: 20px;
-    color: rgb(23, 109, 109);
-    margin-left: 40px;
-    background-color:rgb(223, 239, 245);
+/* Staff Update Nurse Form — Compact Zero-Scroll Dark Theme */
+.main-container > form[ClassName="update-nuse-container"],
+.update-nuse-container {
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 16px;
+  max-width: 960px;
+  width: 100%;
+  margin: auto;
+  padding: clamp(18px, 2.4vh, 28px) 30px;
+  box-shadow: var(--vet-shadow-md);
+  align-self: center;
 }
 
-
-
-.title_update{
-    color: rgb(23, 115, 143);
-    text-align: center;
-    margin-bottom: 60px;
+.main-container > form br {
+  display: none;
 }
 
-.fun{
-    color: rgb(8, 25, 121);
-    position: relative; left:60px;
+.title_update {
+  color: #f8fafc;
+  text-align: left;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #1e3556;
 }
 
-#btn9{
-    color: rgb(239, 247, 246);
-    left: 465px;
-    background-color: rgb(19, 64, 85);
-    position: relative;
+.title_update h2 {
+  margin: 0;
+  font-size: 1.25rem;
 }
 
+.half {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-bottom: 14px;
+}
 
+.half .item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
 
+.half .item label {
+  margin: 0;
+  line-height: 1.25;
+}
 
+.fun {
+  color: #dbeafe !important;
+  position: static !important;
+  left: auto !important;
+}
+
+.nur {
+  width: 100% !important;
+  position: static !important;
+  left: auto !important;
+  margin-left: 0 !important;
+  height: 35px;
+  color: #f1f5f9 !important;
+  background-color: var(--vet-bg-subtle) !important;
+  border: 1.5px solid var(--vet-border-strong) !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+}
+
+#btn9 {
+  position: static !important;
+  left: auto !important;
+  margin-top: 8px;
+  min-width: 160px;
+  height: 36px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  border: 1px solid #38bdf8 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 720px) {
+  .half {
+    grid-template-columns: 1fr;
+  }
+}

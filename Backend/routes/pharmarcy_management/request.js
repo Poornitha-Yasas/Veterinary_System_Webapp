@@ -76,7 +76,7 @@ router.put("/request/update/:id", (req, res) => {
 router.delete("/request/delete/:id", (req, res) => {
   Requests.findByIdAndRemove(req.params.id).exec((err, deletedRequests) => {
     if (err)
-      return res.status(400).listenerCount({
+      return res.status(400).json({
         message: "Delete unsuccesful",
         err,
       });

@@ -1,23 +1,28 @@
 import React from 'react'
-import axios from 'axios'
 import {Link} from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import "../styles/lakindu_css/PaymentDetails.css"
 
-export default function PaymentDetails({payment}) {
+export default function PaymentDetails({payment, onDeleted}) {
 
-  //Deleting DB values
-  const onDelete = async()=>{
-    var result = window.confirm("Do You want to Delete");
-
-    if(result == true){
-      axios.delete(`http://localhost:8000/payment/delete/${payment._id}`).then((res)=>{
-      alert("Payment is deleted successfully");
-    document.location.reload();
-      }).catch((error)=>{
-      alert("Error: Deleting payment was unsuccessful");
-      console.log(error);
-    })}
-  }
+  const onDelete = async () => {
+    const ok = await confirmDialog({
+      title: "Delete Payment",
+      message: `Delete payment record for ${payment.owner_name} (Appointment #${payment.appointment_number})?`,
+      confirmText: "Delete",
+    });
+    if (!ok) return;
+    api.delete(`/payment/delete/${payment._id}`)
+      .then(() => {
+        toast.success("Payment deleted successfully");
+        if (onDeleted) onDeleted(payment._id);
+      })
+      .catch((error) => {
+        toast.error("Failed to delete payment");
+        console.log(error);
+      });
+  };
     
 
   const sendID = (_id)=>{  
@@ -42,7 +47,7 @@ export default function PaymentDetails({payment}) {
         </td>
 
         <td className="table-data">
-          {payment.createdAt.split('T')[0]}
+          {payment.createdAt ? payment.createdAt.split('T')[0] : ""}
         </td>
 
         <td className="table-data">

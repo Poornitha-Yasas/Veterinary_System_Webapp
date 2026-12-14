@@ -9,7 +9,7 @@ router.post('/reservation/save', (req,res) =>{
 
     newReservation.save((err) =>{
         if(err){
-            return req.statusCode(400).json({
+            return res.status(400).json({
                 error:err
             });
         }

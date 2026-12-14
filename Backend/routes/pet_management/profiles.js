@@ -94,7 +94,7 @@ router.delete('/profiles/delete/:id',(req,res) =>{
 
     Profile.findByIdAndRemove(req.params.id).exec((err,deletedProfiles)=>{
 
-        if(err) return res.status(400).listenerCount({
+        if(err) return res.status(400).json({
 
             message:"Delete unsuccesful",err
 

@@ -1,19 +1,73 @@
-.doc{
-    width: 600px;
-    display: inline-block;
-    position: relative;
-    left: 60px;
-    color: rgb(23, 109, 109);
-    background-color: rgb(219, 232, 236);
+/* Staff Update Doctor Form — Compact Zero-Scroll Dark Theme */
+.update-doctor-container {
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 16px;
+  max-width: 960px;
+  width: 100%;
+  margin: auto;
+  padding: clamp(18px, 2.4vh, 28px) 30px;
+  box-shadow: var(--vet-shadow-md);
+  align-self: center;
 }
 
-.update-doctor-container{
-    padding: 40px;
+.update-doctor-container br {
+  display: none;
 }
 
-.title_upda{
-    color: rgb(23, 115, 143);
-    text-align: center;
-    margin-bottom: 26px;
-    
+.title_upda {
+  color: #f8fafc;
+  text-align: left;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #1e3556;
+}
+
+.title_upda h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.update-doctor-container .Dochalf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.update-doctor-container .Docitem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.update-doctor-container .Docitem label {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.doc {
+  width: 100% !important;
+  position: static !important;
+  left: auto !important;
+  height: 35px;
+  color: #f1f5f9 !important;
+  background-color: var(--vet-bg-subtle) !important;
+  border: 1.5px solid var(--vet-border-strong) !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+}
+
+.update-doctor-container #btn9 {
+  position: static !important;
+  left: auto !important;
+  margin-top: 8px;
+  min-width: 160px;
+  height: 36px;
+}
+
+@media (max-width: 720px) {
+  .update-doctor-container .Dochalf {
+    grid-template-columns: 1fr;
+  }
 }

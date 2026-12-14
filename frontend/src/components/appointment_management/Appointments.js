@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
 import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from './AppointmentsNavBar';
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 
 export default function Appointments() {
@@ -14,18 +16,13 @@ export default function Appointments() {
  // const [SearchKeyword, setSearchKeyword] = useState("");
 
   useEffect(() => {
-    function getAppoinments() {
-   
-      axois.get("http://localhost:8000/appointment/")
-        .then((res) => {
-          console.log(res.data.success);
-          setAppoinments(res.data.existingAppointments);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getAppoinments();
+    api.get("/appointment/")
+      .then((res) => {
+        setAppoinments(res.data.existingAppointments || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load appointments");
+      });
   }, []);
   
   function searchAppointment(event){
@@ -34,25 +31,31 @@ export default function Appointments() {
 
   }
 
-  //page refresh function
+  const filteredAppointments = Appoinments.filter((appointment) =>
+    (appointment.nic || "").includes(serQuary) ||
+    (appointment._id || "").includes(serQuary) ||
+    (appointment.name || "").toLowerCase().includes(serQuary.toLowerCase()) ||
+    (appointment.petName || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredAppointments, 7);
 
-  function refreshPage() {
-    window.location.reload(false);
-  }
-
-  const deleteData = (appointment) => {
-    var result = window.confirm("Do you want to delete this appointment?");
-    console.log(result);
-    if (result === true) {
-      axois
-        .delete(`http://localhost:8000/appointment/delete/${appointment._id}`)
-        .then((res) => {})
-        .catch((appointment) => {
-          alert(appointment);
-        });
-    } else {
-      appointment.preventDefault();
-    }
+  const deleteData = async (appointment) => {
+    const ok = await confirmDialog({
+      title: "Delete Appointment",
+      message: `Remove appointment for ${appointment.petName} (${appointment.name})?`,
+      confirmText: "Delete",
+    });
+    if (!ok) return;
+    api
+      .delete(`/appointment/delete/${appointment._id}`)
+      .then(() => {
+        setAppoinments((prev) => prev.filter((item) => item._id !== appointment._id));
+        toast.success("Appointment deleted");
+      })
+      .catch(() => {
+        toast.error("Failed to delete appointment");
+      });
   };
 
   return (
@@ -73,7 +76,7 @@ export default function Appointments() {
             </div>
      
             <div className="order-section-two-container">     
-                <table Class = "table">
+                <table className="table">
                     <thead id="app-table">
 
                         <tr >
@@ -97,44 +100,34 @@ export default function Appointments() {
                     </thead>
 
                     <tbody>
-                    {Appoinments.filter(appointment => 
+                    {pageItems.map((appointment, index) =>(
+                        <tr className="order-table-row" key = {appointment._id}>
 
-                      appointment.nic.includes(serQuary) ||
-                      appointment._id.includes(serQuary) ||
-                      appointment.name.toLowerCase().includes(serQuary)||
-                      appointment.name.includes(serQuary)
-
-                      ).map((appointment, index) =>(
-                        <tr className="order-table-row" key = {appointment.name}>
-
-                            <th className="order-table-col-1" scope="row">{index+1}</th>
+                            <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>
                             
                             <td className="order-table-col-1">
-                                <a href={'/appointmentDetails/'+appointment._id} style= {{textDecoration:'none'}}>
+                                <Link to={'/appointmentDetails/'+appointment._id} style={{textDecoration:'none'}}>
                                 {appointment.name}
-                                </a>
+                                </Link>
                             </td>
                             <td className="order-table-col-1">{appointment.nic}</td>
                             <td className="order-table-col-1">{appointment.contactNo}</td>
                             <td className="order-table-col-1">{appointment.petName}</td>
                             <td className="order-table-col-1">{appointment.petId}</td>
                             <td className="order-table-col-1">{appointment.petType}</td>
-                            <td className="order-table-col-1">{appointment.date.split('T')[0]}</td>
+                            <td className="order-table-col-1">{appointment.date ? appointment.date.split('T')[0] : ""}</td>
                             <td className="order-table-col-1">{appointment.reasonFrVisit}</td>
                             <td className="order-table-col-1">{appointment.availableAppointmentSlot}</td>
                             <td className="order-table-col-1">{appointment.doctorName}</td>
                             <td id="action-button">
-                              <a href={"./updateAppointment/"+appointment._id} style={{textDecoration:'none'}}>
-                                <button id="table-button" className="btn btn-outline-primary btn-sm" >
+                              <Link to={"/updateAppointment/"+appointment._id} style={{textDecoration:'none'}}>
+                                <button type="button" id="table-button" className="btn btn-outline-primary btn-sm" >
                                     <i className="fas fa-edit" ></i>&nbsp;Edit
                                 </button>
-                              </a>
-                              &nbsp;
-                              <a href="#">
-                                <button id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(appointment)}}>
-                                    <i className="fas fa-trash-alt"></i>&nbsp;Delete
-                                </button>
-                              </a>
+                              </Link>
+                              <button type="button" id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(appointment)}}>
+                                  <i className="fas fa-trash-alt"></i>&nbsp;Delete
+                              </button>
                             </td>
 
                         </tr>
@@ -142,6 +135,14 @@ export default function Appointments() {
                     </tbody>
                 </table>
             </div>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
         </div>
     </div>
 

@@ -1,28 +1,26 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
 import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from "./MedicineNav";
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 export default function View_Request() {
   const [requests, setrequests] = useState([]);
   // const [SearchKeyword, setSearchKeyword] = useState("");
 
   useEffect(() => {
-    function getRequest() {
-      axois
-        .get("http://localhost:8000/requests/request/")
-        .then((res) => {
-          console.log(res.data.success);
-          setrequests(res.data.existingRequests);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getRequest();
+    api
+      .get("/requests/request/")
+      .then((res) => {
+        setrequests(res.data.existingRequests || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load stock requests");
+      });
   }, []);
 
   const [serQuary, setSerQuary] = useState("");
@@ -31,26 +29,31 @@ export default function View_Request() {
     setSerQuary(event.target.value);
   }
 
-  //page refresh function
+  const filteredRequests = (requests || []).filter(
+    (request) =>
+      request.status === "null" &&
+      ((request._id || "").includes(serQuary) ||
+        (request.medicinename || "").toLowerCase().includes(serQuary.toLowerCase()))
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredRequests, 7);
 
-  function refreshPage() {
-    window.location.reload(true);
-  }
-
-  const deleteData = (request) => {
-    var result = window.confirm("Do you wont to Delete?");
-    console.log(result);
-    if (result == true) {
-      axois
-        .delete(`http://localhost:8000/request/delete/${request._id}`)
-        .then((res) => {})
-        .getRequest()
-        .catch((request) => {
-          alert(request);
-        });
-    } else {
-      request.preventDefault();
-    }
+  const deleteData = async (request) => {
+    const ok = await confirmDialog({
+      title: "Delete Stock Request",
+      message: `Cancel restock request for ${request.medicinename}?`,
+      confirmText: "Delete",
+    });
+    if (!ok) return;
+    api
+      .delete(`/requests/request/delete/${request._id}`)
+      .then(() => {
+        setrequests((prev) => prev.filter((item) => item._id !== request._id));
+        toast.success("Stock request deleted");
+      })
+      .catch(() => {
+        toast.error("Failed to delete stock request");
+      });
   };
 
   return (
@@ -74,7 +77,7 @@ export default function View_Request() {
         </div>
 
         <div className="order-section-two-container">
-          <table Class="table">
+          <table className="table">
             <thead id="app-table">
               <tr>
                 <th className="order-table-header-col-1" scope="col">
@@ -96,25 +99,13 @@ export default function View_Request() {
             </thead>
 
             <tbody>
-              {requests
-                .filter(
-                  (request) =>
-                    request._id.includes(serQuary) ||
-                    request.medicinename.toLowerCase().includes(serQuary) ||
-                    request.medicinename.includes(serQuary)
-                )
-                .map((request, index) => (
-                  // < key={request._id}>
-                  <>
-                    {request.status === "null" ? (
+              {pageItems.map((request, index) => (
                       <tr className="order-table-row" key={request._id}>
                         <th className="order-table-col-1" scope="row">
-                          {index + 1}
+                          {startIndex + index + 1}
                         </th>
                         <td className="order-table-col-1">
-                          <a style={{ textDecoration: "none" }}>
-                            {request.medicineid}
-                          </a>
+                          {request.medicineid}
                         </td>
 
                         <td className="order-table-col-1">
@@ -124,37 +115,42 @@ export default function View_Request() {
                           {request.quantity}
                         </td>
                         <td id="action-button">
-                          <a
-                            href={`/Update_Request/${request._id}`}
+                          <Link
+                            to={`/Update_Request/${request._id}`}
                             style={{ textDecoration: "none" }}
                           >
                             <button
+                              type="button"
                               id="table-button"
                               className="btn btn-outline-primary btn-sm"
                             >
                               <i className="fas fa-edit"></i>&nbsp;Edit
                             </button>
-                          </a>
-                          &nbsp;
-                          <a href="#">
-                            <button
-                              id="table-button"
-                              className="btn btn-outline-danger btn-sm"
-                              onClick={() => {
-                                deleteData(request);
-                              }}
-                            >
-                              <i className="fas fa-trash-alt"></i>&nbsp;Delete
-                            </button>
-                          </a>
+                          </Link>
+                          <button
+                            type="button"
+                            id="table-button"
+                            className="btn btn-outline-danger btn-sm"
+                            onClick={() => {
+                              deleteData(request);
+                            }}
+                          >
+                            <i className="fas fa-trash-alt"></i>&nbsp;Delete
+                          </button>
                         </td>
                       </tr>
-                    ) : null}
-                  </>
                 ))}
             </tbody>
           </table>
         </div>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
       </div>
     </div>
   );

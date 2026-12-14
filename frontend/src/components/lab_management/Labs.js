@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
 import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
 import NavBar from './LabsNavBar';
 import "../styles/abhiseka_css/labs.css";
+import TablePagination, { usePagination } from "../common/TablePagination";
 // import lab from "../../../Backend/models/lab";
 
 
@@ -14,18 +16,13 @@ export default function Labs() {
  // const [SearchKeyword, setSearchKeyword] = useState("");
 
   useEffect(() => {
-    function getLabs() {
-   
-      axois.get("/lab/labs")
-        .then((res) => {
-          console.log(res.data.success);
-          setLabs(res.data.existingLabs);
-        })
-        .catch((err) => {
-          alert(err.message);
-        });
-    }
-    getLabs();
+    api.get("/lab/labs")
+      .then((res) => {
+        setLabs(res.data.existingLabs || []);
+      })
+      .catch((err) => {
+        toast.error(err.message || "Failed to load laboratories");
+      });
   }, []);
   
   const [serQuary,setSerQuary]=useState("");
@@ -36,25 +33,29 @@ export default function Labs() {
 
   }
 
-  //page refresh function
+  const filteredLabs = (lab || []).filter((labs) =>
+    (labs.labType || "").toLowerCase().includes(serQuary.toLowerCase()) ||
+    (labs.assignedLabAssistant || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredLabs, 7);
 
-  function refreshPage() {
-    window.location.reload(true);
-  }
-
-  const deleteData = (labs) => {
-    var result = window.confirm("Do you wont to Delete?",refreshPage());
-    console.log(result);
-    if (result == true) {
-      axois
-        .delete(`lab/delete/${labs._id}`)
-        .then((res) => {}).getlabs()
-        .catch((labs) => {
-          alert(labs);
-        });
-    } else {
-        labs.preventDefault();
-    }
+  const deleteData = async (labs) => {
+    const ok = await confirmDialog({
+      title: "Delete Laboratory",
+      message: `Remove ${labs.labType} from laboratories?`,
+      confirmText: "Delete",
+    });
+    if (!ok) return;
+    api
+      .delete(`/lab/delete/${labs._id}`)
+      .then(() => {
+        setLabs((prev) => prev.filter((item) => item._id !== labs._id));
+        toast.success("Laboratory deleted");
+      })
+      .catch(() => {
+        toast.error("Failed to delete laboratory");
+      });
   };
 
   return (
@@ -75,7 +76,7 @@ export default function Labs() {
             </div>
      
             <div className="order-section-two-container">     
-                <table Class = "table">
+                <table className="table">
                     <thead id="app-table">
 
                         <tr id="labhead">
@@ -91,34 +92,24 @@ export default function Labs() {
                     </thead>
 
                     <tbody id="labbody">
-                    {lab.filter(labs => 
-
-                      
-                      labs.labType.toLowerCase().includes(serQuary) ||
-                      labs.assignedLabAssistant.toLowerCase().includes(serQuary)
-                     
-
-                      ).map((labs, index) =>(
+                    {pageItems.map((labs, index) =>(
                         <tr className="order-table-row" key = {labs._id}>
 
-                            <th className="order-table-col-1" scope="row">{index+1}</th>
+                            <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>
                          
                             <td className="order-table-col-1">{labs.labType}</td>
                             <td className="order-table-col-1">{labs.assignedLabAssistant}</td>
                             
             
                             <td id="action-button">
-                              <a href={"./EditLab/"+labs._id} style={{textDecoration:'none'}}>
-                                <button id="table-button" className="btn btn-outline-primary btn-sm" >
+                              <Link to={"/EditLab/"+labs._id} style={{textDecoration:'none'}}>
+                                <button type="button" id="table-button" className="btn btn-outline-primary btn-sm" >
                                     <i className="fas fa-edit" ></i>&nbsp;Edit
                                 </button>
-                              </a>
-                              &nbsp;
-                              <a href="#">
-                                <button id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(labs)}}>
-                                    <i className="fas fa-trash-alt"></i>&nbsp;Delete
-                                </button>
-                              </a>
+                              </Link>
+                              <button type="button" id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(labs)}}>
+                                  <i className="fas fa-trash-alt"></i>&nbsp;Delete
+                              </button>
                             </td>
 
                         </tr>
@@ -126,6 +117,14 @@ export default function Labs() {
                     </tbody>
                 </table>
             </div>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
         </div>
     </div>
 

@@ -1,56 +1,35 @@
-body {
-    font-family: 'Lato', sans-serif;
-}
-
-h1 {
-    margin-bottom: 40px;
-}
-
-label {
-    color: #333;
-}
+/* ==========================================================================
+   Appointment Form — Compact Zero-Scroll Dark Theme
+   ========================================================================== */
 
 .btn-send {
-    font-weight: 300;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    width: 80%;
-    margin-left: 3px;
-}
-
-#submit-btn{
-    background-color: rgb(255, 255, 255);
-    border-color: rgb(111, 186, 255);
-    color:#333;
-}
-
-#submit-btn:hover{
-    background-color: rgb(111, 186, 255);
-    border-color: rgb(111, 186, 255);
-    color:rgb(255, 255, 255);
+  font-family: var(--vet-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: 100%;
+  padding: 7px 16px !important;
+  margin-top: 4px;
+  font-size: 0.82rem;
 }
 
 .help-block.with-errors {
-    color: #ff5050;
-    margin-top: 5px;
+  color: #fda4af;
+  margin-top: 4px;
 }
 
-.card{
-	margin-left: 10px;
-	margin-right: 10px;
+.form-group > span[id$="Span"],
+.form-group > select + span {
+  font-size: 0.72rem;
+  padding: 2px 2px 0;
+  color: #fda4af;
+  display: none;
 }
 
-Span{
-    font-size: 15px;
-    padding: 3px;
-    color: red;
-    display: none;
-}
-
-input:invalid[focused="true"]{
-    border: 1px solid red
+input:invalid[focused="true"] {
+  border-color: #fb7185 !important;
 }
 
 input:invalid[focused="true"] ~ span {
-    display: block;
+  display: block;
 }

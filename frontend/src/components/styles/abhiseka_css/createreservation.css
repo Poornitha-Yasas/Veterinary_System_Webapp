@@ -1,88 +1,75 @@
-.resfields{
-    align-items: center;
-    margin-top: 50px;
+/* Lab Reservation Form — Compact Zero-Scroll Dark Theme */
+.main-container > .card-body.bg-light {
+  flex: 1;
+  background: transparent !important;
+  padding: 10px 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-
-
-.createreservation{
-    padding-top: 1px;
-    padding-bottom: 50px;
-    align-items: center;
-   background-color: #1b2d3dad;
-
-   height: 570px;
-   width: 850px;
-
+.main-container > .card-body.bg-light > .col-md-8 {
+  max-width: 880px;
+  width: 100%;
+  margin-top: 0 !important;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 16px;
+  padding: 16px 24px;
+  box-shadow: var(--vet-shadow-md);
 }
 
-.petname{
- 
-    width: 500px;
-    margin-left: 15px;
-}
-.powner{
-    width: 400px;
-    margin-left: 15px;
-}
-.contactno{
-    width: 400px;
-}
-.doctor{
-    width: 500px;
-    margin-left: 15px;
-}
-.testtype{
-    width: 500px;
-    margin-left: 15px;
-}
-.laboratory{
-    width: 500px;
-    margin-left: 15px;
-}
-.resdate{
-    width: 400px;
-    margin-left: 15px;
-}
-.restime{
-    width: 400px;
+.main-container > .card-body.bg-light h1 {
+  font-size: 1.18rem;
+  color: #f8fafc;
+  margin-bottom: 12px !important;
 }
 
-#myBtn2{
-    align-content: center;
-    color: rgb(0, 0, 0);
-    background-color: #70baff;
-    margin-left: 80px;
-    margin-top: 200px;
-    padding-bottom: 10px;
+.createreservation,
+#createres {
+  background: transparent !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-#createres{
-    align-content: center;
-   background-color: #70baffad;
-   margin-top: 2%;
-   border-radius: 2%;
+.resfields {
+  margin-top: 0;
 }
 
-/* .clearfix {
-    margin: 0;
-    overflow: auto;
-  }
-  .main-container {
-    width: 100%;
-    display: flex;
-  }
-  .body-container {
-    width: 100%;
-    height: 100vh;
-    background-color: rgb(255, 255, 255);
-  } */
-  
-/* #res{
-    text-align: center;
-  }
-
-#resbody{
-  text-align: center;
+.resfields br {
+  display: none;
 }
- */
+
+.petname,
+.powner,
+.contactno,
+.doctor,
+.testtype,
+.laboratory,
+.resdate,
+.restime {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+#createres #myBtn2 {
+  width: 100%;
+  margin: 6px 0 0 !important;
+  padding: 8px 18px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  border: 1px solid #38bdf8 !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+}
+
+#createres #myBtn2:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+  transform: translateY(-1px);
+}

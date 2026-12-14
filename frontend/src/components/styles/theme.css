@@ -1,0 +1,430 @@
+/* ==========================================================================
+   BlueCross Veterinary Hospital — Midnight Blue Dark Design System
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --vet-bg: #070e1a;
+  --vet-bg-subtle: #0b1526;
+  --vet-surface: #101e33;
+  --vet-surface-alt: #14253f;
+  --vet-tint: rgba(56, 189, 248, 0.13);
+  --vet-tint-hover: rgba(56, 189, 248, 0.22);
+  --vet-primary: #38bdf8;
+  --vet-primary-light: #60a5fa;
+  --vet-primary-soft: #93c5fd;
+  --vet-primary-dark: #2563eb;
+  --vet-navy: #f1f5f9;
+  --vet-text: #cbd5e1;
+  --vet-text-muted: #8ea6c4;
+  --vet-border: #1d314f;
+  --vet-border-strong: #2b4770;
+  --vet-success: #34d399;
+  --vet-success-bg: rgba(16, 185, 129, 0.15);
+  --vet-danger: #fb7185;
+  --vet-danger-bg: rgba(244, 63, 94, 0.15);
+  --vet-shadow-sm: 0 4px 14px rgba(2, 6, 18, 0.35);
+  --vet-shadow-md: 0 10px 30px rgba(2, 6, 18, 0.45);
+  --vet-shadow-lg: 0 20px 48px rgba(2, 6, 18, 0.62);
+  --vet-radius-sm: 8px;
+  --vet-radius-md: 12px;
+  --vet-radius-lg: 18px;
+  --vet-font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vet-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  max-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: var(--vet-font-body);
+  background: var(--vet-bg);
+  color: var(--vet-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--vet-font-display);
+  color: var(--vet-navy);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+p, li, td, th, span, div {
+  color: inherit;
+}
+
+a {
+  color: var(--vet-primary);
+  transition: color 0.18s ease;
+}
+
+a:hover {
+  color: var(--vet-primary-soft);
+}
+
+/* ---------- Unified App Shell (Zero-Scroll Viewport Lock) ---------- */
+.main-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 88% 85%, rgba(14, 165, 233, 0.1) 0%, transparent 42%),
+    linear-gradient(160deg, #070e1a 0%, #0a1526 55%, #0d1b31 100%);
+}
+
+.body-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: transparent !important;
+  padding: 10px 20px 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cards & Bootstrap Surface Overrides ---------- */
+.card,
+.card.bg-light,
+.card-body.bg-light,
+.bg-light,
+.bg-white {
+  background-color: var(--vet-surface) !important;
+  color: var(--vet-text) !important;
+}
+
+.card,
+.card.bg-light {
+  border-radius: 14px !important;
+  border: 1px solid var(--vet-border) !important;
+  box-shadow: var(--vet-shadow-md);
+  margin-top: 0 !important;
+  padding: 10px 14px !important;
+}
+
+.card-body.bg-light {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 10px !important;
+}
+
+/* Force all Bootstrap form cards wider, centered & balanced inside 100vh */
+.body-container > .container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1120px !important;
+  width: 100%;
+  padding: 0 !important;
+}
+
+.body-container .col-lg-7 {
+  flex: 0 0 100% !important;
+  max-width: 1040px !important;
+}
+
+.card form br,
+.card-body br {
+  display: none;
+}
+
+.vet-print-rows {
+  display: none;
+}
+
+/* ---------- Form Controls (Compact Single-Screen Density) ---------- */
+label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #dbeafe !important;
+  margin-bottom: 3px;
+  letter-spacing: 0.01em;
+}
+
+.form-group {
+  margin-bottom: 7px;
+}
+
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="Date"],
+input[type="time"],
+input[type="tel"],
+input[type="search"],
+input[type="phone"],
+select,
+textarea {
+  font-family: var(--vet-font-body);
+  border: 1.5px solid var(--vet-border-strong) !important;
+  border-radius: 7px !important;
+  background-color: var(--vet-bg-subtle) !important;
+  color: #f1f5f9 !important;
+  padding: 5px 10px;
+  height: 34px;
+  font-size: 0.82rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+textarea,
+textarea.form-control {
+  height: auto !important;
+  min-height: 44px;
+  max-height: 60px !important;
+  resize: none;
+  padding: 6px 10px;
+}
+
+::placeholder {
+  color: #647f9e !important;
+  opacity: 1;
+}
+
+select option {
+  background-color: #0e1c31;
+  color: #f1f5f9;
+}
+
+.form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--vet-primary) !important;
+  background-color: #0f2038 !important;
+  box-shadow: 0 0 0 3.5px rgba(56, 189, 248, 0.2) !important;
+}
+
+.form-control[readonly],
+input[readonly] {
+  background-color: #0c1728 !important;
+  color: var(--vet-text-muted) !important;
+  border-color: #1b2e4a !important;
+}
+
+/* ---------- Buttons ---------- */
+button:not([class]) {
+  font-family: var(--vet-font-display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--vet-radius-sm);
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border: 1px solid #38bdf8;
+  color: #ffffff;
+  cursor: pointer;
+  margin-top: 12px;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+  transition: all 0.18s ease;
+}
+
+button:not([class]):hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  transform: translateY(-1px);
+}
+
+.btn {
+  font-family: var(--vet-font-display);
+  font-weight: 600;
+  border-radius: var(--vet-radius-sm) !important;
+  padding: 8px 18px;
+  font-size: 0.875rem;
+  transition: all 0.18s ease;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary,
+.btn-success,
+#submit-btn,
+#petSubmit-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  border: 1px solid #38bdf8 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.28);
+}
+
+.btn-primary:hover,
+.btn-success:hover,
+#submit-btn:hover,
+#petSubmit-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+  border-color: #7dd3fc !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.34);
+}
+
+.btn-outline-primary {
+  color: #7dd3fc !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+  background-color: rgba(56, 189, 248, 0.12) !important;
+}
+
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-danger {
+  color: #fda4af !important;
+  border: 1.5px solid rgba(251, 113, 133, 0.45) !important;
+  background-color: var(--vet-danger-bg) !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: #e11d48 !important;
+  border-color: #fb7185 !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-info {
+  color: #67e8f9 !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.45) !important;
+  background-color: rgba(6, 182, 212, 0.14) !important;
+}
+
+.btn-outline-info:hover {
+  background-color: #0891b2 !important;
+  border-color: #22d3ee !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-success {
+  color: #6ee7b7 !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.45) !important;
+  background-color: var(--vet-success-bg) !important;
+}
+
+.btn-outline-success:hover {
+  background-color: #059669 !important;
+  border-color: #34d399 !important;
+  color: #ffffff !important;
+}
+
+/* ---------- Tables (Zero Horizontal / Vertical Scroll) ---------- */
+table.table,
+table[class="table"],
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 0;
+  color: var(--vet-text) !important;
+}
+
+.table thead th,
+#app-table th {
+  background: linear-gradient(180deg, #162b49 0%, #11223b 100%) !important;
+  color: #bae6fd !important;
+  font-family: var(--vet-font-display);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  height: 34px;
+  padding: 7px 6px !important;
+  border-top: none !important;
+  border-bottom: 2px solid #26436d !important;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table tbody tr {
+  height: 38px;
+}
+
+.table tbody td,
+.table tbody th {
+  padding: 4px 6px !important;
+  vertical-align: middle !important;
+  border-top: 1px solid #192d4a !important;
+  color: var(--vet-text) !important;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  width: 42px;
+}
+
+table:has(#action-button) th:last-child,
+table:has(#action-button) td#action-button {
+  width: 188px;
+}
+
+/* ---------- Custom Dark Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #233c61;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* ---------- Print-Friendly Fallback ---------- */
+@media print {
+  html,
+  body,
+  #root,
+  .main-container,
+  .main-body,
+  .body-container,
+  .div-main-container,
+  .Lreport,
+  .med-report-print {
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .nav_main_container,
+  .vet-pagination-bar,
+  .no-print {
+    display: none !important;
+  }
+  .vet-screen-rows {
+    display: none !important;
+  }
+  .vet-print-rows {
+    display: table-row-group !important;
+  }
+}

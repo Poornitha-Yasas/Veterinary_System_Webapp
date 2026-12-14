@@ -1,13 +1,15 @@
-import React, { useState } from 'react'
-import axios from 'axios'
-//import PaymentNavbar from '../components/PaymentNavbar';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
+import PaymentNavbar from './PaymentNavbar';
 import "../styles/lakindu_css/PaymentForm.css"
 import "../styles/common.css";
 
-//import Background from '../imageSources/Background.jpg';
-//import calculation from '../imageSources/Calculation.jpg';
+import { BillingBannerSvg } from "../common/BrandSvg";
 
 export default function DoPayment() {
+  const navigate = useNavigate();
 
   //Getting input values
   const [owner_name, setName] = useState("");
@@ -31,49 +33,45 @@ export default function DoPayment() {
       appointment_date
     }
     
-    //passing data to the DB
-    axios.post("http://localhost:8000/payment/create", newPayment).then(()=>{
-      alert("Payment is successful");
-      document.location.reload();
+    api.post("/payment/create", newPayment).then(()=>{
+      toast.success("Payment recorded successfully");
+      navigate("/display-payment");
     }).catch((err)=>{
-      alert("Error: Payment is unsuccessful");
+      toast.error("Error: Payment could not be recorded");
       console.log(err);
     })
   }
 
-  //Validation
   function CheckData(){
-
     if (owner_name.trim().length === 0) {
-      alert("Owner Name Cannot be Empty");
+      toast.error("Owner Name cannot be empty");
     }else if(contact_number.trim().length === 0){
-      alert("Contact Number Cannot be Empty");
+      toast.error("Contact Number cannot be empty");
     }else if(email.trim().length === 0){
-      alert("Email Cannot be Empty");
+      toast.error("Email cannot be empty");
     }else if(pet_name.trim().length === 0){
-      alert("Pet Name Cannot be Empty");
+      toast.error("Pet Name cannot be empty");
     }else if(appointment_number.trim().length === 0){
-      alert("Appointment Number Cannot be Empty");
+      toast.error("Appointment Number cannot be empty");
     }else if(appointment_date.trim().length === 0){
-      alert("Appointment Date Cannot be Empty");
-    }else if(contact_number.trim().length != 10){
-      alert("Mobile Number Must be 10 Numbers");
+      toast.error("Appointment Date cannot be empty");
+    }else if(contact_number.trim().length !== 10){
+      toast.error("Mobile Number must be 10 digits");
     }
-
   }
 
   return (
-    <body className= "main-container" style={{backgroundImage:`url(${""})`,backgroundRepeat:"no-repeat"}}>
-    {/* <PaymentNavbar/> */}
+    <div className="main-container">
+    <PaymentNavbar/>
 
     <div className="body-container">
       <div className="payment-main-component">
         <div id="error"></div>
         <form onSubmit={sendData} id="payment-form-data">
             <div className="content_1">
-              <label for="uname" className="payment-label">
-                Name of the owner
-              </label><br/>
+              <label htmlFor="uname" className="payment-label">
+                Name of the Owner
+              </label>
               <input type="text" id="uname" name="uname" className="payment-input" onChange={(event)=>{
                 setName(event.target.value);
               }} required/>
@@ -81,27 +79,27 @@ export default function DoPayment() {
 
           <div className="container_1">
             <div className="content_1">
-              <label for="cnum" className="payment-label">
+              <label htmlFor="cnum" className="payment-label">
                 Contact Number
-              </label><br/>
+              </label>
               <input type="text" id="cnum" name="cnum" className="payment-input" onChange={(event)=>{
               setNumber(event.target.value);
               }} required pattern="[0][0-9]{9}"/>
             </div>
 
             <div className="content_2">
-              <label for="email" className="payment-label">
+              <label htmlFor="email" className="payment-label">
                 Email
-              </label><br/>
+              </label>
               <input type="email" id="email" name="email" className="payment-input" onChange={(event)=>{
                 setEmail(event.target.value);
               }} required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"/>
           </div></div>
 
             <div className="content_1">
-              <label for="pname" className="payment-label">
-                Name of the pet
-              </label><br/>
+              <label htmlFor="pname" className="payment-label">
+                Name of the Pet
+              </label>
               <input type="text" id="pname" name="pname" className="payment-input" onChange={(event)=>{
                 setPet(event.target.value);
               }} required/>
@@ -109,18 +107,18 @@ export default function DoPayment() {
 
           <div className="container_1">
             <div className="content_1">
-              <label for="anum" className="payment-label">
-                Appoinment number
-              </label><br/>
+              <label htmlFor="anum" className="payment-label">
+                Appointment Number
+              </label>
               <input type="number" id="anum" name="anum" className="payment-input" onChange={(event)=>{
                 setAppointment(event.target.value);
               }} required/>
             </div>
 
             <div className="content_2">
-              <label for="adate" className="payment-label">
-                Appoinment date
-              </label><br/>
+              <label htmlFor="adate" className="payment-label">
+                Appointment Date
+              </label>
               <input type="date" id="adate" name="adate" className="payment-input" onChange={(event)=>{
                 setDate(event.target.value);
               }} required/>
@@ -134,12 +132,12 @@ export default function DoPayment() {
         <div className="payment-main-component-sub">
 
           <p id="payment-header">
-            <b>WELCOME TO PAYMENT UI</b>
+            <b>CLINIC BILLING SUMMARY</b>
           </p>
           
           <div className="payment-component-about">
-            <div>
-              {/* <img src={calculation} alt="calculation" /> */}
+            <div style={{ marginBottom: "10px" }}>
+              <BillingBannerSvg className="payment-billing-svg" />
             </div>
 
             <div>
@@ -162,6 +160,6 @@ export default function DoPayment() {
         </div>
         </div>
       </div>
-    </body>
+    </div>
   )
 }

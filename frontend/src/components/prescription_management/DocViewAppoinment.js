@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
-import NavBar from "./PrescriptionNavBar";
 import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
+import NavBar from "./PrescriptionNavBar";
+import { isAdminSession } from "../../utils/auth";
+import TablePagination, { usePagination } from "../common/TablePagination";
 import "../styles/navBar.css";
 import "../styles/common.css";
 import "../styles/header.css";
@@ -16,19 +19,22 @@ export default function Appointments() {
     console.log(date);
   
     useEffect(() => {
-      function getAppoinments() {
-     
-        axois.get("http://localhost:8000/appointment/get/doc/"+ window.localStorage.getItem('docID'))
-          .then((res) => {
-            console.log(res.data.success);
-            setAppoinments(res.data.appointment);
-            console.log(window.localStorage.getItem('docID'))
-          })
-          .catch((err) => {
-            alert(err.message);
-          });
-      }
-      getAppoinments();
+      const docID = window.localStorage.getItem("docID");
+      const url =
+        isAdminSession() || !docID
+          ? "/appointment/"
+          : "/appointment/get/doc/" + docID;
+
+      api
+        .get(url)
+        .then((res) => {
+          setAppoinments(
+            res.data.existingAppointments || res.data.appointment || []
+          );
+        })
+        .catch((err) => {
+          toast.error(err.message || "Failed to load patient appointments");
+        });
     }, []);
     
     const [serQuary,setSerQuary]=useState("");
@@ -38,6 +44,13 @@ export default function Appointments() {
           setSerQuary(event.target.value);
   
     }
+
+    const filteredAppointments = (Appoinments || []).filter((appointment) =>
+      (appointment.petName || "").toLowerCase().includes(serQuary.toLowerCase()) ||
+      (appointment.petType || "").toLowerCase().includes(serQuary.toLowerCase())
+    );
+    const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+      usePagination(filteredAppointments, 7);
     return (
       <div className="main-container">
   
@@ -46,55 +59,42 @@ export default function Appointments() {
   
               <div className="order-section-one-container ">
                   <div className="order-section-one-left ">
-                      <h3 style={{ marginLeft: "25px", marginRight: "5px" }}>
-                          My APPOINTMENTS
+                      <h3>
+                          PATIENT APPOINTMENTS
                       </h3>
                       
                   </div>
                   <div className="order-section-one-right">
-                      <input onChange={searchAppointment} type="search" placeholder="Search" className="search-box" />
+                      <input onChange={searchAppointment} type="search" placeholder="Search pet name or type" className="search-box" />
                   </div>
               </div>
        
               <div className="order-section-two-container">     
-                  <table Class = "table">
+                  <table className="table">
                       <thead id="app-table">
   
                           <tr className="abc" >
-  
-                              
-                              
+                              <th className="order-table-header-col-1" scope="col">#</th>
                               <th className="order-table-header-col-1" scope="col">Pet Name</th>
-                              
                               <th className="order-table-header-col-1" scope="col">Pet Type</th>
-                              <th className="order-table-header-col-1" scope="col">Reason for visit</th>
-                              <th className="order-table-header-col-1" scope="col">Time</th>
+                              <th className="order-table-header-col-1" scope="col">Reason for Visit</th>
+                              <th className="order-table-header-col-1" scope="col">Time Slot</th>
                               <th className="order-table-header-col-1" scope="col">Action</th>
                           </tr>
   
                       </thead>
   
                       <tbody>
-                      {Appoinments&&Appoinments.filter(appointment => 
-  
-                        appointment.petName.includes(serQuary) ||
-                        appointment.petName.toLowerCase().includes(serQuary)
-                       
-  
-                        ).map((appointment, index) =>(
-                          <tr className="order-table-row" >
-  
-                             
-                             
-                             
+                      {pageItems.map((appointment, index) =>(
+                          <tr className="order-table-row" key={appointment._id}>
+                              <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>
                               <td className="order-table-col-1">{appointment.petName}</td>
-                              
                               <td className="order-table-col-1">{appointment.petType}</td>
                               <td className="order-table-col-1">{appointment.reasonFrVisit}</td>
                               <td className="order-table-col-1">{appointment.availableAppointmentSlot}</td>
   
                               <td id="action-button">
-                              <Link to={"/AllPrescription/" + appointment.petId} id="table-button"  className="btn btn-outline-primary btn-sm">View Prescription</Link>
+                              <Link to={"/AllPrescription/" + appointment.petId} id="table-button" className="btn btn-outline-primary btn-sm">View Prescriptions</Link>
                                  
                               </td>
   
@@ -103,6 +103,14 @@ export default function Appointments() {
                       </tbody>
                   </table>
               </div>
+              <TablePagination
+                page={page}
+                totalPages={totalPages}
+                totalItems={totalItems}
+                pageSize={pageSize}
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+              />
           </div>
       </div>
   

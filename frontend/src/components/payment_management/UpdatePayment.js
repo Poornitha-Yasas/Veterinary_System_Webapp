@@ -1,19 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react'
-import axios from 'axios'
-//import PaymentNavbar from '../components/PaymentNavbar';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
+import PaymentNavbar from './PaymentNavbar';
 import "../styles/common.css";
 import "../styles/lakindu_css/UpdatePayment.css";
 
 import { useReactToPrint } from 'react-to-print';
 
-
-import Background from '../styles/imageSources/Background.jpg';
-import { color } from '@mui/system';
-
 export default function UpdatePayment() {
+  const navigate = useNavigate();
 
   //Getting DB values
-  const [payment, setPayment] = useState([]);
+  const [payment, setPayment] = useState({});
 
   //Print Handle
   const componentRef = useRef();
@@ -22,43 +21,44 @@ export default function UpdatePayment() {
     documentTitle:'Payment-Data',
   });
 
-  useEffect(()=>{
-    function getPayment(){
-      axios.get("http://localhost:8000/payment/get/" + localStorage.getItem('ID')).then((res)=>{
-        setPayment(res.data);
-      }).catch((error)=>{
-        alert("Error: Payment Details not Found");
-        console.log(error);
-      })
-      }getPayment();
-  }, []);
-
   //Getting update values
   const [owner_name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [contact_number, setNumber] = useState("");
   const [pet_name, setPet] = useState("");
-  const appointment_number = "01";
-  const appointment_date = "2022/10/10";
+
+  useEffect(()=>{
+    api.get("/payment/get/" + localStorage.getItem('ID')).then((res)=>{
+      setPayment(res.data);
+      setName(res.data.owner_name || "");
+      setEmail(res.data.email || "");
+      setNumber(res.data.contact_number || "");
+      setPet(res.data.pet_name || "");
+    }).catch((error)=>{
+      toast.error("Error: Payment details not found");
+      console.log(error);
+    })
+  }, []);
+
+  const appointment_number = payment.appointment_number || "";
+  const appointment_date = payment.appointment_date || "";
 
   //Creating update Payment
   function sendData(s){
     s.preventDefault();
 
-    //Validation
     if (owner_name.trim().length === 0) {
-      alert("Owner Name Cannot be Empty");
+      toast.error("Owner Name cannot be empty");
     }else if(contact_number.trim().length === 0){
-      alert("Contact Number Cannot be Empty");
+      toast.error("Contact Number cannot be empty");
     }else if(email.trim().length === 0){
-      alert("Email Cannot be Empty");
+      toast.error("Email cannot be empty");
     }else if(pet_name.trim().length === 0){
-      alert("Pet Name Cannot be Empty");
-    }else if(contact_number.trim().length != 10){
-      alert("Mobile Number Must be 10 Numbers");
+      toast.error("Pet Name cannot be empty");
+    }else if(contact_number.trim().length !== 10){
+      toast.error("Mobile Number must be 10 digits");
     }else{
 
-    //Creating object
     const updatePayment ={
       owner_name,
       email,
@@ -68,12 +68,11 @@ export default function UpdatePayment() {
       appointment_date
     }
     
-    //passing data to the DB
-    axios.patch("http://localhost:8000/payment/update/" + payment._id, updatePayment).then(()=>{
-      alert("Payment update successful");
-      document.location.reload();
+    api.patch("/payment/update/" + payment._id, updatePayment).then(()=>{
+      toast.success("Payment updated successfully");
+      navigate("/display-payment");
     }).catch((err)=>{
-      alert("Error: Payment update unsuccessful");
+      toast.error("Error: Payment update failed");
       console.log(err);
     })
 
@@ -81,8 +80,8 @@ export default function UpdatePayment() {
   }
 
   return (
-    <body className= "main-container" style={{backgroundImage:`url(${Background})`,backgroundRepeat:"no-repeat"}}>
-      {/* <PaymentNavbar/> */}
+    <div className="main-container">
+      <PaymentNavbar/>
 
       <div className="body-container">
         <div className="updateComponent">
@@ -90,34 +89,34 @@ export default function UpdatePayment() {
           
             <div className="container_1">
               <div className="content_1">
-                <label for="PID">
+                <label htmlFor="PID">
                   Payment ID
                 </label><br/>
                 <input type="text" id="PID" name="PID" value={payment._id} readOnly/>
               </div>
 
               <div className="content_2">
-                <label for="PayDate" className="mobileSize">
+                <label htmlFor="PayDate" className="mobileSize">
                   Payment Date
                 </label><br/>
                 <input type="text" id="payDate" name="PayDate" value={payment.createdAt} readOnly/>
             </div></div>
                     
               <div className="content_1">
-                <label for="Name" className="mobileSize">
+                <label htmlFor="Name" className="mobileSize">
                   Name of the owner
                 </label><br/>
-                <input type="text" id="Name" name="Name" placeholder={payment.owner_name} onChange={(event)=>{
+                <input type="text" id="Name" name="Name" value={owner_name} placeholder={payment.owner_name} onChange={(event)=>{
                   setName(event.target.value);
                 }} required/>
               </div><br/><br/>
 
             <div className="container_1">
               <div className="content_1">
-                <label for="cNum">
+                <label htmlFor="cNum">
                   Contact Number
                 </label><br/>
-                <input type="text" id="cnum" name="cNum" placeholder={payment.contact_number} onChange={(event)=>{
+                <input type="text" id="cnum" name="cNum" value={contact_number} placeholder={payment.contact_number} onChange={(event)=>{
                   setNumber(event.target.value);
                 }} required pattern="[0][0-9]{9}"/>
                 </div>
@@ -126,33 +125,33 @@ export default function UpdatePayment() {
                    required/>
               
               <div className="content_2">
-                <label for="Email" className="mobileSize">
+                <label htmlFor="Email" className="mobileSize">
                   Email Address
                 </label><br/>
-                <input type="text" id="Email" name="Email" placeholder={payment.email} onChange={(event)=>{
+                <input type="text" id="Email" name="Email" value={email} placeholder={payment.email} onChange={(event)=>{
                   setEmail(event.target.value);
                 }} required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"/>
             </div></div>
 
               <div className="content_1">
-                <label for="PetName" className="mobileSize">
+                <label htmlFor="PetName" className="mobileSize">
                   Name of the pet
                 </label><br/>
-                <input type="text" id="PetName" name="PetName" placeholder={payment.pet_name} onChange={(event)=>{
+                <input type="text" id="PetName" name="PetName" value={pet_name} placeholder={payment.pet_name} onChange={(event)=>{
                   setPet(event.target.value);
                 }} required/>
               </div><br/><br/>
 
             <div className="container_1">
               <div className="content_1">
-                <label for="ApNum">
+                <label htmlFor="ApNum">
                   Appointment number
                 </label><br/>
                 <input type="number" id="ApNum" name="ApNum" value={payment.appointment_number} readOnly/>
               </div>
 
               <div className="content_2">
-                <label for="ApDate" className="mobileSize">
+                <label htmlFor="ApDate" className="mobileSize">
                   Appointment Date
                 </label><br/>
                 <input type="text" id="ApDate" name="ApDate" value={payment.appointment_date} readOnly/>
@@ -165,7 +164,7 @@ export default function UpdatePayment() {
                 <input className="updateBtn" type="submit" value="Update Info" onClick={sendData}></input>
               </div>
               <div className="content_4">
-                <input className="generateBtn" type="submit" value="Generate Report" onClick={handlePrint}></input>
+                <input className="generateBtn" type="button" value="Generate Report" onClick={handlePrint}></input>
             </div></div>
           </form>
         </div>
@@ -182,7 +181,7 @@ export default function UpdatePayment() {
                 <label for="print-PayDate" className="mobileSize">
                   Payment Date
                 </label><br/>
-                <input type="text" id="print-payDate" name="PayDate" value={payment.createdAt.split('T')[0]}/>
+                <input type="text" id="print-payDate" name="PayDate" value={payment.createdAt ? payment.createdAt.split('T')[0] : ""} readOnly/>
             </div><br/>
 
             <div className="print-container">
@@ -224,11 +223,11 @@ export default function UpdatePayment() {
                 <label for="print-ApDate" className="mobileSize">
                   Appointment Date
                 </label><br/>
-                <input type="text" id="print-ApDate" name="ApDate" value={payment.appointment_date.split('T')[0]}/>
+                <input type="text" id="print-ApDate" name="ApDate" value={payment.appointment_date ? payment.appointment_date.split('T')[0] : ""} readOnly/>
             </div>
           </div>
           </div>
         </div>
-    </body>
+    </div>
   )
 }

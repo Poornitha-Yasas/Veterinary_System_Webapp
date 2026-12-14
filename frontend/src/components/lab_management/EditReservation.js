@@ -1,12 +1,12 @@
 import React , {useState,useEffect} from 'react';
-import axios from 'axios';
 import {useParams,useNavigate } from "react-router-dom";
-//import NavBar from './SupNav';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
 import "../styles/abhiseka_css/reservationupdate.css";
 import NavBar from './LabsNavBar';
 
 export default function Update(){
-    // const navigate = useNavigate();
+    const navigate = useNavigate();
     const { id } = useParams();
     const [petName , setpet] = useState('');
     const [petOwner , setowner] = useState('');
@@ -20,9 +20,8 @@ export default function Update(){
     
     
     useEffect(()=>{
-      axios.get(`http://localhost:8000/reservation/get/`+id)
+      api.get(`/reservation/get/${id}`)
         .then((getData)=>{
-            
             setpet(getData.data.reservation.petName);
             setowner(getData.data.reservation.petOwner);
             setdoctor(getData.data.reservation.doctor);
@@ -31,24 +30,19 @@ export default function Update(){
             settime(getData.data.reservation.time);
             setdate(getData.data.reservation.date);
             setcontact(getData.data.reservation.ownerContact);
-            // setmob(getData.data.supplier.mobile_number);
-            // setemail(getData.data.supplier.e_mail);
-            // setcat(getData.data.supplier.category);
-            // setadd(getData.data.supplier.address);
-            //console.log(getData.data.labs.labType);
         })
-    },[])
-    console.log(petName);
+    },[id])
     
-    const sendDataToAPI =()=>{
+    const sendDataToAPI =(e)=>{
+        e.preventDefault();
         const data = {petName,petOwner,doctor,testType,lab,time,date,ownerContact}
-        axios.put(`http://localhost:8000/reservation/update/${id}`,data)
-        .then((res)=>{
-            alert("Update Successfull");  
-            //  navigate(-1);   
+        api.put(`/reservation/update/${id}`,data)
+        .then(()=>{
+            toast.success("Reservation updated successfully");  
+            navigate(-1);   
         })
-        .catch((err)=>{
-            alert("Update Unsuccessfull");
+        .catch(()=>{
+            toast.error("Failed to update reservation");
         })
     }
  
@@ -57,87 +51,84 @@ export default function Update(){
         <div className="main-container">
            <NavBar/>
             <form className='reservationupdate'> 
-              
-            <div class = "row">
-                    <div class = "col">
-                            <div class="half">
-                              <div class="item" style={{marginBottom:"15px"}}>
-                                <label for="petname">Pet Name</label>
-                                <input type="text" name="pet_name" id = "name" value={petName} onChange={(e) => setpet(e.target.value)} required />
-                              </div>
-                            </div>
+              <div className="row">
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="petname">Pet Name</label>
+                      <input type="text" name="pet_name" id="petname" value={petName} onChange={(e) => setpet(e.target.value)} required />
                     </div>
-
-                    <div class = "col">
-                      <div class="half">
-                        <div class="item" style={{marginBottom:"15px"}}>
-                          <label for="petowner">Pet Owner</label>
-                          <input type="text" id = "name" name="pet_owner" value={petOwner} onChange={(e) => setowner(e.target.value)} required />
-                        </div>
-                      </div>
-                    </div>
-            </div>
-
-            <div class = "row">
-                    <div class = "col">
-                            <div class="half">
-                              <div class="item" style={{marginBottom:"15px"}}>
-                                <label for="doctor">Doctor</label>
-                                <input type="text" id = "name" name="doctor" value={doctor} onChange={(e) => setdoctor(e.target.value)} required />
-                              </div>
-
-                              <div class="item" style={{marginBottom:"15px"}}>
-                                  <label for="testtype">Test Type</label>
-                                  <input type="text" id = "name" name="test_type" value={testType} onChange={(e) => settest(e.target.value)} required />
-                              </div>
-                            </div>
-                    </div>
-          </div>
-
-
-                <div class = "row">
-                    <div class="half">
-                        <div class="item" style={{marginBottom:"15px"}}>
-                          <label for="lab">Laboratory</label>
-                          <input type="text" id = "name" name="laboratory" value={lab} onChange={(e) => setlab(e.target.value)} required />
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class = "row">
-                    <div class = "col">
-                            <div class="half">
-                                <div class="item" style={{marginBottom:"15px"}}>
-                                  <label for="date">Date</label>
-                                  <input type="date" id = "name" name="date" value={date} onChange={(e) => setdate(e.target.value)} required />
-                                </div>
-                            </div>
-                    </div>
-
-              <div class = "col">
-                  <div class="half">
-                        <div class="item" style={{marginBottom:"15px"}}>
-                          <label for="time">Time</label>
-                          <input type="time" id = "name" name="time" value={time} onChange={(e) => settime(e.target.value)} required />
-                        </div>
                   </div>
-              </div>
-            </div>
-
-            <div class = "row">
-                    <div class="half">
-                        <div class="item" style={{marginBottom:"15px"}}>
-                          <label for="lab">Contact Details</label>
-                          <input type="text" id = "name" name="ownerContact" value={ownerContact} onChange={(e) => setcontact(e.target.value)} required />
-                        </div>
-                    </div>
                 </div>
-        
-            <button type="submit" class="btn btn-primary" id="btn9" style={{marginTop:'30px'}} onClick={sendDataToAPI}>UPDATE</button>
-        
-        
-        </form> 
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="petowner">Pet Owner</label>
+                      <input type="text" id="petowner" name="pet_owner" value={petOwner} onChange={(e) => setowner(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="row">
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="doctor">Doctor</label>
+                      <input type="text" id="doctor" name="doctor" value={doctor} onChange={(e) => setdoctor(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="testtype">Test Type</label>
+                      <input type="text" id="testtype" name="test_type" value={testType} onChange={(e) => settest(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="row">
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="lab">Laboratory</label>
+                      <input type="text" id="lab" name="laboratory" value={lab} onChange={(e) => setlab(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="ownerContact">Contact Details</label>
+                      <input type="text" id="ownerContact" name="ownerContact" value={ownerContact} onChange={(e) => setcontact(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="row">
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="date">Date</label>
+                      <input type="date" id="date" name="date" value={date} onChange={(e) => setdate(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+                <div className="col">
+                  <div className="half">
+                    <div className="item">
+                      <label htmlFor="time">Time</label>
+                      <input type="time" id="time" name="time" value={time} onChange={(e) => settime(e.target.value)} required />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" className="btn btn-primary" id="btn9" onClick={sendDataToAPI}>UPDATE</button>
+            </form> 
         </div>
       
     );

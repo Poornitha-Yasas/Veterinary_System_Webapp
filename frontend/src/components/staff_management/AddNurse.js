@@ -1,5 +1,6 @@
 import React from 'react';
-import axios from 'axios';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
 import "../styles/header.css";
 import "../styles/common.css";
 import "../styles/retrieveTable.css";
@@ -46,24 +47,14 @@ export default class AddNurse extends React.Component{
     
     console.log(data)
     
-        axios.post("http://localhost:8000/nurses/nurse/save",data).then((res)=>{
+        api.post("/nurses/nurse/save",data).then((res)=>{
           if(res.data.success){
-            this.setState(
-              {
-                nurseName:"",
-                nId:"",
-                nAge:"",
-                workEx:"",
-                gender:"",
-                nSalary:""
-             
-              
-              }
-    
-            )
-            alert("successfully added");
+            this.setState({
+              nurseName:"", nId:"", nAge:"", workEx:"", gender:"", nSalary:""
+            })
+            toast.success("Nurse added successfully");
           }
-        })
+        }).catch(() => toast.error("Failed to add nurse"))
     
       
       }
@@ -73,45 +64,40 @@ export default class AddNurse extends React.Component{
         <NavBar/> 
           
           <form className="add-nurse-form"> 
-            <div class="title_addnur">
+            <div className="title_addnur">
               <h2>Add Nurse Details </h2>
             </div>
-            <div class="half">
-
-              <div class="item">
-                <label for="name">Nurse Name</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="nurse" type="text" name="nurseName" id = "name" value={this.state.nurseName} onChange={this.handleInputChange} required />
-              </div><br/>
-
-              <div class="item">
-                <label for="name" >Nurse ID</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="nurse" type="text" id = "name" name="nId" value={this.state.nId} onChange={this.handleInputChange} required />
-              </div><br/>
-            </div>
-            <div class="half">
-
-              <div class="item">
-                <label for="name">Nurse age</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                <input className="nurse" type="text" id = "name"  name="nAge"  value={this.state.nAge} onChange={this.handleInputChange} required/>
-              </div><br/>
-                             
-              <div class="item">
-                <label for="name">Work experience</label>&nbsp;&nbsp;
-                  <input className="nurse"   type="text" id = "name"  name="workEx"  value={this.state.workEx}  onChange={this.handleInputChange} required/>
-                </div><br/>
+            <div className="half">
+              <div className="item">
+                <label htmlFor="nurseName">Nurse Name</label>
+                <input className="nurse" type="text" name="nurseName" id="nurseName" value={this.state.nurseName} onChange={this.handleInputChange} required />
               </div>
-            <div class="half">
-            <div class="item">
-              <label for="name">Gender</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="nurse" type="text" id = "name"  name="gender"  value={this.state.gender} onChange={this.handleInputChange} required/>
-            </div><br/>
-            <div class="item">
-              <label for="name">Nurse Salary</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                  <input className="nurse" type="text" id = "name"  name="nSalary"  value={this.state.nSalary} onChange={this.handleInputChange} required/>
-            </div><br/>
-            
+              <div className="item">
+                <label htmlFor="nId">Nurse ID</label>
+                <input className="nurse" type="text" id="nId" name="nId" value={this.state.nId} onChange={this.handleInputChange} required />
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary" id="btn9" onClick={this.onSubmit}>ADD NURSE</button>
+            <div className="half">
+              <div className="item">
+                <label htmlFor="nAge">Nurse Age</label>
+                <input className="nurse" type="text" id="nAge" name="nAge" value={this.state.nAge} onChange={this.handleInputChange} required />
+              </div>
+              <div className="item">
+                <label htmlFor="workEx">Work Experience</label>
+                <input className="nurse" type="text" id="workEx" name="workEx" value={this.state.workEx} onChange={this.handleInputChange} required />
+              </div>
+            </div>
+            <div className="half">
+              <div className="item">
+                <label htmlFor="gender">Gender</label>
+                <input className="nurse" type="text" id="gender" name="gender" value={this.state.gender} onChange={this.handleInputChange} required />
+              </div>
+              <div className="item">
+                <label htmlFor="nSalary">Nurse Salary</label>
+                <input className="nurse" type="text" id="nSalary" name="nSalary" value={this.state.nSalary} onChange={this.handleInputChange} required />
+              </div>
+            </div>
+            <button type="submit" className="btn btn-primary" id="btn9" onClick={this.onSubmit}>ADD NURSE</button>
         
         
         </form>     

@@ -1,337 +1,202 @@
-@charset "utf-8";
-*{
-    margin: 0px;padding: 0px;box-sizing: border-box
+/* ==========================================================================
+   Portal Login — Midnight Blue Dark Theme
+   ========================================================================== */
+
+.vet-login-page {
+  position: relative;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: transparent;
 }
-.limiter{
-    width: 100%;
-    margin: 0 auto
+
+.vet-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #101e33;
+  border: 1px solid #223a5e;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(2, 6, 18, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.12);
 }
-.container-login100{
-    background-image:url("https://image.freepik.com/free-photo/happy-woman-doing-online-shopping-home_329181-4301.jpg");
-    width: 100%;
-    min-height: 100vh;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    position: relative;
-    z-index: 1
+
+.vet-login-banner {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 45%, #0369a1 100%);
+  padding: 20px 24px 18px;
+  color: #ffffff;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
 }
-.container-login100::before{
-    content: "";
-    display: block;
-    position: absolute;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    background-color: rgba(0,0,0,0.80)
+
+.vet-login-logo-wrap {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 10px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 10px 22px rgba(2, 6, 18, 0.42));
 }
-.login_topimg{
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    width: 100%;
-    min-height: 185px;
-    position: relative;
-    background:#91B3D1 url(https://image.freepik.com/free-vector/cyber-data-security-online-concept-illustration-internet-security-information-privacy-protection_1150-37330.jpg) no-repeat;
-    background-size: auto;
-    background-position: center
+
+.vet-login-logo {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-.login_topimg img{
-    width:100%;
-    height: auto
+
+.vet-login-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  color: #e0f2fe;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
 }
-.login_topimg .logo_wrap{
-    border-radius: 5px;
-    background: #fff;
-    padding: 13px 55px;
-    position: relative;
-    top: -21px;
-    margin: 10px auto;
-    max-width: 255px
+
+.vet-login-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
 }
-#login .wrap-login100{
-    background-color: #fff;
-    padding: 20px 45px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;width: 100%
+
+.vet-login-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: #bae6fd;
 }
-.login100-form{
-    width: 100%;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+
+.vet-login-body {
+  padding: 22px 26px 24px;
 }
-.login100-form-title{
-    font-size: 25px;
-    color: #243762;
-    line-height: 1.2;
-    text-transform: uppercase;
-    text-align: center;
-    width: 100%;
-    display: block
+
+.vet-login-error {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #fda4af;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
 }
-.login100-form-subtitle{
-    font-size: 16px;
-    color: #243762;
-    line-height: 1.2;
-    text-align: center;
-    width: 100%;
-    display: block
+
+.vet-login-field {
+  margin-bottom: 16px;
 }
-.wrap-input100{
-    position: relative;
-    width: 100%;
-    z-index: 1
+
+.vet-login-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #dbeafe !important;
+  margin-bottom: 6px;
 }
-#login input{
-    outline: none;
-    border: none
+
+.vet-login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
-#login label{
-    display: inline-block;
-    margin-bottom: .5rem
+
+.vet-login-input-icon {
+  position: absolute;
+  left: 13px;
+  color: #60a5fa;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
 }
-.input-checkbox100{
-    display: none
+
+.vet-login-input {
+  width: 100%;
+  height: 46px;
+  padding: 10px 14px 10px 42px !important;
+  border: 1.5px solid #29456e !important;
+  border-radius: 12px !important;
+  background: #0a1425 !important;
+  color: #f1f5f9 !important;
+  font-size: 0.94rem !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
 }
-input{
-    outline: none;
-    border: none
+
+.vet-login-input:focus {
+  border-color: #38bdf8 !important;
+  background: #0e1d34 !important;
+  box-shadow: 0 0 0 3.5px rgba(56, 189, 248, 0.2) !important;
+  outline: none;
 }
-.wrap-input100{
-    position: relative;
-    width: 100%;
-    z-index: 1
+
+.vet-login-submit {
+  width: 100%;
+  height: 46px;
+  margin-top: 8px;
+  border: 1px solid #38bdf8;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--vet-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
-.input100{
-    font-size: 15px;
-    line-height: 1.2;
-    color: #686868;
-    display: block;
-    width: 100%;
-    background: #e6e6e6;
-    height: 45px;
-    border-radius: 3px;
-    padding: 0 30px 0 55px
+
+.vet-login-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.38);
 }
-.focus-input100{
-    display: block;
-    position: absolute;
-    border-radius: 3px;
-    bottom: 0;
-    left: 0;
-    z-index: -1;
-    width: 100%;
-    height: 100%;
-    box-shadow: 0px 0px 0px 0px;
-    color: rgba(211,63,141, 0.6)
+
+.vet-login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
-.symbol-input100{
-    font-size: 15px;
-    color: #999999;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    align-items: center;
-    position: absolute;
-    border-radius: 25px;
-    bottom: 0;left: 0;
-    width: 100%;
-    height: 100%;
-    padding-left: 23px;
-    padding-bottom: 5px;
-    pointer-events: none;
-    -webkit-transition: all 0.4s;
-    -o-transition: all 0.4s;
-    -moz-transition: all 0.4s;
-    transition: all 0.4s
-}::-webkit-input-placeholder{
-        opacity: 1;-webkit-transition: opacity .5s;
-        transition: opacity .5s
-    }:-moz-placeholder{
-            opacity: 1;
-            -moz-transition: opacity .5s;
-            transition: opacity .5s
-        }::-moz-placeholder{
-            opacity: 1;
-            -moz-transition: opacity .5s;
-            transition: opacity .5s
-        }:-ms-input-placeholder{
-            opacity: 1;
-            -ms-transition: opacity .5s;
-            transition: opacity .5s
-        }::placeholder{
-            opacity: 1;
-            transition: opacity .5s
-        }
-        *:focus::-webkit-input-placeholder{
-            opacity: 0
-        }
-        *:focus:-moz-placeholder{
-            opacity: 0
-        }
-        *:focus::-moz-placeholder{
-            opacity: 0
-        }
-        *:focus:-ms-input-placeholder{
-            opacity: 0
-        }
-        *:focus::placeholder{
-            opacity: 0
-        }
-.lnr{
-    speak: none;
-    font-style: normal;
-    font-weight: 400;
-    font-variant: normal;
-    text-transform: none;
-    line-height: 1;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale
-}.flex-sb-m{
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    justify-content: space-between;
-    -ms-align-items: center;
-    align-items: center
+
+.vet-login-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #1d314f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.w-full{
-    width: 100%
+
+.vet-login-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #60a5fa;
+  text-decoration: none !important;
 }
-.p-b-30{
-    padding-bottom: 30px
+
+.vet-login-back:hover {
+  color: #93c5fd;
 }
-.input-checkbox100:checked + .label-checkbox100::before{
-    color: #09569B
-}
-.label-checkbox100::before{
-    content: "\f00c";
-    font-family: FontAwesome;
-    font-size: 13px;
-    color: transparent;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-radius: 2px;
-    background: #fff;
-    border: 1px solid #e6e6e6;
-    left: 0;top: 50%;
-    -webkit-transform: translateY(-50%);
-    -moz-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    -o-transform: translateY(-50%);
-    transform: translateY(-50%)
-}
-.label-checkbox100{
-    font-size: 14px;
-    font-weight: normal;
-    color: #999999;
-    line-height: 1.2;
-    display: block;
-    position: relative;
-    padding-left: 26px;
-    cursor: pointer
-}
-.m-b-16{
-    margin-bottom: 16px
-}.p-b-55{
-    padding-bottom: 55px
-}
-.container-login100-form-btn{
-    width: 100%;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center
-}
-.login100-form-btn:hover{
-    background: #333333
-}
-.label-checkbox100::before{
-    content: "\f00c";
-    font-family: FontAwesome;
-    font-size: 13px;
-    color: transparent;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-radius: 3px;
-    background: #fff;
-    border: 2px solid #09569B;
-    left: 0;top: 48%;
-    -webkit-transform: translateY(-50%);
-    -moz-transform: translateY(-50%);
-    -ms-transform: translateY(-50%);
-    -o-transform: translateY(-50%);
-    transform: translateY(-50%)
-}
-#login button:hover{
-    cursor: pointer
-}
-.login100-form-btn{
-    font-size: 16px;
-    line-height: 1.5;
-    color: #fff;
-    text-transform: uppercase;
-    width: 100%;
-    height: 45px;
-    border-radius: 3px;
-    background: #09569B;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0 25px;
-    -webkit-transition: all 0.4s;
-    -o-transition: all 0.4s;
-    -moz-transition: all 0.4s;
-    transition: all 0.4s
-}
-#login button{
-    outline: none !important;
-    border: none
-}
-@media (max-width: 768px){
-    .container{width: 750px}
-    #login .wrap-login100{padding: 27px}
-    .login_topimg .logo_wrap{padding: 5px 55px}
+
+.vet-login-hint {
+  font-size: 0.76rem;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
 }

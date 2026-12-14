@@ -1,117 +1,58 @@
-.labupdate{
-    background: rgb(238, 238, 238);
-    width: 1000px;
-    height: 550px;
-    margin: 50px auto;
-    max-width: 97%;
-    border-radius: 4px;
-    padding: 55px 30px;
-    margin-right: 200px;
-    margin-top: 90px;
-    align-content: center;
-  }
-  
-  .labupdate .title h2{
-    letter-spacing: 6px;
-    border-bottom: 1px solid rgb(255, 252, 252);
-    display: inline-block;
-    padding-bottom: 8px;
-    margin-bottom: 32px;
-    color: rgb(239, 214, 214);
-  }
-  
-  .labupdate .half{
-    display: flex;
-    justify-content: space-between;
-  }
-  
-  .labupdate .half .item{
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 24px;
-    width: 48%;
-  }
-  
-  .labupdate label{
-    display: block;
-    font-size: 15px;
-    font-weight: 400;
-    font-family: Arial, Helvetica, sans-serif;
-    letter-spacing: 3.5px;
-    margin-bottom: 16px;
-    color: rgb(0, 0, 0);
-  }
-  
-  .labupdate .half .item input{
-    border-radius: 4px;
-    border: 1px solid rgb(0, 0, 0);
-    outline: 0;
-    padding: 16px;
-    width: 100%;
-    height: 44px;
-    background: transparent;
-    font-size: 17px;
-    color: rgb(123, 121, 121);
-  }
-  
-  .labupdate .full{
-    margin-bottom: 24px;
-  }
-  
-  .labupdate .full textarea{
-    background: transparent;
-    border-radius: 4px;
-    border: 1px solid rgb(0, 0, 0);
-    outline: 0;
-    padding: 12px 16px;
-    width: 100%;
-    height: 200px;
-    font-size: 17px;
-    color:rgb(0, 0, 0);
-  }
-  
-  .labupdate .action{
-    margin-bottom: 32px;
-  }
-  
-  .labupdate .action input{
-    background: transparent;
-    border-radius: 4px;
-    border: 1px solid rgb(0, 0, 0);
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    height: 44px;
-    letter-spacing: 3px;
-    outline: 0;
-    padding: 0 20px 0 22px;
-    margin-right: 10px;
-  }
-  
-  .labupdate .action input[type="submit"]{
-    background: rgb(0, 0, 0);
-    color: rgb(3, 3, 3);
-  }
-  
-  .labupdate .icons a{
-    border: 1px solid rgb(2, 46, 101);
-    border-radius: 50%;
-    line-height: 36px;
-    text-align: center;
-    font-weight: 600;
-    width: 38px;
-    margin-right: 10px;
-  }
-  
-  .labupdate .half .item input:focus, form .full textarea:focus, form .action input[type="reset"]:hover, form .icons a:hover{
-    background: rgba(0, 0, 0, 0.075);
-  }
+/* Lab Update Form — Compact Zero-Scroll Dark Theme */
+.labupdate {
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: auto;
+  border-radius: 16px;
+  padding: 20px 26px;
+  box-shadow: var(--vet-shadow-md);
+  align-self: center;
+}
 
-  .medform{
-    margin-left: 400px;
-  }
+.labupdate .half {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
 
-  .labupdate.btn9{
-  margin-right: 500px;
-  
+.labupdate .half .item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.labupdate label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #dbeafe !important;
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+.labupdate .half .item input {
+  width: 100%;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--vet-border-strong);
+  background: var(--vet-bg-subtle);
+  color: #f1f5f9;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
+.labupdate #btn9 {
+  position: static;
+  margin: 8px 0 0;
+  min-width: 160px;
+  height: 36px;
+}
+
+@media (max-width: 720px) {
+  .labupdate .half {
+    grid-template-columns: 1fr;
+  }
 }

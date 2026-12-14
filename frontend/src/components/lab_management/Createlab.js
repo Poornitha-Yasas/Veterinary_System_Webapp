@@ -1,5 +1,6 @@
-import React, { Component } from "react"
-import axios from 'axios';
+import React, { Component } from "react";
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
 import NavBar from "./LabsNavBar";
 //import "../components/styles/common.css";
 //import "../components/styles/header.css";
@@ -36,10 +37,9 @@ export default class Createlab extends Component{
 
 
         if (labType.trim().length === 0) {
-            alert("Lab Type cannot be empty !");
+            toast.error("Lab Type cannot be empty");
           } else if(assignedLabAssistant.trim().length===0){
-            alert("Lab Assistant name cannot be empty !");
-          
+            toast.error("Lab Assistant name cannot be empty");
           }else{
 
         const data = {
@@ -47,11 +47,9 @@ export default class Createlab extends Component{
             assignedLabAssistant:assignedLabAssistant
         }
 
-        console.log(data)
-
-        axios.post("lab/lab/save",data).then((res) =>{
+        api.post("/lab/lab/save",data).then((res) =>{
             if(res.data.success){
-                alert("Create Successfully");
+                toast.success("Laboratory created successfully");
                 this.setState(
                     {
                         labType:"",
@@ -59,7 +57,7 @@ export default class Createlab extends Component{
                     }
                 )
             }
-        })
+        }).catch(() => toast.error("Failed to create laboratory"))
     }
     }
 
@@ -69,9 +67,9 @@ export default class Createlab extends Component{
             <div className='main-container'>
             <NavBar/>
            
-            <div id="createlab" class="card-body bg-light">
-            <div className="col-md-5 mx-auto"><br></br>
-                <h1 class="text-center">Add New Laboratory</h1>
+            <div id="createlab" className="card-body bg-light">
+            <div className="col-md-5 mx-auto">
+                <h1 className="text-center">Add New Laboratory</h1>
              
                     <form id="lab" className="createlabs" >
                         <div className="labtypes" style={{marginBottom:"35px"}}>
@@ -98,7 +96,7 @@ export default class Createlab extends Component{
 
                     </form>
                     <br></br>
-                    <div class="d-grid gap-2 col-8 mx-auto">
+                    <div className="d-grid gap-2 col-8 mx-auto">
                     <button className="btn btn-primary" type="submit" id="myBtn2" style={{marginTop:'1px'}} onClick={this.onSubmit}>
                             <i className="far fa-check-square"></i>
                             &nbsp; Save

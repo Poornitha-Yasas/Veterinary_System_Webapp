@@ -94,7 +94,7 @@ router.route("/admin/login").post( async(req, res, next) =>{
     try{
         existingUser = await admin.findOne({userName: userName});
     }catch(error){
-        return new Error(error);
+        return res.status(400).json({ message: "Login failed", error: error.message });
     }
 
     if(!existingUser){
@@ -124,15 +124,18 @@ router.route("/admin/login").post( async(req, res, next) =>{
 router.route("/admin/member").get(async(req,res,next) => {
     
     const cookie =  req.headers.cookie;
+    if(!cookie){
+        return res.status(400).json({message: "No token found"});
+    }
     const token = cookie.split("=")[1];
     console.log(token);
     
     if(!token){
-        res.status(400).json({message: "No token found"});
+        return res.status(400).json({message: "No token found"});
     }
     jwt.verify(String(token),secret_key,async (error, newAdmin) =>{
         if(error){
-            res.status(400).json({message: "Invalid token"});
+            return res.status(400).json({message: "Invalid token"});
         }
         console.log(newAdmin.id);
         req.id = newAdmin.id;
@@ -142,10 +145,10 @@ router.route("/admin/member").get(async(req,res,next) => {
         try{
             member = await admin.findById(memberId, "-password");
         }catch(error){
-        return new Error(error)
+            return res.status(500).json({message: error.message});
         }
         if (!member){
-        res.status(404).json({message: "user not found"})
+            return res.status(404).json({message: "user not found"});
         }
         return res.status(200).json({member});
 

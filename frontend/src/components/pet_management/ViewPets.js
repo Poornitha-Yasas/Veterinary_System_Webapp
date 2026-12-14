@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
-import axois from "axios";
+import { Link } from "react-router-dom";
+import api from "../../api/client";
+import { toast, confirmDialog } from "../common/UiFeedback";
 import NavBar from "./PetNavBar";
-import { Link, useParams} from "react-router-dom";
+import TablePagination, { usePagination } from "../common/TablePagination";
 import "../styles/navBar.css";
 import "../styles/common.css";
 import "../styles/header.css";
@@ -11,44 +13,34 @@ import "../styles/retrieveTable.css";
 export default function Pet() {
     
     const [post, setprofile] = useState([]);
-    const {petid} = useParams();
 
     useEffect(() => {
-        function getProfile() {
-       
-          axois.get(`http://localhost:8000/profile/profiles/`)
-            .then((res) => {
-              console.log(res.data);
-              setprofile(res.data.existingPosts);
-            })
-            .catch((err) => {
-              alert(err.message);
-            });
-        }
-        getProfile();
-      }, []);
-    
-      // delete the somthin page is refresh
-        // function refreshPage(){
-        //   window.location.reload(false);
-        // }
-        
-    
-      //delete data
-      const deleteData = (post) => {
-        var result = window.confirm("Do you wont to Delete?");
-    
-        if (result == true) {
-          axois
-            .delete(`http://localhost:8000/profile/profiles/delete/${post._id}`)
-            .then((res) => {})
-            .catch((post) => {
-              alert(post);
-            });
-        } else {
-          post.preventDefault();
-        }
-      };
+      api.get("/profile/profiles/")
+        .then((res) => {
+          setprofile(res.data.existingPosts || []);
+        })
+        .catch((err) => {
+          toast.error(err.message || "Failed to load pet profiles");
+        });
+    }, []);
+
+    const deleteData = async (item) => {
+      const ok = await confirmDialog({
+        title: "Delete Pet Profile",
+        message: `Remove pet profile for ${item.pet_name} (Owner: ${item.pet_owner_name})?`,
+        confirmText: "Delete",
+      });
+      if (!ok) return;
+      api
+        .delete(`/profile/profiles/delete/${item._id}`)
+        .then(() => {
+          setprofile((prev) => prev.filter((p) => p._id !== item._id));
+          toast.success("Pet profile deleted");
+        })
+        .catch(() => {
+          toast.error("Failed to delete pet profile");
+        });
+    };
       const [serQuary,setSerQuary]=useState("");
 
   function searchProfile(event){
@@ -56,6 +48,13 @@ export default function Pet() {
         setSerQuary(event.target.value);
 
   }
+
+  const filteredPosts = (post || []).filter((p) =>
+    (p.pet_owner_name || "").toLowerCase().includes(serQuary.toLowerCase()) ||
+    (p.pet_name || "").toLowerCase().includes(serQuary.toLowerCase())
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, startIndex, pageItems } =
+    usePagination(filteredPosts, 7);
 
   
   return (
@@ -80,7 +79,7 @@ export default function Pet() {
 
             <div className="order-section-two-container">   
              
-                <table Class = "table">
+                <table className="table">
                     <thead id="app-table">
 
                         <tr id="petT">
@@ -98,21 +97,17 @@ export default function Pet() {
                     </thead>
 
                     <tbody>
-                    {post.filter(post => 
-
-                        post.pet_owner_name.includes(serQuary) ||
-                        post.pet_owner_name.toLowerCase().includes(serQuary)
-                    ).map((post, index) =>(
+                    {pageItems.map((post, index) =>(
                        
-                            <tr className="order-table-row" id="petT">
+                            <tr className="order-table-row" id="petT" key={post._id}>
                               
-                           <th className="order-table-col-1" scope="row">{index+1}</th>
+                           <th className="order-table-col-1" scope="row">{startIndex + index + 1}</th>
                            
                            
                             <td className="order-table-col-1">
-                              <a href={'/ViewProfile/'+post._id}>
+                              <Link to={'/ViewProfile/'+post._id}>
                                 {post.pet_owner_name}
-                              </a>
+                              </Link>
                             </td>
 
                             
@@ -121,17 +116,14 @@ export default function Pet() {
                            
                        
                             <td id="action-button">
-                              <a href={"/UpdateProfile/"+post._id} style={{textDecoration:'none'}}>
-                                <button id="table-button" className="btn btn-outline-primary btn-sm" >
+                              <Link to={"/UpdateProfile/"+post._id} style={{textDecoration:'none'}}>
+                                <button type="button" id="table-button" className="btn btn-outline-primary btn-sm" >
                                     <i className="fas fa-edit" ></i>&nbsp;Edit
                                 </button>
-                              </a>
-                              &nbsp;
-                              <a href="#">
-                                <button id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(post)}}>
-                                    <i className="fas fa-trash-alt"></i>&nbsp;Delete
-                                </button>
-                              </a>
+                              </Link>
+                              <button type="button" id="table-button" className="btn btn-outline-danger btn-sm" onClick={() => {deleteData(post)}}>
+                                  <i className="fas fa-trash-alt"></i>&nbsp;Delete
+                              </button>
                             </td>
 
                         </tr>
@@ -140,6 +132,14 @@ export default function Pet() {
                 </table>
                 
             </div>
+            <TablePagination
+              page={page}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              onPageSizeChange={setPageSize}
+            />
             
         </div>
     </div>

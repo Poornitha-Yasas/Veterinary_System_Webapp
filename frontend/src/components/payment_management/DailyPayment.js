@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react'
-import axios from 'axios'
-// import PaymentNavbar from '../components/lakindu_css/PaymentNavbar';
+import api from '../../api/client';
+import { toast } from '../common/UiFeedback';
+import PaymentNavbar from './PaymentNavbar';
 import PaymentDetails from "../payment_management/PaymentDetails"
 import "../styles/common.css";
-
-//import Background from '../styles/imageSources/Background.jpg';
+import TablePagination, { usePagination } from "../common/TablePagination";
 
 export default function DisplayPaymets() {
 
@@ -12,14 +12,12 @@ export default function DisplayPaymets() {
   const [payment, setPayment] = useState([]);
 
   useEffect(()=>{
-    function getPayment(){
-      axios.get("http://localhost:8000/payment/").then((res)=>{
-        setPayment(res.data);
-      }).catch((error)=>{
-        alert("Error: Payment Details not Found");
-        console.log(error);
-      })
-      }getPayment();
+    api.get("/payment/").then((res)=>{
+      setPayment(res.data || []);
+    }).catch((error)=>{
+      toast.error("Error: Payment details not found");
+      console.log(error);
+    })
   }, []);
 
   const current = new Date();
@@ -33,14 +31,20 @@ export default function DisplayPaymets() {
     setSerQuary(event.target.value);
   }
 
+  const filteredPayments = (payment || []).filter((p) =>
+    (p.createdAt || "").includes(serQuary)
+  );
+  const { page, setPage, pageSize, setPageSize, totalPages, totalItems, pageItems } =
+    usePagination(filteredPayments, 7);
+
   return (
 
-    <body className= "main-container" style={{backgroundImage:`url(${""})`,backgroundRepeat:"no-repeat"}}>
-      {/* <PaymentNavbar/> */}
+    <div className="main-container">
+      <PaymentNavbar/>
       <div className="body-container">
 
-      <div className="order-section-one-right">
-        <input onChange={searchPayment} type="search" placeholder="Search Date" className="date-search-box"/>
+      <div className="payment-search-container">
+        <input onChange={searchPayment} type="search" placeholder="Search Date (YYYY-MM-DD)" className="date-search-box"/>
       </div>
 
       <div id="table-head-container">
@@ -53,17 +57,37 @@ export default function DisplayPaymets() {
         <th className="table-head">
           <b>Owner Name</b>
         </th>
+        <th className="table-head">
+          <b>Pay Date</b>
+        </th>
+        <th className="table-head">
+          <b>View / Update</b>
+        </th>
+        <th className="table-head">
+          <b>Delete</b>
+        </th>
       </div>
 
       <div className="display-container">
-        {payment && payment.filter(payment =>
-          payment.createdAt.includes(serQuary)
-        )
-        .map((payment)=>(
-          <PaymentDetails key={payment._id} payment={payment}/>
+        {pageItems.map((item)=>(
+          <PaymentDetails
+            key={item._id}
+            payment={item}
+            onDeleted={(id) => setPayment((prev) => prev.filter((p) => p._id !== id))}
+          />
       ))}
       </div>
+      <div style={{ marginTop: "8px", width: "100%" }}>
+        <TablePagination
+          page={page}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          onPageSizeChange={setPageSize}
+        />
+      </div>
       </div>   
-    </body>
+    </div>
   )
 }

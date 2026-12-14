@@ -1,160 +1,175 @@
-import React,{useState} from 'react';
-import {BrowserRouter,Route,Routes} from 'react-router-dom';
+import React, { lazy } from "react";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 
-//login routes
-import AppLogin from './components/appointment_management/login';
-import InvLogin from './components/inventory_management/InvLogin';
-import LabLogin from './components/lab_management/LabLogin';
-import PetLogin from './components/pet_management/PetLogin';
-import PhrLogin from './components/pharamarcy_management/phrLogin';
-import LoginStaff from './components/staff_management/LoginStaff';
+// Eagerly loaded core shell, auth, feedback & dashboard
+import PortalLogin from "./components/common/PortalLogin";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import UiFeedbackHost from "./components/common/UiFeedback";
+import Dashboard from "./components/DashBoard";
 
-//appointment manager routes
-import AppointmentDetails from './components/appointment_management/AppointmentDetails';
-import Appointments from './components/appointment_management/Appointments';
-import CreateAppointment from './components/appointment_management/CreateAppointment';
-import EditAppointment from './components/appointment_management/EditAppointment';
-import DailyAppointments from './components/appointment_management/DailyAppointments';
-import CheckedInAppointments from './components/appointment_management/DailyCheckedInAppointments';
-import Vaccination from "./components/appointment_management/VaccinationAppointments"
-import AppointmentReport from "./components/appointment_management/AppointmentReport"
-//lab management routes
-import Labs from './components/lab_management/Labs';
-import Createlab from './components/lab_management/Createlab';
-import EditLab from './components/lab_management/EditLab';
-import Reservation from './components/lab_management/Reservation';
-import CreateReservation from './components/lab_management/CreateReservation';
-import EditReservation from './components/lab_management/EditReservation';
-import LabReport from './components/lab_management/LabReport';
-//pharamarcy management routes
-import Add_Medicine from "./components/pharamarcy_management/Add_Medicine";
-import Medicine_Details from "./components/pharamarcy_management/Medicine_Details";
-import Buyer_Request from "./components/pharamarcy_management/Buyer_Request";
-import View_Prescription from "./components/pharamarcy_management/View_Prescription";
-import Update_Medicine from "./components/pharamarcy_management/Update_Medicine";
-import MedicineCode from "./components/pharamarcy_management/MedicineCode";
-import View_Request from "./components/pharamarcy_management/View_Request";
-import Update_Request from "./components/pharamarcy_management/Update_Request";
-//Inventory management
-import ViewMed from "./components/inventory_management/ViewMed";
-import AddMed from "./components/inventory_management/AddMed";
-import MedEdit from "./components/inventory_management/MedEdit";
-import MedReport from "./components/inventory_management/MedReport";
-import BuyerReq from "./components/inventory_management/BuyerReq";
-//Prescription management
-import AllPrescription from './components/prescription_management/AllPrescription';
-import Newprescription from './components/prescription_management/Newprescription';
-import DocViewPrescription from './components/prescription_management/DocViewPrescription';
-import DocViewAppoinment from './components/prescription_management/DocViewAppoinment';
-import GivePrescrption from './components/prescription_management/GivePrescrption';
-import PrescriptionReport0 from './components/prescription_management/PrescriptionReport0';
-import PharmacyReport from "./components/pharamarcy_management/PharmacyReport";
-import LoginPrescription from './components/prescription_management/LoginPrescription';
-//pet management
-import ViewPets from './components/pet_management/ViewPets';
-import ViewProfile from './components/pet_management/ViewProfile';
-import UpdateProfile from './components/pet_management/UpdateProfile';
-import Newform from './components/pet_management/Newform';
-import InquiryForm from './components/pet_management/InquiryForm';
-import ViewInquiries from './components/pet_management/ViewInquiries';
-//staff management
-import AddDocter from './components/staff_management/AddDocter';
-import AddNurse from './components/staff_management/AddNurse';
-import DoctorView from './components/staff_management/DoctorView';
-import Updatedoc from './components/staff_management/Updatedoc';
-import NurseView from './components/staff_management/NurseView';
-import UpdateNurse from './components/staff_management/UpdateNurse';
-//payment management
-import DoPayment from "./components/payment_management/DoPayment";
-import DisplayPaymets from "./components/payment_management/DisplayPaymets";
-import UpdatePayment from "./components/payment_management/UpdatePayment";
-import DailyPayment from "./components/payment_management/DailyPayment";
+// Lazy-loaded department screens (route-based code splitting)
+// Appointment management
+const AppointmentDetails = lazy(() => import("./components/appointment_management/AppointmentDetails"));
+const Appointments = lazy(() => import("./components/appointment_management/Appointments"));
+const CreateAppointment = lazy(() => import("./components/appointment_management/CreateAppointment"));
+const EditAppointment = lazy(() => import("./components/appointment_management/EditAppointment"));
+const DailyAppointments = lazy(() => import("./components/appointment_management/DailyAppointments"));
+const CheckedInAppointments = lazy(() => import("./components/appointment_management/DailyCheckedInAppointments"));
+const Vaccination = lazy(() => import("./components/appointment_management/VaccinationAppointments"));
+const AppointmentReport = lazy(() => import("./components/appointment_management/AppointmentReport"));
 
-//Dashboard
-import Dashboard from './components/DashBoard';
+// Lab management
+const Labs = lazy(() => import("./components/lab_management/Labs"));
+const Createlab = lazy(() => import("./components/lab_management/Createlab"));
+const EditLab = lazy(() => import("./components/lab_management/EditLab"));
+const Reservation = lazy(() => import("./components/lab_management/Reservation"));
+const CreateReservation = lazy(() => import("./components/lab_management/CreateReservation"));
+const EditReservation = lazy(() => import("./components/lab_management/EditReservation"));
+const LabReport = lazy(() => import("./components/lab_management/LabReport"));
+
+// Pharmacy management
+const AddMedicine = lazy(() => import("./components/pharamarcy_management/Add_Medicine"));
+const MedicineDetails = lazy(() => import("./components/pharamarcy_management/Medicine_Details"));
+const BuyerRequest = lazy(() => import("./components/pharamarcy_management/Buyer_Request"));
+const ViewPrescription = lazy(() => import("./components/pharamarcy_management/View_Prescription"));
+const UpdateMedicine = lazy(() => import("./components/pharamarcy_management/Update_Medicine"));
+const MedicineCode = lazy(() => import("./components/pharamarcy_management/MedicineCode"));
+const ViewRequest = lazy(() => import("./components/pharamarcy_management/View_Request"));
+const UpdateRequest = lazy(() => import("./components/pharamarcy_management/Update_Request"));
+const PharmacyReport = lazy(() => import("./components/pharamarcy_management/PharmacyReport"));
+
+// Inventory management
+const ViewMed = lazy(() => import("./components/inventory_management/ViewMed"));
+const AddMed = lazy(() => import("./components/inventory_management/AddMed"));
+const MedEdit = lazy(() => import("./components/inventory_management/MedEdit"));
+const MedReport = lazy(() => import("./components/inventory_management/MedReport"));
+const BuyerReq = lazy(() => import("./components/inventory_management/BuyerReq"));
+
+// Prescription management
+const AllPrescription = lazy(() => import("./components/prescription_management/AllPrescription"));
+const Newprescription = lazy(() => import("./components/prescription_management/Newprescription"));
+const DocViewPrescription = lazy(() => import("./components/prescription_management/DocViewPrescription"));
+const DocViewAppoinment = lazy(() => import("./components/prescription_management/DocViewAppoinment"));
+const GivePrescrption = lazy(() => import("./components/prescription_management/GivePrescrption"));
+const PrescriptionReport0 = lazy(() => import("./components/prescription_management/PrescriptionReport0"));
+
+// Pet management
+const ViewPets = lazy(() => import("./components/pet_management/ViewPets"));
+const ViewProfile = lazy(() => import("./components/pet_management/ViewProfile"));
+const UpdateProfile = lazy(() => import("./components/pet_management/UpdateProfile"));
+const Newform = lazy(() => import("./components/pet_management/Newform"));
+const InquiryForm = lazy(() => import("./components/pet_management/InquiryForm"));
+const ViewInquiries = lazy(() => import("./components/pet_management/ViewInquiries"));
+
+// Staff management
+const AddDocter = lazy(() => import("./components/staff_management/AddDocter"));
+const AddNurse = lazy(() => import("./components/staff_management/AddNurse"));
+const DoctorView = lazy(() => import("./components/staff_management/DoctorView"));
+const Updatedoc = lazy(() => import("./components/staff_management/Updatedoc"));
+const NurseView = lazy(() => import("./components/staff_management/NurseView"));
+const UpdateNurse = lazy(() => import("./components/staff_management/UpdateNurse"));
+
+// Payment management
+const DoPayment = lazy(() => import("./components/payment_management/DoPayment"));
+const DisplayPaymets = lazy(() => import("./components/payment_management/DisplayPaymets"));
+const UpdatePayment = lazy(() => import("./components/payment_management/UpdatePayment"));
+const DailyPayment = lazy(() => import("./components/payment_management/DailyPayment"));
+
+// Light theme override layer (loaded last for clean cascade precedence)
+import "./components/styles/light-theme.css";
+
+const protect = (element) => <ProtectedRoute>{element}</ProtectedRoute>;
 
 export default function App() {
-    const[search,setSearch] = useState("")
-    return(
+  return (
+    <BrowserRouter>
+      <UiFeedbackHost />
+      <Routes>
+        {/* Unified single admin login */}
+        <Route path="/login" element={<PortalLogin redirectTo="/" />} />
+        {/* Legacy login URLs redirect automatically once signed in */}
+        <Route path="/applogin" element={<PortalLogin redirectTo="/all" />} />
+        <Route path="/invLogin" element={<PortalLogin redirectTo="/viewMed" />} />
+        <Route path="/labLogin" element={<PortalLogin redirectTo="/Reservation" />} />
+        <Route path="/petLogin" element={<PortalLogin redirectTo="/viewPets" />} />
+        <Route path="/phrLogin" element={<PortalLogin redirectTo="/medicineDetails" />} />
+        <Route path="/LoginStaff" element={<PortalLogin redirectTo="/DoctorView" />} />
+        <Route path="/loginPrescription" element={<PortalLogin redirectTo="/DocViewAppoinment" />} />
 
-      <BrowserRouter>
-            <Routes>
-              {/* dashboard */}
-              <Route path="/" element ={<Dashboard/>}></Route>
-              {/* login routes */}
-              <Route path="/applogin" element={<AppLogin/>}></Route>
-              <Route path="/invLogin" element ={<InvLogin/>}></Route>
-              <Route path="/labLogin" element ={<LabLogin/>}></Route>
-              <Route path="/petLogin" element ={<PetLogin/>}></Route>
-              <Route path="/phrLogin" element ={<PhrLogin/>}></Route>
-              {/* appointment management routes */}
-              <Route path="/add" element ={<CreateAppointment/>}></Route>
-              <Route path="/all" element = {<Appointments/>}></Route>
-              <Route path="/dailyAppointments" element = {<DailyAppointments/>}></Route>
-              <Route path="/updateAppointment/:id" element ={<EditAppointment/>}></Route>
-              <Route path="/appointmentDetails/:id" element ={<AppointmentDetails/>}></Route>
-              <Route path="/checkedInAppointments" element ={<CheckedInAppointments/>}></Route>
-              <Route path="/Vaccinations" element ={<Vaccination/>}></Route>
-              <Route path="/AppointmentReport" element ={<AppointmentReport setSearch={setSearch} search={search}/>}></Route>
-              {/* lab management routes */}
-              <Route path="/labs" element={<Labs/>}></Route>
-              <Route path="/Createlab" element={<Createlab/>}></Route>
-              <Route path="/LabReport" element={<LabReport setSearch={setSearch} search={search} />}></Route>
-              <Route path="/EditLab/:id" element={<EditLab/>}></Route>
-              <Route path="/Reservation" element={<Reservation/>}></Route>
-              <Route path='/CreateReservation' element={<CreateReservation/>}></Route>
-              <Route path="/EditReservation/:id" element={<EditReservation/>}></Route>
-              {/* Pharamracy Management Routes */}
-              <Route path="/medicineDetails" element={<Medicine_Details />}></Route>
-              <Route path="/addMedicine" element={<Add_Medicine />}></Route>
-              <Route path="/buyer/addRequest" element={<Buyer_Request />}></Route>
-              <Route path="/prescription" element={<View_Prescription />}></Route>
-              <Route path="/View_Request" element={<View_Request/>}></Route>
-              <Route path="/Update_Request/:id" element={<Update_Request/>}></Route>
-              <Route path="/Update_Medicine/:id" element={<Update_Medicine />}></Route>
-              <Route path="/MedicineCode" element={<MedicineCode />}></Route>
-              <Route path="/PharmacyReport"element={<PharmacyReport setSearch={setSearch} search={search} />}></Route>
-              {/* inventory management routes */}
-              <Route path="/viewMed" element={<ViewMed />}></Route>
-              <Route path="/AddMed" element={<AddMed />}></Route>
-              <Route path="/MedEdit/:id" element={<MedEdit />}></Route>
-              <Route path="/MedReport" element={<MedReport setSearch={setSearch} search={search} />}></Route>
-              <Route path="/BuyerReq" element={<BuyerReq />}></Route>
-              {/* Prescription management routes */}
-              <Route path="/DocViewAppoinment" element={<DocViewAppoinment/>}></Route>
-              <Route path="/AllPrescription/:petid" element={<AllPrescription/>}></Route>
-              <Route path="/Newprescription/:id" element={<Newprescription/>}></Route> 
-              <Route path="/DocViewPrescription/:petid/:id" element={<DocViewPrescription/>}></Route>
-              <Route path="/GivePrescrption/:petid/:id" element={<GivePrescrption/>}></Route>
-              <Route path="/PrescriptionReport0" element={<PrescriptionReport0/>}></Route>
-              <Route path="/loginPrescription" element={<LoginPrescription/>}></Route>
-              {/* pet management */}
-              <Route path="/viewPets" element={<ViewPets/>}></Route>
-              <Route path="/ViewProfile/:id" element={<ViewProfile/>}></Route>
-              <Route path="/UpdateProfile/:id" element={<UpdateProfile/>}></Route>
-              <Route path="/Newform/" element={<Newform/>}></Route>
-              <Route path="/InquiryForm/:id" element={<InquiryForm/>}></Route>
-              <Route path="/ViewInquiries" element={<ViewInquiries/>}></Route>
-              {/* Staff Management */}
-              <Route path="/addDoctor" element={<AddDocter/>}></Route>
-              <Route path="/AddNurse" element={<AddNurse/>}></Route> 
-              <Route path="/DoctorView" element={<DoctorView/>}></Route>
-              <Route path="/AddDocter" element={<AddDocter/>}></Route>
-              <Route path="/Updatedoc/:id" element={<Updatedoc/>}></Route>
-              <Route path="/NurseView" element={<NurseView/>}></Route> 
-              <Route path="/UpdateNurse/:id" element={<UpdateNurse/>}></Route>
-              <Route path="/LoginStaff" element={<LoginStaff/>}></Route>
+        {/* Dashboard */}
+        <Route path="/" element={protect(<Dashboard />)} />
 
-              {/* payment management */}
-              {/* <Route path="/" element={<DashBoard/>}/> */}
-              <Route path="/add-payment" element={<DoPayment/>}/>
-              <Route path="/display-payment" element={<DisplayPaymets/>}/>
-              <Route path="/update-payment" element={<UpdatePayment/>}/>
-              <Route path="/daily-payment" element={<DailyPayment/>}/>
+        {/* Appointment management */}
+        <Route path="/add" element={protect(<CreateAppointment />)} />
+        <Route path="/all" element={protect(<Appointments />)} />
+        <Route path="/dailyAppointments" element={protect(<DailyAppointments />)} />
+        <Route path="/updateAppointment/:id" element={protect(<EditAppointment />)} />
+        <Route path="/appointmentDetails/:id" element={protect(<AppointmentDetails />)} />
+        <Route path="/checkedInAppointments" element={protect(<CheckedInAppointments />)} />
+        <Route path="/Vaccinations" element={protect(<Vaccination />)} />
+        <Route path="/AppointmentReport" element={protect(<AppointmentReport />)} />
 
-            </Routes>     
-      </BrowserRouter>
+        {/* Lab management */}
+        <Route path="/labs" element={protect(<Labs />)} />
+        <Route path="/Createlab" element={protect(<Createlab />)} />
+        <Route path="/LabReport" element={protect(<LabReport />)} />
+        <Route path="/EditLab/:id" element={protect(<EditLab />)} />
+        <Route path="/Reservation" element={protect(<Reservation />)} />
+        <Route path="/CreateReservation" element={protect(<CreateReservation />)} />
+        <Route path="/EditReservation/:id" element={protect(<EditReservation />)} />
 
-    )
+        {/* Pharmacy management */}
+        <Route path="/medicineDetails" element={protect(<MedicineDetails />)} />
+        <Route path="/addMedicine" element={protect(<AddMedicine />)} />
+        <Route path="/buyer/addRequest" element={protect(<BuyerRequest />)} />
+        <Route path="/prescription" element={protect(<ViewPrescription />)} />
+        <Route path="/View_Request" element={protect(<ViewRequest />)} />
+        <Route path="/Update_Request/:id" element={protect(<UpdateRequest />)} />
+        <Route path="/Update_Medicine/:id" element={protect(<UpdateMedicine />)} />
+        <Route path="/MedicineCode" element={protect(<MedicineCode />)} />
+        <Route path="/PharmacyReport" element={protect(<PharmacyReport />)} />
 
+        {/* Inventory management */}
+        <Route path="/viewMed" element={protect(<ViewMed />)} />
+        <Route path="/AddMed" element={protect(<AddMed />)} />
+        <Route path="/MedEdit/:id" element={protect(<MedEdit />)} />
+        <Route path="/MedReport" element={protect(<MedReport />)} />
+        <Route path="/BuyerReq" element={protect(<BuyerReq />)} />
+
+        {/* Prescription management */}
+        <Route path="/DocViewAppoinment" element={protect(<DocViewAppoinment />)} />
+        <Route path="/AllPrescription/:petid" element={protect(<AllPrescription />)} />
+        <Route path="/Newprescription/:id" element={protect(<Newprescription />)} />
+        <Route path="/DocViewPrescription/:petid/:id" element={protect(<DocViewPrescription />)} />
+        <Route path="/GivePrescrption/:petid/:id" element={protect(<GivePrescrption />)} />
+        <Route path="/PrescriptionReport0" element={protect(<PrescriptionReport0 />)} />
+
+        {/* Pet management */}
+        <Route path="/viewPets" element={protect(<ViewPets />)} />
+        <Route path="/ViewProfile/:id" element={protect(<ViewProfile />)} />
+        <Route path="/UpdateProfile/:id" element={protect(<UpdateProfile />)} />
+        <Route path="/Newform/" element={protect(<Newform />)} />
+        <Route path="/InquiryForm/:id" element={protect(<InquiryForm />)} />
+        <Route path="/ViewInquiries" element={protect(<ViewInquiries />)} />
+
+        {/* Staff management */}
+        <Route path="/addDoctor" element={protect(<AddDocter />)} />
+        <Route path="/AddNurse" element={protect(<AddNurse />)} />
+        <Route path="/DoctorView" element={protect(<DoctorView />)} />
+        <Route path="/AddDocter" element={protect(<AddDocter />)} />
+        <Route path="/Updatedoc/:id" element={protect(<Updatedoc />)} />
+        <Route path="/NurseView" element={protect(<NurseView />)} />
+        <Route path="/UpdateNurse/:id" element={protect(<UpdateNurse />)} />
+
+        {/* Payment management */}
+        <Route path="/add-payment" element={protect(<DoPayment />)} />
+        <Route path="/display-payment" element={protect(<DisplayPaymets />)} />
+        <Route path="/update-payment" element={protect(<UpdatePayment />)} />
+        <Route path="/daily-payment" element={protect(<DailyPayment />)} />
+
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }

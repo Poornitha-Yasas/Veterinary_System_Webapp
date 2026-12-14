@@ -1,58 +1,195 @@
-#app-table{
-    background-color: rgb(111, 186, 255);
+/* ==========================================================================
+   Compact Data Tables, Action Buttons & Pagination — Midnight Blue Dark Theme
+   ========================================================================== */
+
+#app-table {
+  background: linear-gradient(180deg, #162b49 0%, #11223b 100%);
 }
 
-#table-button{
-    margin-top: 5px;
-    margin-bottom: 5px;
-    width: 100px;
+#table-button {
+  margin: 0 1px;
+  min-width: auto;
+  width: auto;
+  padding: 2px 6px;
+  font-size: 0.69rem;
+  border-radius: 6px !important;
 }
 
-#report-button{
-    margin-top: 15px;
-    margin-bottom: 5px;
-    margin-right: 5px;
-    width: 200px;
+#report-button {
+  margin: 0;
+  width: auto;
+  padding: 5px 12px;
+  border-radius: 8px !important;
+  font-size: 0.76rem;
+  font-weight: 600;
 }
 
-#action-button{
-    align-items: center;
+#action-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 3px;
+  white-space: nowrap;
 }
 
 .order-section-two-container {
-    width: 97%;
-    /* height: 50px; */
-    margin: auto;
-    background-color: white;
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--vet-shadow-md);
 }
 
 .order-section-three-container {
-    width: 97%;
-    margin: auto;
-    margin-top: 2px;
+  width: 100%;
+  max-width: 100%;
+  margin: 10px auto 0;
+}
+
+.order-table-header-col-1 {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #bae6fd;
 }
 
 .order-table-col-1 {
-    text-align: center;
-    align-items: center;
-    font-size: 14px;
-    font-weight: 400;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--vet-text);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order-table-col-1 a {
+  font-weight: 600;
+  color: #60a5fa;
+}
+
+.order-table-col-1 a:hover {
+  color: #93c5fd;
 }
 
 .order-table-row {
-    min-height: 40px;
-    align-items: center;
-    background-color: white;
-    margin-top: 1px;
+  height: 38px;
+  background-color: #101e33;
+  transition: background-color 0.15s ease;
+}
+
+.order-table-row:nth-child(even) {
+  background-color: #0d1a2d;
 }
 
 .order-table-row:hover {
-    transform: scale(1.0);
-    background-color: rgba(3, 42, 62, 0.071);
+  background-color: #172c4a !important;
 }
-.abc{
-    text-align: center;
+
+.abc {
+  text-align: center;
+}
+
+/* ---------- Compact Pagination Bar ---------- */
+.vet-pagination-bar {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 2px;
+  padding: 6px 14px;
+  background: var(--vet-surface);
+  border: 1px solid var(--vet-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: nowrap;
+  box-shadow: var(--vet-shadow-sm);
+}
+
+.vet-pagination-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: var(--vet-text-muted);
+}
+
+.vet-pagination-info strong {
+  color: var(--vet-navy);
+}
+
+.vet-pagination-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  font-size: 0.78rem !important;
+  color: var(--vet-text-muted) !important;
+}
+
+.vet-pagination-size select {
+  height: 28px;
+  padding: 2px 8px !important;
+  font-size: 0.78rem !important;
+  border-radius: 7px !important;
+}
+
+.vet-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vet-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid #244068;
+  background: #0c182b;
+  color: #cbd5e1;
+  font-family: var(--vet-font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vet-page-num {
+  min-width: 28px;
+  padding: 0 6px;
+}
+
+.vet-page-btn:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: rgba(37, 99, 235, 0.25);
+  color: #ffffff;
+}
+
+.vet-page-btn.is-active {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+}
+
+.vet-page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
 }

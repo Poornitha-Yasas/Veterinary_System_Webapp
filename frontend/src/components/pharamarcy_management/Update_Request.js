@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import NavBar from "./MedicineNav";
 
 export default function Update() {
@@ -12,30 +13,24 @@ export default function Update() {
 
 
   useEffect(() => {
-    axios.get(`http://localhost:8000/requests/request/`+ id).then(
-      (getData, res) => {
-        setmid(getData.data.requests.medicineid);
-        setmname(getData.data.requests.medicinename);
-        setqt(getData.data.requests.quantity);
-         console.log(getData.data);
-      }
-    );
-  }, []);
+    api.get(`/requests/request/${id}`).then((getData) => {
+      setmid(getData.data.requests.medicineid);
+      setmname(getData.data.requests.medicinename);
+      setqt(getData.data.requests.quantity);
+    });
+  }, [id]);
 
-
-  const sendDataToAPI = () => {
-    const data = {
-      medicineid,
-      medicinename,
-      quantity,
-    };
-    axios.put(`http://localhost:8000/requests/request/update/${id}`, data)
-      .then((res) => {
-        alert("Update Successful");
+  const sendDataToAPI = (e) => {
+    e.preventDefault();
+    const data = { medicineid, medicinename, quantity };
+    api
+      .put(`/requests/request/update/${id}`, data)
+      .then(() => {
+        toast.success("Stock request updated");
         navigate(-1);
       })
-      .catch((err) => {
-        alert("Update Unsuccessful");
+      .catch(() => {
+        toast.error("Failed to update stock request");
       });
   };
 
@@ -71,7 +66,7 @@ export default function Update() {
                                 value={medicineid}
                                 id="medicineid"
                                 name="medicineid"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmid(event.target.value);
                                 }}
@@ -88,7 +83,7 @@ export default function Update() {
                                 value={medicinename}
                                 id="medicinename"
                                 name="medicinename"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmname(event.target.value);
                                 }}
@@ -108,7 +103,7 @@ export default function Update() {
                                 value={quantity}
                                 id="quantity"
                                 name="quantity"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setqt(event.target.value);
                                 }}
@@ -120,8 +115,8 @@ export default function Update() {
                           </div>
 
                         </div>
-                        <div class="col-md-12">
-                                <input type="submit" onClick={sendDataToAPI} id="submit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="Update Medicine"></input>
+                        <div className="col-md-12">
+                                <input type="submit" id="submit-btn" className="btn btn-success btn-send pt-2 btn-block" value="Update Request" />
                               </div>
                             
                           </form>

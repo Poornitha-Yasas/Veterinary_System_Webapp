@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import api from "../../api/client";
+import { toast } from "../common/UiFeedback";
 import NavBar from "./MedicineNav";
 
 export default function Update() {
@@ -14,35 +15,27 @@ export default function Update() {
   const [expire, setexpire] = useState("");
 
   useEffect(() => {
-    axios.get(`http://localhost:8000/pharamarcy/medicine/` + id)
-    .then((getData) => {
+    api.get(`/pharamarcy/medicine/${id}`).then((getData) => {
       setmedicineid(getData.data.medicine.medicineid);
       setmedicinename(getData.data.medicine.medicinename);
       setcategory(getData.data.medicine.category);
       setquantity(getData.data.medicine.quantity);
       setmanufacture(getData.data.medicine.manufacture);
       setexpire(getData.data.medicine.expire);
-      // console.log(getData.data.medicine.supplier_name);
     });
-  }, []);
+  }, [id]);
 
-  const sendDataToAPI = () => {
-    const data = {
-      medicineid,
-      medicinename,
-      category,
-      quantity,
-      manufacture,
-      expire,
-    };
-    axios
-      .put(`http://localhost:8000/pharamarcy/medicine/update/${id}`, data)
-      .then((res) => {
-        // alert("Update Successfull");
+  const sendDataToAPI = (e) => {
+    e.preventDefault();
+    const data = { medicineid, medicinename, category, quantity, manufacture, expire };
+    api
+      .put(`/pharamarcy/medicine/update/${id}`, data)
+      .then(() => {
+        toast.success("Medicine updated successfully");
         navigate(-1);
       })
-      .catch((err) => {
-        alert("Update Unsuccessfull");
+      .catch(() => {
+        toast.error("Failed to update medicine");
       });
   };
 
@@ -72,11 +65,11 @@ export default function Update() {
                               <label htmlFor="category">Medicine ID</label>
                               <br />
                               <input
-                                type="number"
+                                type="text"
                                 value={medicineid}
                                 id="medicineid"
                                 name="medicineid"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmedicineid(event.target.value);
                                 }}
@@ -93,7 +86,7 @@ export default function Update() {
                                 value={medicinename}
                                 id="medicinename"
                                 name="medicinename"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmedicinename(event.target.value);
                                 }}
@@ -113,7 +106,7 @@ export default function Update() {
                                 value={category}
                                 id="category"
                                 name="category"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setcategory(event.target.value);
                                 }}
@@ -130,7 +123,7 @@ export default function Update() {
                                 value={quantity}
                                 id="quantity"
                                 name="quantity"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setquantity(event.target.value);
                                 }}
@@ -151,7 +144,7 @@ export default function Update() {
                                 value={manufacture}
                                 id="manufacture"
                                 name="manufacture"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setmanufacture(event.target.value);
                                 }}
@@ -168,7 +161,7 @@ export default function Update() {
                                 value={expire}
                                 id="expire"
                                 name="expire"
-                                class="form-control"
+                                className="form-control"
                                 onChange={(event) => {
                                   setexpire(event.target.value);
                                 }}
@@ -179,8 +172,8 @@ export default function Update() {
                         </div>
 
                         </div>
-                        <div class="col-md-12">
-                                <input type="submit" onClick={sendDataToAPI} id="submit-btn" className="btn btn-success btn-send  pt-2 btn-block" value="Update Medicine"></input>
+                        <div className="col-md-12">
+                                <input type="submit" id="submit-btn" className="btn btn-success btn-send pt-2 btn-block" value="Update Medicine" />
                               </div>
                           </form>
                         </div>
